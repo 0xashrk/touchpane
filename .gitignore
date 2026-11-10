@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.p12
+*.mobileprovision
+auth.json

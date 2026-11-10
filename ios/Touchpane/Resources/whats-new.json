@@ -1,0 +1,11 @@
+[
+  {
+    "version": "0.1.0",
+    "date": "2026-11-10",
+    "title": "First build on your iPhone",
+    "summary": "Touchpane installs and opens on your iPhone. Features come next.",
+    "visual": "firstBuild",
+    "highlights": [{ "symbol": "iphone", "text": "Installed and running" }],
+    "changes": ["The first build of Touchpane: it opens and shows this note."]
+  }
+]

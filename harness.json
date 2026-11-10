@@ -1,0 +1,14 @@
+{
+  "harness": "0xashrk/ios-harness",
+  "commit": "4209a5b",
+  "shared": [
+    "guidelines/agents.md",
+    "guidelines/quality.md",
+    "guidelines/release.md",
+    "guidelines/security.md",
+    "guidelines/swiftui.md",
+    "guidelines/testing.md",
+    "scripts/scan-secrets.py",
+    ".github/workflows/ci.yml"
+  ]
+}

@@ -1,0 +1,36 @@
+# Runs on every push and pull request: the secret scan (catches what a skipped local hook would miss) and the logic
+# tests. Shared with ios-harness via harness.json.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, pinned by commit (guidelines/security.md)
+        with:
+          fetch-depth: 0  # whole history, to scan every pushed commit
+      - name: Scan every pushed commit
+        # The final files can look clean after a key was added in one commit and removed in the next; the history
+        # still holds it. First push of a branch, or a force-push: scan all history.
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -n "$BASE" ]; then range="$BASE..$HEAD_SHA"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] \
+            || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range=--all
+          else range="$BEFORE..$HEAD_SHA"; fi
+          python3 scripts/scan-secrets.py --range "$range"
+      - name: Scan every tracked file
+        run: git ls-files -z | xargs -0 python3 scripts/scan-secrets.py
+  logic-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, pinned by commit (guidelines/security.md)
+      - name: swift test
+        run: |
+          pkg=$(ls -d ios/*Logic | head -1)
+          cd "$pkg" && swift test
