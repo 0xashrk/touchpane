@@ -6,7 +6,8 @@ import Foundation
 /// The Mac shows a 6-digit code while pairing is open (it closes after a short window or one success). The Watch sends
 /// its random nonce with a proof (HMAC of both nonces under the code); the Mac checks it, and both derive the pairing
 /// key from the code and both nonces. Every later request carries the Watch's clock, a counter and an HMAC over the
-/// method, path, clock, counter and body hash, so the Mac rejects unsigned, altered, stale and replayed requests.
+/// method, path, wall-clock time (Unix seconds, only for freshness), counter and body hash, so the Mac rejects
+/// unsigned, altered, stale and replayed requests.
 /// Fine for motion data on a home network; live control needs TLS on top (D8).
 public enum Pairing {
     public static func newCode() -> String { String(format: "%06d", Int.random(in: 0...999_999)) }

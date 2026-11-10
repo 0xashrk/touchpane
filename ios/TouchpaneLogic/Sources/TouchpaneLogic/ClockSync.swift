@@ -1,10 +1,12 @@
 import Foundation
 
-/// Estimates the offset between the Watch's clock and the Mac's from request round trips (NTP-style), so samples can be
+/// Estimates the offset between the Watch's uptime and the Mac's from request round trips (NTP-style), so samples can be
 /// placed on the Mac's timeline. Spec section 3: "Estimate the clock offset and network delay before pairing them".
+/// Both sides use uptime (seconds since boot, monotonic): wall clocks can be adjusted mid-session. The two devices
+/// booted at different times, so the offset can be days; that's fine, it's just a number.
 ///
-/// One exchange: the Watch sends at `t0` (its clock), the Mac receives at `t1` and replies at `t2` (Mac clock), the
-/// Watch receives at `t3`. offset = Mac minus Watch.
+/// One exchange: the Watch sends at `t0` (Watch uptime), the Mac receives at `t1` and replies at `t2` (Mac uptime), the
+/// Watch receives at `t3` (Watch uptime). offset = Mac uptime minus Watch uptime.
 public struct ClockSync: Sendable {
     public struct Exchange: Sendable, Equatable {
         public let t0, t1, t2, t3: Double

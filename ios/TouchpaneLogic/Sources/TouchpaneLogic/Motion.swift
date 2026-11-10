@@ -1,11 +1,11 @@
 import Foundation
 
 /// One Core Motion device-motion reading from the Watch, as sent to the Mac (spec section 4, minimum fields).
-/// `t` is the Watch's clock in Unix seconds when the sample was taken (from CMDeviceMotion's timestamp), so the Mac can
-/// line samples up with its own events once the clock offset is known.
+/// `watchUptime` is CMDeviceMotion's timestamp: seconds since the Watch booted (monotonic, never adjusted). The Mac lines
+/// samples up with its own events, which it times by its own uptime, through the clock offset (`ClockSync`).
 public struct MotionSample: Codable, Sendable, Equatable {
     public var seq: Int
-    public var t: Double
+    public var watchUptime: Double
     /// Orientation as a unit quaternion (x, y, z, w), reference frame `xArbitraryZVertical`.
     public var q: [Double]
     /// Rotation rate, rad/s (x, y, z).
@@ -15,9 +15,9 @@ public struct MotionSample: Codable, Sendable, Equatable {
     /// Gravity direction, g (x, y, z).
     public var grav: [Double]
 
-    public init(seq: Int, t: Double, q: [Double], rot: [Double], acc: [Double], grav: [Double]) {
+    public init(seq: Int, watchUptime: Double, q: [Double], rot: [Double], acc: [Double], grav: [Double]) {
         self.seq = seq
-        self.t = t
+        self.watchUptime = watchUptime
         self.q = q
         self.rot = rot
         self.acc = acc
@@ -33,7 +33,7 @@ public struct MotionSample: Codable, Sendable, Equatable {
 public struct MotionBatch: Codable, Sendable, Equatable {
     /// The recording session on the Watch (new each time Start is pressed).
     public var session: String
-    /// Watch clock (Unix seconds) when the batch was sent.
+    /// Watch uptime when the batch was sent.
     public var sentAt: Double
     public var samples: [MotionSample]
 

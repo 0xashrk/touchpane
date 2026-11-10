@@ -34,10 +34,11 @@ public enum Capture {
         }
     }
 
-    /// Samples taken in the half-open window [at - half, at + half) on the Mac's clock (`offset` = Mac minus Watch).
+    /// Samples taken in the half-open window [at - half, at + half) of Mac uptime (`offset` = Mac uptime minus Watch
+    /// uptime).
     public static func window(_ samples: [MotionSample], around at: Double, half: Double = 0.25,
                               offset: Double) -> [MotionSample] {
-        samples.filter { let t = $0.t + offset; return t >= at - half - 1e-9 && t < at + half - 1e-9 }
+        samples.filter { let t = $0.watchUptime + offset; return t >= at - half - 1e-9 && t < at + half - 1e-9 }
     }
 
     public static func judge(_ window: [MotionSample], _ limits: Thresholds = Thresholds()) -> Verdict {
