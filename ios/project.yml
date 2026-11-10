@@ -3,6 +3,8 @@ options:
   bundleIdPrefix: dev.ashrk
   deploymentTarget:
     iOS: "26.0"
+    macOS: "26.0"
+    watchOS: "26.0"
   createIntermediateGroups: true
 packages:
   TouchpaneLogic:
@@ -13,8 +15,60 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: RAC3A6G5ZP
     CODE_SIGN_STYLE: Automatic
-    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"     # one version for all three apps; bump with every install
+    CURRENT_PROJECT_VERSION: "1"
 targets:
+  # The Mac app: pairing, calibration, sessions. Runs the listener the Watch streams to.
+  TouchpaneMac:
+    type: application
+    platform: macOS
+    sources:
+      - TouchpaneMac
+      - Touchpane/App/DesignSystem.swift
+      - Touchpane/Features/WhatsNew
+      - Touchpane/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ashrk.TouchpaneMac
+        PRODUCT_NAME: Touchpane
+        ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: TouchpaneMac/Info.plist
+      properties:
+        CFBundleDisplayName: Touchpane
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: "26.0"
+        NSLocalNetworkUsageDescription: Touchpane receives your Apple Watch's wrist motion over your local network.
+    dependencies:
+      - package: TouchpaneLogic
+
+  # The Watch logger: streams device motion to the Mac.
+  TouchpaneWatch:
+    type: application
+    platform: watchOS
+    sources: [TouchpaneWatch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ashrk.Touchpane.watchkitapp
+        TARGETED_DEVICE_FAMILY: "4"
+    info:
+      path: TouchpaneWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Touchpane
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: dev.ashrk.Touchpane
+        WKRunsIndependentlyOfCompanionApp: true
+        NSMotionUsageDescription: Touchpane sends your wrist's motion to your Mac to calibrate touch on its screen.
+        NSLocalNetworkUsageDescription: Touchpane sends your wrist's motion to your Mac on your local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true   # plain HTTP to the Mac's local address; every request is signed (D8)
+    dependencies:
+      - package: TouchpaneLogic
+
+  # The iPhone companion: carries the Watch app onto the Watch, and can become the relay (D4).
   Touchpane:
     type: application
     platform: iOS
@@ -22,11 +76,11 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.ashrk.Touchpane
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Touchpane
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
     dependencies:
       - package: TouchpaneLogic
+      - target: TouchpaneWatch

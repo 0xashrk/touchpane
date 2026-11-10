@@ -1,0 +1,73 @@
+import Foundation
+
+/// The Watch to Mac protocol: small JSON bodies over HTTP on the local network. Paths: `GET /hello`, `POST /pair`, then
+/// signed `POST /time` and `POST /batch` (decision D8).
+public enum Wire {
+    public static let port: UInt16 = 47300
+
+    public struct Hello: Codable, Sendable, Equatable {
+        public var macNonce: String
+        public var pairingOpen: Bool
+        public init(macNonce: String, pairingOpen: Bool) {
+            self.macNonce = macNonce
+            self.pairingOpen = pairingOpen
+        }
+    }
+
+    public struct PairRequest: Codable, Sendable, Equatable {
+        public var macNonce: String
+        public var watchNonce: String
+        public var proof: String
+        public init(macNonce: String, watchNonce: String, proof: String) {
+            self.macNonce = macNonce
+            self.watchNonce = watchNonce
+            self.proof = proof
+        }
+    }
+
+    /// `t0` is the Watch's uptime as it sends; `last` is its previous completed exchange, so the Mac can keep its own
+    /// estimate of the offset (it never sees `t3` otherwise).
+    public struct TimeRequest: Codable, Sendable, Equatable {
+        public var t0: Double
+        public var last: ClockSync.Exchange?
+        public init(t0: Double, last: ClockSync.Exchange?) {
+            self.t0 = t0
+            self.last = last
+        }
+    }
+
+    public struct TimeReply: Codable, Sendable, Equatable {
+        public var t1: Double
+        public var t2: Double
+        public init(t1: Double, t2: Double) {
+            self.t1 = t1
+            self.t2 = t2
+        }
+    }
+
+    public struct Problem: Codable, Sendable, Equatable {
+        public var error: String
+        public init(_ error: String) { self.error = error }
+    }
+}
+
+/// The Mac only talks to devices on the local network (D8): private IPv4 ranges, link-local, loopback, IPv6 unique
+/// local and link-local. Anything else is refused before any parsing.
+public enum NetworkScope {
+    public static func isLocal(_ host: String) -> Bool {
+        var h = host.lowercased()
+        if h.hasPrefix("::ffff:") { h = String(h.dropFirst(7)) }  // IPv4 mapped into IPv6
+        if let percent = h.firstIndex(of: "%") { h = String(h[..<percent]) }  // fe80::1%en0
+        let parts = h.split(separator: ".").compactMap { Int($0) }
+        if parts.count == 4, h.split(separator: ".").count == 4, parts.allSatisfy({ (0...255).contains($0) }) {
+            switch (parts[0], parts[1]) {
+            case (10, _), (127, _), (192, 168), (169, 254): return true
+            case (172, 16...31): return true
+            default: return false
+            }
+        }
+        guard h.contains(":") else { return false }
+        return h == "::1" || h.hasPrefix("fe8") || h.hasPrefix("fe9") || h.hasPrefix("fea") || h.hasPrefix("feb")
+            || h.hasPrefix("fc") || h.hasPrefix("fd")
+    }
+}

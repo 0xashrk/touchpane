@@ -1,17 +1,31 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#else
+import AppKit
+#endif
 
 // Tokens and components from DESIGN.md. Screens use these, never raw colours, fonts or numbers. Replace the starter
 // values with the app's own from DESIGN.md.
 
 extension Color {
-    /// Follows the system appearance.
+    /// Follows the system appearance (iPhone and Mac).
     init(dark: UInt32, light: UInt32) {
-        func ui(_ hex: UInt32) -> UIColor {
-            UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        func rgb(_ hex: UInt32) -> (CGFloat, CGFloat, CGFloat) {
+            (CGFloat((hex >> 16) & 0xFF) / 255, CGFloat((hex >> 8) & 0xFF) / 255, CGFloat(hex & 0xFF) / 255)
         }
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? ui(dark) : ui(light) })
+        #if canImport(UIKit)
+        self.init(uiColor: UIColor { trait in
+            let (r, g, b) = rgb(trait.userInterfaceStyle == .dark ? dark : light)
+            return UIColor(red: r, green: g, blue: b, alpha: 1)
+        })
+        #else
+        self.init(nsColor: NSColor(name: nil) { appearance in
+            let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+            let (r, g, b) = rgb(isDark ? dark : light)
+            return NSColor(srgbRed: r, green: g, blue: b, alpha: 1)
+        })
+        #endif
     }
 }
 
@@ -24,6 +38,10 @@ enum Theme {
     static let ink3 = Color(dark: 0x8E8E93, light: 0x8E8E93)
     static let accent = Color(dark: 0x0A84FF, light: 0x007AFF)
     static let onAccent = Color(dark: 0xFFFFFF, light: 0xFFFFFF)
+    /// An accepted capture.
+    static let good = Color(dark: 0x30D158, light: 0x248A3D)
+    /// A rejected capture or a lost connection.
+    static let bad = Color(dark: 0xFF453A, light: 0xD70015)
     static let margin: CGFloat = 20
 }
 

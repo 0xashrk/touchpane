@@ -8,7 +8,7 @@ import Foundation
 /// One exchange: the Watch sends at `t0` (Watch uptime), the Mac receives at `t1` and replies at `t2` (Mac uptime), the
 /// Watch receives at `t3` (Watch uptime). offset = Mac uptime minus Watch uptime.
 public struct ClockSync: Sendable {
-    public struct Exchange: Sendable, Equatable {
+    public struct Exchange: Codable, Sendable, Equatable {
         public let t0, t1, t2, t3: Double
         public init(t0: Double, t1: Double, t2: Double, t3: Double) {
             self.t0 = t0

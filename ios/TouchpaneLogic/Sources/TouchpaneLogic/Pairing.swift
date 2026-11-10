@@ -49,6 +49,12 @@ public struct RequestSignature: Sendable, Equatable {
     public var counter: Int
     public var mac: String
 
+    public init(time: Double, counter: Int, mac: String) {
+        self.time = time
+        self.counter = counter
+        self.mac = mac
+    }
+
     public static func sign(method: String, path: String, body: Data, time: Double, counter: Int,
                             key: SymmetricKey) -> RequestSignature {
         RequestSignature(time: time, counter: counter, mac: authCode(method, path, body, time, counter, key))

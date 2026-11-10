@@ -2,10 +2,22 @@
   {
     "version": "0.1.0",
     "date": "2026-11-10",
-    "title": "First build on your iPhone",
-    "summary": "Touchpane installs and opens on your iPhone. Features come next.",
+    "title": "Watch to Mac link",
+    "summary": "Pair your Watch with the Mac and stream your wrist's motion to it, with live speed and delay figures.",
     "visual": "firstBuild",
-    "highlights": [{ "symbol": "iphone", "text": "Installed and running" }],
-    "changes": ["The first build of Touchpane: it opens and shows this note."]
+    "highlights": [
+      {
+        "symbol": "applewatch.radiowaves.left.and.right",
+        "text": "Pair with a code shown on the Mac"
+      },
+      {
+        "symbol": "speedometer",
+        "text": "Live samples per second and delay"
+      }
+    ],
+    "changes": [
+      "The Mac app shows a pairing code; enter it with the Mac's address on the Watch.",
+      "Start on the Watch streams 50 readings a second to the Mac, which shows the rate, the delay and any missed readings."
+    ]
   }
 ]

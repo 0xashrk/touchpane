@@ -24,6 +24,28 @@ public struct MotionSample: Codable, Sendable, Equatable {
         self.grav = grav
     }
 
+    /// Decoding refuses vectors of the wrong length and non-finite numbers, so a bad payload is an error, never a crash
+    /// later on `q[3]`.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        seq = try c.decode(Int.self, forKey: .seq)
+        watchUptime = try c.decode(Double.self, forKey: .watchUptime)
+        func vector(_ key: CodingKeys, _ count: Int) throws -> [Double] {
+            let v = try c.decode([Double].self, forKey: key)
+            guard v.count == count, v.allSatisfy(\.isFinite) else {
+                throw DecodingError.dataCorruptedError(forKey: key, in: c, debugDescription: "expected \(count) finite numbers")
+            }
+            return v
+        }
+        q = try vector(.q, 4)
+        rot = try vector(.rot, 3)
+        acc = try vector(.acc, 3)
+        grav = try vector(.grav, 3)
+        guard watchUptime.isFinite else {
+            throw DecodingError.dataCorruptedError(forKey: .watchUptime, in: c, debugDescription: "not finite")
+        }
+    }
+
     public var quaternion: Quaternion { Quaternion(x: q[0], y: q[1], z: q[2], w: q[3]) }
     public var rotationSpeed: Double { (rot[0] * rot[0] + rot[1] * rot[1] + rot[2] * rot[2]).squareRoot() }
     public var accelerationSize: Double { (acc[0] * acc[0] + acc[1] * acc[1] + acc[2] * acc[2]).squareRoot() }
