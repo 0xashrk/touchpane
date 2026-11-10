@@ -1,0 +1,89 @@
+import CryptoKit
+import Foundation
+
+/// Pairing the Watch with the Mac, and signing every request after it (decision D8).
+///
+/// The Mac shows a 6-digit code while pairing is open (it closes after a short window or one success). The Watch sends
+/// its random nonce with a proof (HMAC of both nonces under the code); the Mac checks it, and both derive the pairing
+/// key from the code and both nonces. Every later request carries the Watch's clock, a counter and an HMAC over the
+/// method, path, clock, counter and body hash, so the Mac rejects unsigned, altered, stale and replayed requests.
+/// Fine for motion data on a home network; live control needs TLS on top (D8).
+public enum Pairing {
+    public static func newCode() -> String { String(format: "%06d", Int.random(in: 0...999_999)) }
+    public static func newNonce() -> String { Data((0..<16).map { _ in UInt8.random(in: 0...255) }).base64EncodedString() }
+
+    static func codeKey(_ code: String) -> SymmetricKey {
+        SymmetricKey(data: SHA256.hash(data: Data("touchpane-code-v1:\(code)".utf8)))
+    }
+
+    /// Sent by the Watch to pair: proves it knows the code without sending it.
+    public static func proof(code: String, macNonce: String, watchNonce: String) -> String {
+        Data(HMAC<SHA256>.authenticationCode(for: Data("pair|\(macNonce)|\(watchNonce)".utf8), using: codeKey(code)))
+            .base64EncodedString()
+    }
+
+    public static func proofIsValid(_ proof: String, code: String, macNonce: String, watchNonce: String) -> Bool {
+        guard let given = Data(base64Encoded: proof) else { return false }
+        return HMAC<SHA256>.isValidAuthenticationCode(given, authenticating: Data("pair|\(macNonce)|\(watchNonce)".utf8),
+                                                      using: codeKey(code))
+    }
+
+    /// The pairing key both sides derive after a valid proof.
+    public static func key(code: String, macNonce: String, watchNonce: String) -> SymmetricKey {
+        let input = SymmetricKey(data: SHA256.hash(data: Data("touchpane-key-v1:\(code)".utf8)))
+        return HKDF<SHA256>.deriveKey(inputKeyMaterial: input, salt: Data("\(macNonce)|\(watchNonce)".utf8),
+                                      info: Data("touchpane request signing".utf8), outputByteCount: 32)
+    }
+
+    public static func keyData(_ key: SymmetricKey) -> Data { key.withUnsafeBytes { Data($0) } }
+}
+
+/// The headers on a signed request.
+public struct RequestSignature: Sendable, Equatable {
+    public static let timeHeader = "X-Touchpane-Time"
+    public static let counterHeader = "X-Touchpane-Counter"
+    public static let signatureHeader = "X-Touchpane-Signature"
+
+    public var time: Double
+    public var counter: Int
+    public var mac: String
+
+    public static func sign(method: String, path: String, body: Data, time: Double, counter: Int,
+                            key: SymmetricKey) -> RequestSignature {
+        RequestSignature(time: time, counter: counter, mac: authCode(method, path, body, time, counter, key))
+    }
+
+    static func authCode(_ method: String, _ path: String, _ body: Data, _ time: Double, _ counter: Int,
+                         _ key: SymmetricKey) -> String {
+        let bodyHash = SHA256.hash(data: body).map { String(format: "%02x", $0) }.joined()
+        let message = "\(method)|\(path)|\(String(format: "%.3f", time))|\(counter)|\(bodyHash)"
+        return Data(HMAC<SHA256>.authenticationCode(for: Data(message.utf8), using: key)).base64EncodedString()
+    }
+}
+
+/// The Mac's side: checks signatures, freshness and that each counter is used once.
+public struct SignatureVerifier: Sendable {
+    public enum Rejection: Error, Equatable { case badSignature, stale, replayed }
+
+    public let key: SymmetricKey
+    /// How far the Watch's clock may be from the Mac's, plus delivery time.
+    public let allowedSkew: Double
+    public private(set) var highestCounter = -1
+
+    public init(key: SymmetricKey, allowedSkew: Double = 30) {
+        self.key = key
+        self.allowedSkew = allowedSkew
+    }
+
+    /// Counters must increase: the Watch sends one per request and retries reuse nothing.
+    public mutating func check(method: String, path: String, body: Data, signature: RequestSignature,
+                               now: Double) -> Rejection? {
+        let expected = RequestSignature.authCode(method, path, body, signature.time, signature.counter, key)
+        guard let a = Data(base64Encoded: expected), let b = Data(base64Encoded: signature.mac), a.count == b.count,
+              zip(a, b).reduce(0, { $0 | ($1.0 ^ $1.1) }) == 0 else { return .badSignature }
+        guard abs(now - signature.time) <= allowedSkew else { return .stale }
+        guard signature.counter > highestCounter else { return .replayed }
+        highestCounter = signature.counter
+        return nil
+    }
+}
