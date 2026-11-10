@@ -26,6 +26,6 @@ struct ClockSyncTests {
         sync.add(ClockSync.Exchange(t0: 0, t1: 5, t2: 5, t3: -1))  // negative round trip
         #expect(sync.offset == nil)
         for i in 0..<5 { sync.add(exchange(Double(i), up: 0.01, down: 0.01, offset: Double(i))) }
-        #expect(sync.exchanges.count == 3 && abs(sync.offset! - 4) < 1e-9)  // equal round trips: the newest wins
+        #expect(sync.exchanges.count == 3 && abs(sync.offset! - 3) < 1e-9)  // median of the three kept  // equal round trips: the newest wins
     }
 }

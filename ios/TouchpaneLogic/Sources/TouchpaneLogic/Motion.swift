@@ -66,6 +66,23 @@ public struct MotionBatch: Codable, Sendable, Equatable {
     }
 }
 
+extension MotionBatch {
+    /// At most this many samples per batch: 1 s at 50 Hz, room for a catch-up after a short gap.
+    public static let maxSamples = 50
+
+    /// Why the Mac should refuse this batch, or nil. Readings must be in strictly increasing order, so a batch can't
+    /// rewrite history or flood the Mac.
+    public var problem: String? {
+        guard !session.isEmpty, session.count <= 64 else { return "bad session" }
+        guard sentAt.isFinite else { return "bad send time" }
+        guard samples.count <= Self.maxSamples else { return "too many samples" }
+        for (a, b) in zip(samples, samples.dropFirst()) where b.seq <= a.seq || b.watchUptime <= a.watchUptime {
+            return "samples out of order"
+        }
+        return nil
+    }
+}
+
 /// What the Mac answers to a batch: the highest sequence number it now holds, so the Watch can drop delivered samples.
 public struct BatchAck: Codable, Sendable, Equatable {
     public var through: Int

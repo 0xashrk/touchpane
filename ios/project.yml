@@ -31,7 +31,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.ashrk.TouchpaneMac
         PRODUCT_NAME: Touchpane
-        ENABLE_HARDENED_RUNTIME: NO
     info:
       path: TouchpaneMac/Info.plist
       properties:

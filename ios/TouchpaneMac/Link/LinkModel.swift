@@ -61,13 +61,15 @@ final class LinkModel {
     /// Shows a code for two minutes; one Watch can pair with it.
     func openPairing() {
         pairingCode = Pairing.newCode()
+        #if DEBUG
+        // Diagnostic for the Mac-side test client: a fixed code from the environment. The code is never logged.
+        if let fixed = ProcessInfo.processInfo.environment["TOUCHPANE_TEST_PAIRING_CODE"], fixed.count == 6 { pairingCode = fixed }
+        #endif
         pairingUntil = .now.addingTimeInterval(120)
         macNonce = Pairing.newNonce()
         failedPairs = 0
         addresses = LocalAddresses.ipv4()
-        #if DEBUG
-        trace("[link] pairing open, code \(pairingCode ?? "")")  // debug builds only, for the Mac-side test client
-        #endif
+        trace("[link] pairing open for 120 s")
     }
 
     func closePairing() {
@@ -138,7 +140,8 @@ final class LinkModel {
     }
 
     private func batch(_ request: HTTPServer.Request) -> HTTPServer.Response {
-        guard let batch = try? JSONDecoder().decode(MotionBatch.self, from: request.body), let last = batch.samples.last else {
+        guard let batch = try? JSONDecoder().decode(MotionBatch.self, from: request.body), batch.problem == nil,
+              let last = batch.samples.last else {
             return .problem(400, "bad batch")
         }
         let fresh = batch.samples.filter { $0.seq > (lastSeq[batch.session] ?? -1) }

@@ -1,7 +1,8 @@
 import Foundation
 
 /// The first model (spec section 3): a small regularised mapping from wrist orientation, relative to the neutral pose,
-/// to a point on the display. Features: the rotation vector (3 values) and its pairwise products (6), plus a constant.
+/// to a point on the display. Linear to start (the spec's first model): a constant and the rotation vector. Nine
+/// points per cross-validation fold can't support curved terms; add them only if held-out trials improve.
 /// Ridge regression, one model for u and one for v. The penalty is small because the features are radians (tilts of
 /// 0.1 to 0.3, squares near 0.01): 0.02 shrank every prediction to the centre (checked on a synthetic wrist).
 public struct OrientationFit: Codable, Sendable, Equatable {
@@ -22,7 +23,7 @@ public struct OrientationFit: Codable, Sendable, Equatable {
 
     static func features(_ q: Quaternion, neutral: Quaternion) -> [Double] {
         let r = q.relative(to: neutral).rotationVector
-        return [1, r[0], r[1], r[2], r[0] * r[0], r[1] * r[1], r[2] * r[2], r[0] * r[1], r[0] * r[2], r[1] * r[2]]
+        return [1, r[0], r[1], r[2]]
     }
 
     /// Fits on confirmed points. The neutral pose is the mean orientation of the centre target's visits, or of all

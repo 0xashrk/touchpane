@@ -33,14 +33,14 @@ public struct ClockSync: Sendable {
         if exchanges.count > window { exchanges.removeFirst(exchanges.count - window) }
     }
 
-    /// The offset from the quickest third of recent exchanges (their median): slow round trips are the ones whose
+    /// The offset from the quickest third of recent exchanges, and at least three of them (their median): slow round trips are the ones whose
     /// two directions are least likely to have taken equal time.
     public var offset: Double? {
         guard !exchanges.isEmpty else { return nil }
         // Round trips within a microsecond count as equal; ties go to the newer exchange, so a drifting clock is followed.
         func key(_ e: (offset: Int, element: Exchange)) -> (Double, Int) { ((e.element.roundTrip * 1e6).rounded(), -e.offset) }
         let fastest = exchanges.enumerated().sorted { key($0) < key($1) }
-            .map(\.element).prefix(max(1, exchanges.count / 3))
+            .map(\.element).prefix(max(3, exchanges.count / 3))
         let offsets = fastest.map(\.offset).sorted()
         return offsets[offsets.count / 2]
     }

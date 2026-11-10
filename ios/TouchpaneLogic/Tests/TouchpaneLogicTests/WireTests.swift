@@ -36,4 +36,17 @@ struct WireTests {
         let json = #"{"seq":1,"watchUptime":1,"q":[0,0,0,"nan"],"rot":[0,0,0],"acc":[0,0,0],"grav":[0,0,-1]}"#
         #expect(throws: DecodingError.self) { try decoder.decode(MotionSample.self, from: Data(json.utf8)) }
     }
+
+    @Test func batchesAreCheckedAsAWhole() {
+        func sample(_ seq: Int, _ t: Double) -> MotionSample {
+            MotionSample(seq: seq, watchUptime: t, q: [0, 0, 0, 1], rot: [0, 0, 0], acc: [0, 0, 0], grav: [0, 0, -1])
+        }
+        #expect(MotionBatch(session: "s", sentAt: 1, samples: [sample(1, 1), sample(2, 1.02)]).problem == nil)
+        #expect(MotionBatch(session: "s", sentAt: 1, samples: [sample(2, 1), sample(1, 1.02)]).problem == "samples out of order")
+        #expect(MotionBatch(session: "s", sentAt: 1, samples: [sample(1, 1), sample(2, 1)]).problem == "samples out of order")
+        #expect(MotionBatch(session: "s", sentAt: .nan, samples: []).problem == "bad send time")
+        #expect(MotionBatch(session: String(repeating: "x", count: 65), sentAt: 1, samples: []).problem == "bad session")
+        let flood = (0...MotionBatch.maxSamples).map { sample($0, Double($0)) }
+        #expect(MotionBatch(session: "s", sentAt: 1, samples: flood).problem == "too many samples")
+    }
 }
