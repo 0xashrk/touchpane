@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.2",
+    "date": "2026-11-10",
+    "title": "Start no longer crashes",
+    "summary": "Tapping Start on the Watch closed the app. It now streams.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Start works on the Watch"
+      }
+    ],
+    "changes": [
+      "The Watch app closed as soon as the first motion reading arrived, because the code that receives readings was tied to the main thread. It now receives them on Core Motion's own queue."
+    ]
+  },
+  {
     "version": "0.1.1",
     "date": "2026-11-10",
     "title": "Installs on the Watch",
