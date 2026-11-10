@@ -1,22 +1,26 @@
 # Product
 
-Written with Ash before the first screen (`ios-ux-quality`). Wins over any guideline when they disagree; update it in
-the same commit when the product moves on.
-
 ## Users and context
-Who uses Touchpane, where, and how long each look at the screen lasts.
+One person, Ash, seated at his MacBook (built-in screen) with an Apple Watch Series 10 on his left wrist. In this
+milestone he calibrates: touches targets on the screen with his left fingertip and confirms with Space, then follows
+moving markers. Sessions are short (a few minutes); he looks at the Mac screen throughout, the Watch only to start
+and check it's connected.
 
 ## The one design principle
-The sentence every feature is judged by (Ace: "a PT next to you: cut every look at the phone").
+The calibration must be trustworthy: every number the app shows comes from a confirmed measurement, and anything
+unsure (movement during a touch, disagreement between visits, a stale connection) is shown as unsure.
 
 ## Personality
-Three words.
+Precise, calm, technical.
 
 ## Anti-references
-What Touchpane must not look or sound like.
+Gamified onboarding, confetti, "AI magic" language, claims of accuracy that weren't measured.
 
 ## Design principles, in order
-1.
+1. One thing on screen at a time during calibration: the target, and what to do.
+2. State is always visible: connected or not, sample rate, accepted or retry.
+3. Measured over claimed: show errors in points and as a share of the display diagonal.
+4. Pause is always one key away.
 
 ## Accessibility for this context
-Text size, hit targets, contrast in the real setting, motion.
+Large, high-contrast targets on the Mac; Watch text readable at a glance; keyboard-only control of the Mac app.

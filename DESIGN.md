@@ -1,33 +1,34 @@
 # Design
 
-The look of Touchpane. Tokens here match `ios/Touchpane/App/DesignSystem.swift`; change both together.
+macOS app plus a minimal Watch app. Tokens match `DesignSystem.swift` (shared with the companion iPhone app).
 
 ## Scene
-Where and in what light the app is used.
+A desk, indoors, ordinary lighting. During calibration the Mac shows one target on a plain full-screen background.
 
 ## Appearance
-Light and dark rules. Every colour has one job.
+Follows the system appearance. Neutral greys; one accent (system blue) only for the current target and the primary
+action; green only for an accepted capture, red only for a rejected one or a lost connection. Every state also has
+words, never colour alone.
 
 | Token | Dark | Light | Job |
 |---|---|---|---|
-| `bg` | #000000 | #FFFFFF | background |
-| `surface` | #1C1C1E | #F2F2F7 | grouped sections, cards |
+| `bg` | #000000 | #FFFFFF | background, calibration canvas |
+| `surface` | #1C1C1E | #F2F2F7 | panels |
 | `hairline` | #38383A | #D1D1D6 | separators |
 | `ink` | #F5F5F7 | #1C1C1E | primary text |
 | `ink2` | #AEAEB2 | #636366 | secondary text |
 | `ink3` | #8E8E93 | #8E8E93 | tertiary text |
-| `accent` | #0A84FF | #007AFF | the one thing to do next |
+| `accent` | #0A84FF | #007AFF | current target, primary action |
 | `onAccent` | #FFFFFF | #FFFFFF | text on accent |
+| `good` | #30D158 | #248A3D | accepted capture |
+| `bad` | #FF453A | #D70015 | rejected capture, lost connection |
 
 ## Type
-| Role | Style |
-|---|---|
-| Screen title | 34 pt semibold |
-| Body | 17 pt |
-| Eyebrow | 12 pt semibold, uppercase, tracking 1.2, `ink2` |
+Screen title 28 pt semibold; body 15 pt (Mac) / 16 pt (Watch); numbers monospaced digits.
 
-## Space, shape, motion
-Spacing 4 8 12 16 24 32 48, margins 20; radii controls 14, cards 18; state changes 150 to 250 ms; haptics on success.
+## Calibration target
+A 44 pt ring with a 6 pt centre dot in `accent`, on `bg`; the instruction below it in `ink2`. Accepted: ring turns
+`good` with "Accepted"; retry: `bad` with the reason.
 
 ## Components
-`PrimaryButton`, `SecondaryButton`, `Eyebrow`, `PressStyle`, What's new (`Features/WhatsNew`).
+`PrimaryButton`, `SecondaryButton`, `Eyebrow`, `PressStyle`, What's new.
