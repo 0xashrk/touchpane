@@ -66,7 +66,7 @@ final class LinkModel {
         failedPairs = 0
         addresses = LocalAddresses.ipv4()
         #if DEBUG
-        print("[link] pairing open, code \(pairingCode ?? "")")  // debug builds only, for the Mac-side test client
+        trace("[link] pairing open, code \(pairingCode ?? "")")  // debug builds only, for the Mac-side test client
         #endif
     }
 
@@ -177,9 +177,15 @@ final class LinkModel {
         arrivals.removeAll { Self.now - $0.at > 10 }
         guard lastBatchAt != nil else { return }
         func ms(_ v: Double?) -> String { v.map { String(format: "%.0f", $0) } ?? "-" }
-        print("[link] rate \(String(format: "%.1f", rate))/s delay p50 \(ms(delayP50)) p95 \(ms(delayP95)) ms"
+        trace("[link] rate \(String(format: "%.1f", rate))/s delay p50 \(ms(delayP50)) p95 \(ms(delayP95)) ms"
               + " rtt p95 \(ms(clock.roundTripPercentile(0.95).map { $0 * 1000 })) ms"
               + " offset ±\(ms(clock.uncertainty.map { $0 * 1000 })) ms gaps \(gaps) rejected \(rejected) received \(received)"
               + (isStale ? " STALE" : ""))
     }
+}
+
+/// Console line, flushed at once so it shows up when stdout goes to a file (`open --stdout`).
+func trace(_ line: String) {
+    print(line)
+    fflush(stdout)
 }
