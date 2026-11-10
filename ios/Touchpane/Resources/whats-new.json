@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.1",
+    "date": "2026-11-10",
+    "title": "Installs on the Watch",
+    "summary": "The Watch app now has an icon, which it needs to install on the Watch.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Watch app installs from the iPhone"
+      }
+    ],
+    "changes": [
+      "Added the app icon to the Watch and iPhone apps; without it the Watch refused to install Touchpane."
+    ]
+  },
+  {
     "version": "0.1.0",
     "date": "2026-11-10",
     "title": "Watch to Mac link",
