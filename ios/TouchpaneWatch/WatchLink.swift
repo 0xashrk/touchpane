@@ -93,7 +93,9 @@ final class WatchLink {
         pending = []
         dropped = 0
         motion.deviceMotionUpdateInterval = 1.0 / 50
-        motion.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: OperationQueue()) { [weak self] m, _ in
+        // @Sendable: Core Motion calls this on its own queue. Without it the closure inherits the main actor and Swift
+        // traps on the first reading (crashed on Start, 10 Nov).
+        motion.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: OperationQueue()) { @Sendable [weak self] m, _ in
             guard let m else { return }
             let a = m.attitude.quaternion, r = m.rotationRate, u = m.userAcceleration, g = m.gravity
             let sample = (t: m.timestamp, q: [a.x, a.y, a.z, a.w], rot: [r.x, r.y, r.z], acc: [u.x, u.y, u.z], grav: [g.x, g.y, g.z])
