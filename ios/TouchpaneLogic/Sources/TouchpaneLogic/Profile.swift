@@ -1,0 +1,38 @@
+import Foundation
+
+/// The active calibration (spec section 4, "Saved profile"): the fitted mapping, the display it was fitted on, the
+/// session it came from and how well it checked. Live control uses it; recalibrating replaces it.
+public struct Profile: Codable, Sendable, Equatable {
+    public var fit: OrientationFit
+    public var display: DisplayInfo
+    public var sessionID: String
+    public var createdAt: Date
+    /// Held-out median error as a share of the display diagonal; nil if the check couldn't run.
+    public var medianShare: Double?
+    /// Recorded double-thrust profile, when Ash has taught one.
+    public var thrust: ThrustProfile?
+
+    public init(fit: OrientationFit, display: DisplayInfo, sessionID: String, createdAt: Date, medianShare: Double?,
+                thrust: ThrustProfile? = nil) {
+        self.fit = fit
+        self.display = display
+        self.sessionID = sessionID
+        self.createdAt = createdAt
+        self.medianShare = medianShare
+        self.thrust = thrust
+    }
+
+    public static func load(from url: URL) -> Profile? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try? decoder.decode(Profile.self, from: data)
+    }
+
+    public func save(to url: URL) throws {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        try encoder.encode(self).write(to: url, options: [.atomic])
+    }
+}
