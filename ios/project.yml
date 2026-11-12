@@ -18,7 +18,7 @@ settings:
     MARKETING_VERSION: "0.1.2"     # one version for all three apps; bump with every install
     CURRENT_PROJECT_VERSION: "3"
 targets:
-  # The Mac app: pairing, calibration, sessions. Runs the listener the Watch streams to.
+  # The Mac app: pairing, calibration, sessions, live control. Runs the HTTPS listener the Watch streams to.
   TouchpaneMac:
     type: application
     platform: macOS
@@ -64,11 +64,11 @@ targets:
         NSMotionUsageDescription: Touchpane sends your wrist's motion to your Mac to calibrate touch on its screen.
         NSLocalNetworkUsageDescription: Touchpane sends your wrist's motion to your Mac on your local network.
         NSAppTransportSecurity:
-          NSAllowsLocalNetworking: true   # plain HTTP to the Mac's local address; every request is signed (D8)
+          NSAllowsLocalNetworking: true   # HTTPS to the Mac's local address with a pinned self-signed certificate (D10)
     dependencies:
       - package: TouchpaneLogic
 
-  # The iPhone companion: carries the Watch app onto the Watch, and can become the relay (D4).
+  # The iPhone companion: carries the Watch app onto the Watch and scans the Mac's pairing QR code for it (D11).
   Touchpane:
     type: application
     platform: iOS
@@ -82,6 +82,7 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Touchpane
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSCameraUsageDescription: Touchpane scans the pairing code your Mac shows, to pair your Watch.
     dependencies:
       - package: TouchpaneLogic
       - target: TouchpaneWatch

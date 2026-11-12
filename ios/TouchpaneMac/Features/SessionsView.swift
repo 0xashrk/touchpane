@@ -11,21 +11,26 @@ struct SessionsView: View {
     @State private var problem: String?
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Sessions").font(.system(size: 28, weight: .semibold))
-                Text("Stored on this Mac only, in \(Storage.sessions.folder.path).")
-                    .font(.system(size: 13)).foregroundStyle(Theme.ink3).textSelection(.enabled)
-                if let problem { Text(problem).font(.system(size: 13)).foregroundStyle(Theme.bad) }
+        Form {
+            Section {
                 if entries.isEmpty {
-                    Text("No sessions yet. Calibrate to record one.").font(.system(size: 15)).foregroundStyle(Theme.ink2)
+                    Text("No sessions yet. Each calibration saves one.").foregroundStyle(.secondary)
                 }
                 ForEach(entries) { entry in row(entry) }
+            } header: {
+                Text("Saved on this Mac")
+            } footer: {
+                VStack(alignment: .leading, spacing: 4) {
+                    if let problem { Text(problem).foregroundStyle(Theme.bad) }
+                    HStack(spacing: 4) {
+                        Text("Stored only on this Mac.")
+                        Button("Show in Finder") { NSWorkspace.shared.open(Storage.sessions.folder) }.buttonStyle(.link)
+                    }
+                }
             }
-            .padding(Theme.margin)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Theme.bg)
+        .formStyle(.grouped)
+        .navigationTitle("Sessions")
         .task { reload() }
         .onChange(of: calibration.isOpen) { _, open in if !open { reload() } }
         .confirmationDialog("Delete session \(pendingDelete?.id ?? "")?", isPresented: .init(
@@ -37,18 +42,15 @@ struct SessionsView: View {
     }
 
     private func row(_ entry: SessionStore.Entry) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 16) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(entry.id).font(.system(size: 15, weight: .semibold).monospacedDigit()).foregroundStyle(Theme.ink)
-                Text(summaries[entry.id] ?? ByteCountFormatter.string(fromByteCount: Int64(entry.bytes), countStyle: .file))
-                    .font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.ink2)
+        LabeledContent {
+            HStack {
+                Button("Export…") { export(entry) }
+                Button("Delete…", role: .destructive) { pendingDelete = entry }
             }
-            Spacer()
-            Button("Export…") { export(entry) }.accessibilityIdentifier("export-\(entry.id)")
-            Button("Delete…", role: .destructive) { pendingDelete = entry }.accessibilityIdentifier("delete-\(entry.id)")
+        } label: {
+            Text(entry.createdAt.formatted(date: .abbreviated, time: .shortened))
+            Text(summaries[entry.id] ?? ByteCountFormatter.string(fromByteCount: Int64(entry.bytes), countStyle: .file))
         }
-        .padding(12)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
     private func reload() {
@@ -59,8 +61,8 @@ struct SessionsView: View {
                 guard let r = try? Storage.sessions.load(e.id) else { continue }
                 let accepted = r.points.filter(\.accepted).count, traced = r.traces.filter(\.accepted).count
                 let size = ByteCountFormatter.string(fromByteCount: Int64(e.bytes), countStyle: .file)
-                s[e.id] = "\(r.samples.count) samples, \(accepted)/\(r.points.count) touches and \(traced)/\(r.traces.count)"
-                    + " traces accepted, \(size). \(r.notes)"
+                s[e.id] = "\(accepted) of \(r.points.count) touches, \(traced) of \(r.traces.count) traces accepted · "
+                    + "\(r.samples.count) samples · \(size)" + (r.notes.isEmpty ? "" : " · \(r.notes)")
             }
             await MainActor.run { summaries = s }
         }

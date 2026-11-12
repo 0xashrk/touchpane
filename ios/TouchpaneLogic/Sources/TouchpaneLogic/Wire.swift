@@ -1,7 +1,7 @@
 import Foundation
 
-/// The Watch to Mac protocol: small JSON bodies over HTTP on the local network. Paths: `GET /hello`, `POST /pair`, then
-/// signed `POST /time` and `POST /batch` (decision D8).
+/// The Watch to Mac protocol: small JSON bodies over HTTPS on the local network (D10). Paths: `GET /hello`,
+/// `POST /pair`, then signed `POST /time`, `POST /batch` and `POST /control` (decision D8).
 public enum Wire {
     public static let port: UInt16 = 47300
 
@@ -11,6 +11,45 @@ public enum Wire {
         public init(macNonce: String, pairingOpen: Bool) {
             self.macNonce = macNonce
             self.pairingOpen = pairingOpen
+        }
+    }
+
+    /// The Mac's answer to a valid pairing: its certificate fingerprint and the binding (see
+    /// `Pairing.certificateBinding`).
+    public struct PairReply: Codable, Sendable, Equatable {
+        public var fingerprint: String
+        public var binding: String
+        public init(fingerprint: String, binding: String) {
+            self.fingerprint = fingerprint
+            self.binding = binding
+        }
+    }
+
+    /// The Watch's control buttons (spec section 1): arm or stop control, or choose a mode.
+    public struct ControlRequest: Codable, Sendable, Equatable {
+        public enum Action: String, Codable, Sendable { case arm, disarm, mode }
+        public var action: Action
+        public var mode: ControlEngine.Mode?
+        public init(action: Action, mode: ControlEngine.Mode? = nil) {
+            self.action = action
+            self.mode = mode
+        }
+    }
+
+    /// Control as the Mac sees it, sent back on every control request and batch so the Watch shows the truth.
+    /// `lastClick` is the id of the newest click the Mac posted: the Watch buzzes when it changes.
+    public struct ControlState: Codable, Sendable, Equatable {
+        public var allowedOnMac: Bool
+        public var armed: Bool
+        public var mode: ControlEngine.Mode
+        public var reason: String?
+        public var lastClick: Int
+        public init(allowedOnMac: Bool, armed: Bool, mode: ControlEngine.Mode, reason: String?, lastClick: Int) {
+            self.allowedOnMac = allowedOnMac
+            self.armed = armed
+            self.mode = mode
+            self.reason = reason
+            self.lastClick = lastClick
         }
     }
 

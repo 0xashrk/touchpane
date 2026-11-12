@@ -83,8 +83,13 @@ extension MotionBatch {
     }
 }
 
-/// What the Mac answers to a batch: the highest sequence number it now holds, so the Watch can drop delivered samples.
+/// What the Mac answers to a batch: the highest sequence number it now holds, so the Watch can drop delivered samples,
+/// and the control state.
 public struct BatchAck: Codable, Sendable, Equatable {
     public var through: Int
-    public init(through: Int) { self.through = through }
+    public var control: Wire.ControlState?
+    public init(through: Int, control: Wire.ControlState? = nil) {
+        self.through = through
+        self.control = control
+    }
 }

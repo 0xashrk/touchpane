@@ -2,8 +2,9 @@ import Foundation
 import Network
 import TouchpaneLogic
 
-/// A minimal HTTP/1.1 server on the local network (Network.framework): one request at a time per connection, kept
-/// alive so each Watch batch doesn't pay for a new connection. Refuses anything not from a local address.
+/// A minimal HTTP/1.1 server over TLS on the local network (Network.framework, D10): one request at a time per
+/// connection, kept alive so each Watch batch doesn't pay for a new handshake. Refuses anything not from a local
+/// address.
 final class HTTPServer: @unchecked Sendable {
     struct Request: Sendable {
         let method: String
@@ -31,8 +32,12 @@ final class HTTPServer: @unchecked Sendable {
     private let handler: Handler
     private let queue = DispatchQueue(label: "dev.ashrk.touchpane.http")
 
-    init(port: UInt16, handler: @escaping Handler) throws {
-        let parameters = NWParameters.tcp
+    init(port: UInt16, identity: SecIdentity, handler: @escaping Handler) throws {
+        let tls = NWProtocolTLS.Options()
+        guard let secIdentity = sec_identity_create(identity) else { throw TLSIdentity.Failure.keychain("unusable TLS identity") }
+        sec_protocol_options_set_local_identity(tls.securityProtocolOptions, secIdentity)
+        sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv12)
+        let parameters = NWParameters(tls: tls, tcp: NWProtocolTCP.Options())
         parameters.allowLocalEndpointReuse = true
         listener = try NWListener(using: parameters, on: NWEndpoint.Port(rawValue: port)!)
         self.handler = handler

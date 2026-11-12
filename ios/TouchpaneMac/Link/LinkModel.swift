@@ -35,10 +35,27 @@ final class LinkModel {
 
     func unsubscribe(_ id: UUID) { subscribers[id] = nil }
 
+    /// Live control's answer to the Watch's control buttons, and its state for every acknowledgement.
+    @ObservationIgnored var onControl: ((Wire.ControlRequest) -> Wire.ControlState)?
+    @ObservationIgnored var controlState: (() -> Wire.ControlState)?
+    /// SHA-256 of the TLS certificate the Watch pins.
+    private(set) var fingerprint: String?
+    /// The QR invite while pairing is open.
+    private(set) var invite: PairingInvite?
+    /// When the latest Watch paired (to confirm it on screen).
+    private(set) var pairedAt: Date?
+    /// The paired Watch used the QR secret (strong enough for control), not the typed code.
+    private(set) var pairedByInvite = UserDefaults.standard.bool(forKey: LinkModel.strongKey)
+    private static let strongKey = "pairedByInvite"
+
     private var server: HTTPServer?
     private var macNonce = Pairing.newNonce()
     private var failedPairs = 0
-    private var verifier: SignatureVerifier? = KeyStore.read().map { SignatureVerifier(key: SymmetricKey(data: $0)) }
+    private var verifier: SignatureVerifier? = KeyStore.read().map {
+        SignatureVerifier(key: SymmetricKey(data: $0),
+                          highestCounter: UserDefaults.standard.object(forKey: LinkModel.counterKey) as? Int ?? -1)
+    }
+    private static let counterKey = "highestRequestCounter"
     private var lastSeq: [String: Int] = [:]
     private var arrivals: [(at: Double, count: Int)] = []
     private var logTask: Task<Void, Never>?
@@ -48,7 +65,9 @@ final class LinkModel {
     func start() {
         guard server == nil else { return }
         do {
-            let server = try HTTPServer(port: Wire.port) { [weak self] request in
+            let tls = try TLSIdentity.loadOrCreate()
+            fingerprint = tls.fingerprint
+            let server = try HTTPServer(port: Wire.port, identity: tls.identity) { [weak self] request in
                 guard let self else { return .problem(503, "closing") }
                 return await self.handle(request)
             }
@@ -67,27 +86,36 @@ final class LinkModel {
 
     // MARK: pairing
 
-    /// Shows a code for two minutes; one Watch can pair with it.
+    /// Opens pairing for three minutes: a QR invite for the iPhone to scan (D11), and a 6-digit code to type on the
+    /// Watch as a fallback. One Watch can pair with either.
     func openPairing() {
         pairingCode = Pairing.newCode()
         #if DEBUG
         // Diagnostic for the Mac-side test client: a fixed code from the environment. The code is never logged.
         if let fixed = ProcessInfo.processInfo.environment["TOUCHPANE_TEST_PAIRING_CODE"], fixed.count == 6 { pairingCode = fixed }
         #endif
-        pairingUntil = .now.addingTimeInterval(120)
+        pairingUntil = .now.addingTimeInterval(180)
         macNonce = Pairing.newNonce()
         failedPairs = 0
         addresses = LocalAddresses.ipv4()
-        trace("[link] pairing open for 120 s")
+        invite = fingerprint.map {
+            PairingInvite(hosts: addresses, port: Wire.port, secret: PairingInvite.newSecret(), fingerprint: $0,
+                          expires: pairingUntil!.timeIntervalSince1970)
+        }
+        trace("[link] pairing open for 180 s")
     }
 
     func closePairing() {
         pairingCode = nil
         pairingUntil = nil
+        invite = nil
     }
 
     func forgetWatch() {
         KeyStore.delete()
+        UserDefaults.standard.removeObject(forKey: Self.counterKey)
+        UserDefaults.standard.removeObject(forKey: Self.strongKey)
+        pairedByInvite = false
         verifier = nil
         isPaired = false
     }
@@ -102,9 +130,13 @@ final class LinkModel {
             return .json(Wire.Hello(macNonce: macNonce, pairingOpen: pairingOpen))
         case ("POST", "/pair"):
             return pair(request)
-        case ("POST", "/time"), ("POST", "/batch"):
+        case ("POST", "/time"), ("POST", "/batch"), ("POST", "/control"):
             guard let problem = verify(request) else {
-                return request.path == "/time" ? time(request) : batch(request)
+                switch request.path {
+                case "/time": return time(request)
+                case "/batch": return batch(request)
+                default: return control(request)
+                }
             }
             rejected += 1
             return .problem(401, problem)
@@ -114,9 +146,15 @@ final class LinkModel {
     }
 
     private func pair(_ request: HTTPServer.Request) -> HTTPServer.Response {
-        guard pairingOpen, let code = pairingCode else { return .problem(403, "pairing is closed: open it on the Mac") }
+        guard pairingOpen, let fingerprint else {
+            return .problem(403, "pairing is closed: open it on the Mac")
+        }
+        // The proof may use the scanned secret or the typed code.
+        let secrets = [invite?.secret, pairingCode].compactMap { $0 }
         guard let body = try? JSONDecoder().decode(Wire.PairRequest.self, from: request.body), body.macNonce == macNonce,
-              Pairing.proofIsValid(body.proof, code: code, macNonce: macNonce, watchNonce: body.watchNonce) else {
+              let code = secrets.first(where: {
+                  Pairing.proofIsValid(body.proof, code: $0, macNonce: macNonce, watchNonce: body.watchNonce)
+              }) else {
             failedPairs += 1
             if failedPairs >= 5 { closePairing() }  // no guessing the code
             return .problem(403, "wrong code")
@@ -124,9 +162,16 @@ final class LinkModel {
         let key = Pairing.key(code: code, macNonce: macNonce, watchNonce: body.watchNonce)
         KeyStore.write(Pairing.keyData(key))
         verifier = SignatureVerifier(key: key)
+        UserDefaults.standard.removeObject(forKey: Self.counterKey)
         isPaired = true
+        pairedAt = .now
+        // D8: a typed 6-digit code is fine for motion data but never authorises control; only the scanned secret does.
+        pairedByInvite = code == invite?.secret
+        UserDefaults.standard.set(pairedByInvite, forKey: Self.strongKey)
         closePairing()
-        return .json(Wire.Problem("paired"))
+        // The Watch saw this certificate on this very connection; the binding shows it's ours (D10).
+        return .json(Wire.PairReply(fingerprint: fingerprint,
+                                    binding: Pairing.certificateBinding(fingerprint: fingerprint, key: key)))
     }
 
     private func verify(_ request: HTTPServer.Request) -> String? {
@@ -137,7 +182,16 @@ final class LinkModel {
         let signature = RequestSignature(time: time, counter: counter, mac: mac)
         let rejection = verifier!.check(method: request.method, path: request.path, body: request.body, signature: signature,
                                         now: Date().timeIntervalSince1970)
+        if rejection == nil { UserDefaults.standard.set(verifier!.highestCounter, forKey: Self.counterKey) }
         return rejection.map { "\($0)" }
+    }
+
+    private func control(_ request: HTTPServer.Request) -> HTTPServer.Response {
+        guard let body = try? JSONDecoder().decode(Wire.ControlRequest.self, from: request.body) else {
+            return .problem(400, "bad control request")
+        }
+        guard let onControl else { return .problem(503, "control isn't available") }
+        return .json(onControl(body))
     }
 
     private func time(_ request: HTTPServer.Request) -> HTTPServer.Response {
@@ -170,7 +224,7 @@ final class LinkModel {
             let delivered = MotionBatch(session: batch.session, sentAt: batch.sentAt, samples: fresh)
             for handler in subscribers.values { handler(delivered) }
         }
-        return .json(BatchAck(through: lastSeq[batch.session] ?? last.seq))
+        return .json(BatchAck(through: lastSeq[batch.session] ?? last.seq, control: controlState?()))
     }
 
     // MARK: stats

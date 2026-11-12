@@ -2,9 +2,11 @@ import CoreMotion
 import CryptoKit
 import Foundation
 import TouchpaneLogic
+import WatchKit
 
 /// Pairs with the Mac and streams device motion to it: 50 Hz samples, sent in batches every 100 ms, oldest first, kept
 /// until the Mac acknowledges them (up to 10 s, then the oldest are dropped and counted). A clock exchange every 2 s.
+/// Everything goes over HTTPS to the Mac's pinned certificate (D10). Control buttons arm, stop and switch modes.
 @MainActor @Observable
 final class WatchLink {
     enum Phase: Equatable { case idle, streaming, paused }
@@ -12,7 +14,8 @@ final class WatchLink {
     var host: String = UserDefaults.standard.string(forKey: "macHost") ?? "" {
         didSet { UserDefaults.standard.set(host, forKey: "macHost") }
     }
-    private(set) var isPaired = WatchKeyStore.read() != nil && !(UserDefaults.standard.string(forKey: "macHost") ?? "").isEmpty
+    private(set) var isPaired = WatchKeyStore.read() != nil && UserDefaults.standard.string(forKey: "macFingerprint") != nil
+        && !(UserDefaults.standard.string(forKey: "macHost") ?? "").isEmpty
     private(set) var phase: Phase = .idle
     private(set) var problem: String?
     private(set) var busy = false
@@ -23,15 +26,12 @@ final class WatchLink {
     private(set) var sent = 0
     private(set) var lastRoundTripMs: Double?
     private(set) var lastAckAt: Date?
+    /// Control as the Mac last reported it.
+    private(set) var control: Wire.ControlState?
 
     private let motion = CMMotionManager()
-    private let session: URLSession = {
-        let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 2
-        config.httpMaximumConnectionsPerHost = 1
-        config.waitsForConnectivity = false
-        return URLSession(configuration: config)
-    }()
+    private let pinning = PinningDelegate(pinned: UserDefaults.standard.string(forKey: "macFingerprint"))
+    private let session: URLSession
     private var key: SymmetricKey? = WatchKeyStore.read().map { SymmetricKey(data: $0) }
     private var counter = UserDefaults.standard.integer(forKey: "requestCounter")
     private var pending: [MotionSample] = []
@@ -40,43 +40,94 @@ final class WatchLink {
     private var lastExchange: ClockSync.Exchange?
     private var loops: [Task<Void, Never>] = []
     private var rateWindow: [Double] = []
+    /// The delayed arm after Start control, cancelled by Stop, pause or forgetting the Mac.
+    private var armTask: Task<Void, Never>?
+
+    init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 2
+        config.httpMaximumConnectionsPerHost = 1
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config, delegate: pinning, delegateQueue: nil)
+    }
 
     static var uptime: Double { ProcessInfo.processInfo.systemUptime }
 
-    private func url(_ path: String) -> URL? { URL(string: "http://\(host.trimmingCharacters(in: .whitespaces)):\(Wire.port)\(path)") }
+    private func url(_ path: String, host: String? = nil) -> URL? {
+        URL(string: "https://\((host ?? self.host).trimmingCharacters(in: .whitespaces)):\(Wire.port)\(path)")
+    }
 
     // MARK: pairing
 
+    /// Pairing from the iPhone's scan of the Mac's QR code (D11): tries each address until one answers.
+    func accept(_ invite: PairingInvite) async {
+        guard invite.expires > Date().timeIntervalSince1970 else {
+            problem = "That code has expired. Show a new one on the Mac and scan again."
+            return
+        }
+        for candidate in invite.hosts {
+            if await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) { return }
+        }
+    }
+
+    /// Typed fallback: the Mac's address and the 6-digit code it shows.
     func pair(code: String) async {
+        _ = await pair(code: code, host: host, expectedFingerprint: nil)
+    }
+
+    private func pair(code: String, host candidate: String, expectedFingerprint: String?) async -> Bool {
         problem = nil
         busy = true
         defer { busy = false }
-        guard let helloURL = url("/hello"), let pairURL = url("/pair") else { problem = "Check the Mac address."; return }
+        guard let helloURL = url("/hello", host: candidate), let pairURL = url("/pair", host: candidate) else {
+            problem = "Check the Mac address."
+            return false
+        }
+        let previous = UserDefaults.standard.string(forKey: "macFingerprint")
+        // Scanned: only the Mac's own certificate. Typed: any for now; the signed reply proves it below.
+        pinning.pin(expectedFingerprint)
+        var paired = false
+        defer { if !paired { pinning.pin(previous) } }
         do {
             let (data, _) = try await session.data(from: helloURL)
             let hello = try JSONDecoder().decode(Wire.Hello.self, from: data)
-            guard hello.pairingOpen else { problem = "Pairing is closed. On the Mac, choose Pair a Watch."; return }
+            guard hello.pairingOpen else { problem = "Pairing is closed. On the Mac, choose Pair a Watch."; return false }
             let watchNonce = Pairing.newNonce()
             let body = Wire.PairRequest(macNonce: hello.macNonce, watchNonce: watchNonce,
                                         proof: Pairing.proof(code: code, macNonce: hello.macNonce, watchNonce: watchNonce))
             var request = URLRequest(url: pairURL)
             request.httpMethod = "POST"
             request.httpBody = try JSONEncoder().encode(body)
-            let (_, response) = try await session.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { problem = "Wrong code, or pairing closed."; return }
+            let (replyData, response) = try await session.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { problem = "Wrong code, or pairing closed."; return false }
             let key = Pairing.key(code: code, macNonce: hello.macNonce, watchNonce: watchNonce)
+            guard let reply = try? JSONDecoder().decode(Wire.PairReply.self, from: replyData),
+                  reply.fingerprint == pinning.lastSeen, expectedFingerprint.map({ $0 == reply.fingerprint }) ?? true,
+                  Pairing.certificateBindingIsValid(reply.binding, fingerprint: reply.fingerprint, key: key) else {
+                problem = "The Mac's certificate didn't check out. Pair again on your home network."
+                return false
+            }
             WatchKeyStore.write(Pairing.keyData(key))
+            UserDefaults.standard.set(reply.fingerprint, forKey: "macFingerprint")
+            pinning.pin(reply.fingerprint)
             self.key = key
+            host = candidate
             isPaired = true
+            paired = true
+            return true
         } catch {
-            problem = "Can't reach the Mac at \(host). Same Wi-Fi? (\((error as NSError).code))"
+            problem = "Can't reach the Mac at \(candidate). Same Wi-Fi? (\((error as NSError).code))"
+            return false
         }
     }
 
     func forgetMac() {
         pause()
         WatchKeyStore.delete()
+        UserDefaults.standard.removeObject(forKey: "macFingerprint")
+        pinning.pin(nil)
         key = nil
+        control = nil
         isPaired = false
     }
 
@@ -113,6 +164,9 @@ final class WatchLink {
     }
 
     func pause() {
+        armTask?.cancel()
+        armTask = nil
+        if control?.armed == true { Task { await sendControl(.init(action: .disarm)) } }
         motion.stopDeviceMotionUpdates()
         loops.forEach { $0.cancel() }
         loops = []
@@ -147,6 +201,7 @@ final class WatchLink {
         sent += before - pending.count
         queued = pending.count
         lastAckAt = .now
+        if let state = ack.control { update(state) }
     }
 
     private func syncClock() async {
@@ -157,6 +212,43 @@ final class WatchLink {
         let exchange = ClockSync.Exchange(t0: t0, t1: reply.t1, t2: reply.t2, t3: Self.uptime)
         lastExchange = exchange
         lastRoundTripMs = exchange.roundTrip * 1000
+    }
+
+    // MARK: control
+
+    /// Start control: streams if needed, then asks the Mac to arm (it arms only if Ash allowed it there).
+    func startControl() {
+        if phase != .streaming { start() }
+        armTask?.cancel()
+        armTask = Task {
+            // Give the first batches and a clock exchange a moment so the Mac sees fresh motion.
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled else { return }
+            await sendControl(.init(action: .arm))
+        }
+    }
+
+    /// Stop wins over a pending Start: the delayed arm is cancelled before the disarm goes out.
+    func stopControl() {
+        armTask?.cancel()
+        armTask = nil
+        Task { await sendControl(.init(action: .disarm)) }
+    }
+
+    func setMode(_ mode: ControlEngine.Mode) { Task { await sendControl(.init(action: .mode, mode: mode)) } }
+
+    private func sendControl(_ request: Wire.ControlRequest) async {
+        guard let body = try? JSONEncoder().encode(request), let data = await signedPost("/control", body: body),
+              let state = try? JSONDecoder().decode(Wire.ControlState.self, from: data) else { return }
+        update(state)
+    }
+
+    /// A click the Mac posted since the last state buzzes once (spec section 5: "Give a brief haptic after the Mac
+    /// acknowledges the action").
+    private func update(_ state: Wire.ControlState) {
+        if let old = control, state.lastClick > old.lastClick { WKInterfaceDevice.current().play(.click) }
+        if control?.armed == true, !state.armed { WKInterfaceDevice.current().play(.stop) }
+        control = state
     }
 
     /// Signs and posts; nil on any failure (shown as the problem line).
@@ -183,7 +275,9 @@ final class WatchLink {
             problem = nil
             return data
         } catch {
-            problem = "Can't reach the Mac (\((error as NSError).code))."
+            problem = (error as NSError).code == NSURLErrorCancelled
+                ? "The Mac's certificate changed. Forget the Mac and pair again."
+                : "Can't reach the Mac (\((error as NSError).code))."
             return nil
         }
     }

@@ -44,8 +44,11 @@ public struct ControlEngine: Sendable {
     public private(set) var clicks = 0
 
     private var pointer: PointerTrack
-    private var thrust: ThrustRecognizer
+    /// Nil until Ash has taught his double thrust and ordinary movement (spec section 5, step 1): no clicks before.
+    private var thrust: ThrustRecognizer?
     private var lastSampleAt: Double?
+    /// Mac time control was armed: motion must start arriving within `staleAfter` of it.
+    private var armedAt = 0.0
     /// How far back the click position is taken from when a push is recognised.
     public static let freezeLead = 0.15
     /// Scroll and zoom measure tilt from where the wrist was when the mode was chosen.
@@ -53,21 +56,22 @@ public struct ControlEngine: Sendable {
     private var zoomHeld: (inward: Bool, next: Double)?
     private var nextClickID: Int
 
-    public init(fit: OrientationFit, thrust: ThrustProfile = .standard, settings: Settings = Settings(),
-                firstClickID: Int = 1) {
+    public init(fit: OrientationFit, thrust: ThrustProfile?, settings: Settings = Settings(), firstClickID: Int = 1) {
         pointer = PointerTrack(fit: fit)
-        self.thrust = ThrustRecognizer(profile: thrust)
+        self.thrust = thrust.map { ThrustRecognizer(profile: $0) }
         self.settings = settings
         nextClickID = firstClickID
     }
 
     public var latest: ScreenPoint? { pointer.latest }
-    public var isGesturing: Bool { thrust.isGesturing }
+    public var isGesturing: Bool { thrust?.isGesturing ?? false }
+    public var clicksEnabled: Bool { thrust != nil }
 
-    /// Arms control. Starts fresh: no history from before the pause can produce an action.
-    public mutating func arm() {
+    /// Arms control at Mac time `now`. Starts fresh: no history from before the pause can produce an action.
+    public mutating func arm(now: Double) {
         armed = true
         pauseReason = nil
+        armedAt = now
         resetMotion()
     }
 
@@ -80,14 +84,14 @@ public struct ControlEngine: Sendable {
     public mutating func setMode(_ m: Mode) {
         guard m != mode else { return }
         mode = m
-        thrust.reset()
+        thrust?.reset()
         reference = nil
         zoomHeld = nil
     }
 
     private mutating func resetMotion() {
         pointer.reset()
-        thrust.reset()
+        thrust?.reset()
         reference = nil
         zoomHeld = nil
         lastSampleAt = nil
@@ -107,18 +111,18 @@ public struct ControlEngine: Sendable {
         let before = pointer.point(at: t - Self.freezeLead)
         let p = pointer.update(s.quaternion, at: t)
         if late {
-            thrust.reset()
+            thrust?.reset()
             return []
         }
         switch mode {
         case .pointer:
-            if let click = thrust.ingest(s, at: t, frozenAt: before ?? p) {
+            if let click = thrust?.ingest(s, at: t, frozenAt: before ?? p) {
                 let id = nextClickID
                 nextClickID += 1
                 clicks += 1
                 return [.click(id: id, at: click.frozen ?? p)]
             }
-            return thrust.isGesturing ? [] : [.move(p)]
+            return isGesturing ? [] : [.move(p)]
         case .scroll:
             let tilt = tilt(p)
             let beyond = abs(tilt) - settings.scrollDeadzone
@@ -146,10 +150,6 @@ public struct ControlEngine: Sendable {
     /// Call often (every frame or ~20 ms): disarms when motion stops arriving.
     public mutating func tick(now: Double) {
         guard armed else { return }
-        if let last = lastSampleAt, now - last > settings.staleAfter { disarm(.stale) }
+        if now - (lastSampleAt ?? armedAt) > settings.staleAfter { disarm(.stale) }
     }
-
-    /// Before the first sample arrives after arming, `tick` can't judge staleness; the app should also disarm when the
-    /// link reports stale.
-    public var lastMotionAt: Double? { lastSampleAt }
 }

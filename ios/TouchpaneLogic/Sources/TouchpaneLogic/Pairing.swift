@@ -8,7 +8,8 @@ import Foundation
 /// key from the code and both nonces. Every later request carries the Watch's clock, a counter and an HMAC over the
 /// method, path, wall-clock time (Unix seconds, only for freshness), counter and body hash, so the Mac rejects
 /// unsigned, altered, stale and replayed requests.
-/// Fine for motion data on a home network; live control needs TLS on top (D8).
+/// Live control adds TLS on top (D10): the pairing reply binds the Mac's certificate fingerprint to the pairing key,
+/// and the Watch pins it.
 public enum Pairing {
     public static func newCode() -> String { String(format: "%06d", Int.random(in: 0...999_999)) }
     public static func newNonce() -> String { Data((0..<16).map { _ in UInt8.random(in: 0...255) }).base64EncodedString() }
@@ -37,6 +38,18 @@ public enum Pairing {
     }
 
     public static func keyData(_ key: SymmetricKey) -> Data { key.withUnsafeBytes { Data($0) } }
+
+    /// The Mac's proof, in the pairing reply, that the certificate the Watch saw on this connection is its own: an
+    /// HMAC of the fingerprint under the new pairing key. A machine in the middle without the key can't make one for
+    /// its own certificate.
+    public static func certificateBinding(fingerprint: String, key: SymmetricKey) -> String {
+        Data(HMAC<SHA256>.authenticationCode(for: Data("cert|\(fingerprint)".utf8), using: key)).base64EncodedString()
+    }
+
+    public static func certificateBindingIsValid(_ binding: String, fingerprint: String, key: SymmetricKey) -> Bool {
+        guard let given = Data(base64Encoded: binding) else { return false }
+        return HMAC<SHA256>.isValidAuthenticationCode(given, authenticating: Data("cert|\(fingerprint)".utf8), using: key)
+    }
 }
 
 /// The headers on a signed request.
@@ -77,9 +90,12 @@ public struct SignatureVerifier: Sendable {
     public let allowedSkew: Double
     public private(set) var highestCounter = -1
 
-    public init(key: SymmetricKey, allowedSkew: Double = 30) {
+    /// `highestCounter`: the last accepted counter, kept across launches so a request captured before a restart
+    /// can't be replayed after it.
+    public init(key: SymmetricKey, allowedSkew: Double = 30, highestCounter: Int = -1) {
         self.key = key
         self.allowedSkew = allowedSkew
+        self.highestCounter = highestCounter
     }
 
     /// Counters must increase: the Watch sends one per request and retries reuse nothing.

@@ -149,8 +149,8 @@ struct ThrustTests {
 
 struct ControlEngineTests {
     func engine() -> ControlEngine {
-        var e = ControlEngine(fit: unitFit)
-        e.arm()
+        var e = ControlEngine(fit: unitFit, thrust: .standard)
+        e.arm(now: 100)
         return e
     }
 
@@ -160,7 +160,7 @@ struct ControlEngineTests {
     }
 
     @Test func nothingHappensUntilArmed() {
-        var e = ControlEngine(fit: unitFit)
+        var e = ControlEngine(fit: unitFit, thrust: .standard)
         var m = Motion()
         m.doubleThrust()
         #expect(run(&e, m).isEmpty)
@@ -206,8 +206,29 @@ struct ControlEngineTests {
         more.samples = []
         more.still(0.2)
         #expect(run(&e, more).isEmpty)
-        e.arm()
+        e.arm(now: more.t)
         #expect(!run(&e, { var n = more; n.samples = []; n.still(0.2); return n }()).isEmpty)
+    }
+
+    @Test func withoutATaughtClickThePointerMovesButNeverClicks() {
+        var e = ControlEngine(fit: unitFit, thrust: nil)
+        e.arm(now: 100)
+        var m = Motion()
+        m.still(0.5)
+        m.doubleThrust()
+        m.still(1)
+        let actions = run(&e, m)
+        #expect(!actions.contains { if case .click = $0 { true } else { false } })
+        #expect(actions.contains { if case .move = $0 { true } else { false } })
+    }
+
+    @Test func armingWithoutMotionArrivingPausesAsStale() {
+        var e = ControlEngine(fit: unitFit, thrust: .standard)
+        e.arm(now: 10)
+        e.tick(now: 10.2)
+        #expect(e.armed)
+        e.tick(now: 10.3)
+        #expect(!e.armed && e.pauseReason == .stale)
     }
 
     @Test func clicksOnlyInPointerMode() {
