@@ -1,3 +1,4 @@
+import os
 import CryptoKit
 import Foundation
 import TouchpaneLogic
@@ -254,8 +255,12 @@ final class LinkModel {
     }
 }
 
-/// Console line, flushed at once so it shows up when stdout goes to a file (`open --stdout`).
+/// Console line, flushed at once so it shows up when stdout goes to a file (`open --stdout`), and in the unified log
+/// (`log stream --predicate 'subsystem == "dev.ashrk.TouchpaneMac"'`). Never pass a secret.
 func trace(_ line: String) {
     print(line)
     fflush(stdout)
+    traceLogger.notice("\(line, privacy: .public)")
 }
+
+private let traceLogger = Logger(subsystem: "dev.ashrk.TouchpaneMac", category: "link")

@@ -32,6 +32,7 @@ final class WatchLink {
     private let motion = CMMotionManager()
     private let pinning = PinningDelegate(pinned: UserDefaults.standard.string(forKey: "macFingerprint"))
     private let session: URLSession
+    private let clockSession: URLSession
     private var key: SymmetricKey? = WatchKeyStore.read().map { SymmetricKey(data: $0) }
     private var counter = UserDefaults.standard.integer(forKey: "requestCounter")
     private var pending: [MotionSample] = []
@@ -50,6 +51,9 @@ final class WatchLink {
         config.httpMaximumConnectionsPerHost = 1
         config.waitsForConnectivity = false
         session = URLSession(configuration: config, delegate: pinning, delegateQueue: nil)
+        // Clock exchanges get their own connection: queued behind a slow batch they measured the queue, not the
+        // network (12 Nov).
+        clockSession = URLSession(configuration: config, delegate: pinning, delegateQueue: nil)
     }
 
     static var uptime: Double { ProcessInfo.processInfo.systemUptime }
@@ -163,8 +167,18 @@ final class WatchLink {
         }
         phase = .streaming
         loops = [
+            // Sends as soon as the previous batch is acknowledged, everything queued up to the batch limit, so the
+            // queue drains faster than samples arrive even on a slow link. 25 samples per request followed by a
+            // 100 ms pause fell behind on a 1 s round trip: seconds of delay and dropped samples (12 Nov).
             Task { [weak self] in
-                while !Task.isCancelled { await self?.sendBatch(); try? await Task.sleep(for: .milliseconds(100)) }
+                while !Task.isCancelled {
+                    guard let self else { return }
+                    if self.pending.isEmpty {
+                        try? await Task.sleep(for: .milliseconds(20))
+                    } else {
+                        await self.sendBatch()
+                    }
+                }
             },
             Task { [weak self] in
                 while !Task.isCancelled { await self?.syncClock(); try? await Task.sleep(for: .seconds(2)) }
@@ -200,7 +214,7 @@ final class WatchLink {
 
     private func sendBatch() async {
         guard !pending.isEmpty else { return }
-        let samples = Array(pending.prefix(25))
+        let samples = Array(pending.prefix(MotionBatch.maxSamples))
         let batch = MotionBatch(session: sessionID, sentAt: Self.uptime, samples: samples)
         guard let body = try? JSONEncoder().encode(batch),
               let data = await signedPost("/batch", body: body),
@@ -216,7 +230,7 @@ final class WatchLink {
     private func syncClock() async {
         let t0 = Self.uptime
         guard let body = try? JSONEncoder().encode(Wire.TimeRequest(t0: t0, last: lastExchange)),
-              let data = await signedPost("/time", body: body),
+              let data = await signedPost("/time", body: body, using: clockSession),
               let reply = try? JSONDecoder().decode(Wire.TimeReply.self, from: data) else { return }
         let exchange = ClockSync.Exchange(t0: t0, t1: reply.t1, t2: reply.t2, t3: Self.uptime)
         lastExchange = exchange
@@ -261,7 +275,8 @@ final class WatchLink {
     }
 
     /// Signs and posts; nil on any failure (shown as the problem line).
-    private func signedPost(_ path: String, body: Data) async -> Data? {
+    private func signedPost(_ path: String, body: Data, using session: URLSession? = nil) async -> Data? {
+        let session = session ?? self.session
         guard let key, let target = url(path) else { return nil }
         counter = max(counter + 1, Int(Date().timeIntervalSince1970 * 1000))  // always increasing, even after a reinstall
         UserDefaults.standard.set(counter, forKey: "requestCounter")
@@ -278,15 +293,23 @@ final class WatchLink {
             let (data, response) = try await session.data(for: request)
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             guard status == 200 else {
+                log.add("\(path): status \(status)")
                 problem = status == 401 ? "The Mac refused the request. Pair again." : "Mac answered \(status)."
                 return nil
             }
             problem = nil
             return data
         } catch {
-            problem = (error as NSError).code == NSURLErrorCancelled
-                ? "The Mac's certificate changed. Forget the Mac and pair again."
-                : "Can't reach the Mac (\((error as NSError).code))."
+            let code = (error as NSError).code
+            // Stopping the stream or the app suspending cancels requests in flight: not a problem to show.
+            if Task.isCancelled { return nil }
+            if pinning.takeRejection() {
+                problem = "The Mac's certificate changed. Forget the Mac and pair again."
+                log.add("\(path): certificate didn't match the pin")
+            } else {
+                problem = "Can't reach the Mac (\(code))."
+                log.add("\(path): failed \(code)")
+            }
             return nil
         }
     }

@@ -15,8 +15,8 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: RAC3A6G5ZP
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "0.2.1"     # one version for all three apps; bump with every install
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "0.2.2"     # one version for all three apps; bump with every install
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   # The Mac app: pairing, calibration, sessions, live control. Runs the HTTPS listener the Watch streams to.
   TouchpaneMac:

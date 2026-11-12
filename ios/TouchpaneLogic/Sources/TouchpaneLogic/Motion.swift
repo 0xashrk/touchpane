@@ -67,8 +67,8 @@ public struct MotionBatch: Codable, Sendable, Equatable {
 }
 
 extension MotionBatch {
-    /// At most this many samples per batch: 1 s at 50 Hz, room for a catch-up after a short gap.
-    public static let maxSamples = 50
+    /// At most this many samples per batch: 5 s at 50 Hz, so a slow link drains its queue in a few requests.
+    public static let maxSamples = 250
 
     /// Why the Mac should refuse this batch, or nil. Readings must be in strictly increasing order, so a batch can't
     /// rewrite history or flood the Mac.

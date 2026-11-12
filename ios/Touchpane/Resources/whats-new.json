@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.2.2",
+    "date": "2026-11-12",
+    "title": "A faster, steadier Watch stream",
+    "summary": "The Watch now keeps up with its own motion on a slow connection, and says what really went wrong when it can't reach the Mac.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "bolt.horizontal",
+        "text": "No more seconds-long backlog"
+      },
+      {
+        "symbol": "iphone",
+        "text": "The iPhone shows the real pairing result"
+      }
+    ],
+    "changes": [
+      "The Watch sends all its queued motion at once and doesn't pause between sends, so it no longer falls seconds behind or drops readings.",
+      "The Watch says the Mac's certificate changed only when it really did. Before, any interrupted request showed that message.",
+      "After you scan the Mac's code, the iPhone waits for the Watch and shows whether pairing worked."
+    ]
+  },
+  {
     "version": "0.2.1",
     "date": "2026-11-12",
     "title": "Late control taps are ignored",
