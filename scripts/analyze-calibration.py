@@ -49,7 +49,8 @@ def main():
     s = json.load(open(path))
     print(f"session {s['id']}  notes: {s.get('notes', '')}")
     d = s["display"]
-    print(f"display {d['width']:.0f} x {d['height']:.0f} pt; clock offset ±{(s.get('offsetUncertainty') or 0) * 1000:.0f} ms")
+    print(f"display {d['width']:.0f} x {d['height']:.0f} pt; clock offset ±{(s.get('offsetUncertainty') or 0) * 1000:.0f} ms; "
+          f"heading reference: {s.get('frame') or 'arbitrary (before 0.2.8)'}")
 
     pts = s["points"]
     acc = [p for p in pts if p["accepted"]]

@@ -58,11 +58,15 @@ public struct MotionBatch: Codable, Sendable, Equatable {
     /// Watch uptime when the batch was sent.
     public var sentAt: Double
     public var samples: [MotionSample]
+    /// The attitude reference the orientations use ("magneticNorth", "correctedArbitrary", "arbitrary"). Only
+    /// magnetic north keeps its heading across stream restarts; the arbitrary ones start from wherever the wrist was.
+    public var frame: String?
 
-    public init(session: String, sentAt: Double, samples: [MotionSample]) {
+    public init(session: String, sentAt: Double, samples: [MotionSample], frame: String? = nil) {
         self.session = session
         self.sentAt = sentAt
         self.samples = samples
+        self.frame = frame
     }
 }
 

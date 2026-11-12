@@ -231,7 +231,7 @@ final class LinkModel {
             if delays.count > 600 { delays.removeFirst(delays.count - 600) }
         }
         if !fresh.isEmpty {
-            let delivered = MotionBatch(session: batch.session, sentAt: batch.sentAt, samples: fresh)
+            let delivered = MotionBatch(session: batch.session, sentAt: batch.sentAt, samples: fresh, frame: batch.frame)
             for handler in subscribers.values { handler(delivered) }
         }
         return .json(BatchAck(through: lastSeq[batch.session] ?? last.seq, control: controlState?()))

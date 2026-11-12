@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.2.8",
+    "date": "2026-11-12",
+    "title": "Steadier aim between rounds",
+    "summary": "The Watch now measures direction against magnetic north, so the same spot reads the same on both rounds of calibration.",
+    "visual": "pointer",
+    "highlights": [
+      {
+        "symbol": "location.north.line",
+        "text": "Direction measured against north"
+      },
+      {
+        "symbol": "arrow.counterclockwise",
+        "text": "Calibration restarts if the Watch stream does"
+      }
+    ],
+    "changes": [
+      "The Watch measures which way your wrist points against magnetic north instead of a starting point that drifts, so touching the same spot twice gives the same reading.",
+      "Screen-off streaming shows 'Starting…' while the Watch confirms it.",
+      "On the Mac, if the Watch restarts its stream during calibration, the touches start again with a message, instead of mixing readings that can't be compared."
+    ]
+  },
+  {
     "version": "0.2.7",
     "date": "2026-11-12",
     "title": "Reset lands on Pair",

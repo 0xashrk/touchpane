@@ -79,11 +79,39 @@ final class CalibrationModel {
         subscription = nil
     }
 
+    /// The Watch stream this calibration's touches came from, and its attitude reference.
+    private var streamSession: String?
+    private(set) var frame: String?
+
     private func receive(_ batch: MotionBatch) {
-        // Several Watch sessions (Start pressed again) have their own sequence numbers; keep every fresh sample.
+        // A new Watch stream (Start pressed again, or the Watch restarted) may measure heading from a new zero: touches
+        // from before and after can't be compared, so the calibration starts again rather than mix them.
+        if let current = streamSession, current != batch.session, !points.isEmpty || !traces.isEmpty {
+            restartForNewStream()
+        }
+        streamSession = batch.session
+        frame = batch.frame ?? frame
         let fresh = batch.samples.filter { $0.seq > (lastSeq[batch.session] ?? -1) }
         if let last = fresh.last { lastSeq[batch.session] = last.seq }
         samples.append(contentsOf: fresh)
+    }
+
+    private func restartForNewStream() {
+        guard stage != .done else { return }
+        id = CalibrationModel.newID()
+        points.removeAll()
+        traces.removeAll()
+        samples.removeAll()
+        visit = 0
+        sweep = 0
+        tracePhase = .start
+        lastMoving = nil
+        fit = nil
+        report = nil
+        choice = nil
+        stage = .touch
+        feedback = Feedback(text: "The Watch restarted its stream, so the touches so far can't be trusted. Starting again.",
+                            good: false)
     }
 
     // MARK: what's on screen
@@ -316,7 +344,7 @@ final class CalibrationModel {
     private func makeRecord() -> SessionRecord {
         SessionRecord(id: id, createdAt: .now, display: display, notes: notes, offset: link.clock.offset,
                       offsetUncertainty: link.clock.uncertainty, samples: samples, points: points, traces: traces,
-                      fit: fit)
+                      fit: fit, frame: frame)
     }
 
     private func saveSession() {

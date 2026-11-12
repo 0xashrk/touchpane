@@ -79,10 +79,12 @@ public struct SessionRecord: Codable, Sendable, Equatable {
     public var neutral: [Double]?
     public var modelVersion: Int
     public var fit: OrientationFit?
+    /// The Watch's attitude reference for these samples (see `MotionBatch.frame`).
+    public var frame: String?
 
     public init(id: String, createdAt: Date, display: DisplayInfo, notes: String, offset: Double?,
                 offsetUncertainty: Double?, samples: [MotionSample], points: [PointLabel], traces: [TraceLabel],
-                fit: OrientationFit?) {
+                fit: OrientationFit?, frame: String? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.display = display
@@ -95,6 +97,7 @@ public struct SessionRecord: Codable, Sendable, Equatable {
         self.neutral = fit?.neutral
         self.modelVersion = OrientationFit.version
         self.fit = fit
+        self.frame = frame
     }
 
     /// Accepted points split by pass, ready for `FitCheck.crossValidate`.

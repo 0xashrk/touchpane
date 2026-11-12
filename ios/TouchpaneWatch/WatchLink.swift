@@ -48,6 +48,8 @@ final class WatchLink {
     private var lastExchange: ClockSync.Exchange?
     private var loops: [Task<Void, Never>] = []
     private var rateWindow: [Double] = []
+    /// The attitude reference in use, sent with each batch.
+    private var frameName = "arbitrary"
     /// The delayed arm after Start control, cancelled by Stop, pause or forgetting the Mac.
     private var armTask: Task<Void, Never>?
     private let log = DiagnosticLog()
@@ -289,7 +291,23 @@ final class WatchLink {
         motion.deviceMotionUpdateInterval = 1.0 / 50
         // @Sendable: Core Motion calls this on its own queue. Without it the closure inherits the main actor and Swift
         // traps on the first reading (crashed on Start, 10 Nov).
-        motion.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: OperationQueue()) { @Sendable [weak self] m, _ in
+        // Heading against magnetic north where available: it survives stream restarts and doesn't drift, so the same
+        // spot reads the same on both rounds of calibration. The arbitrary frames start from wherever the wrist was
+        // and drift; every spot disagreed between rounds on 12 Nov.
+        let available = CMMotionManager.availableAttitudeReferenceFrames()
+        let reference: CMAttitudeReferenceFrame
+        if available.contains(.xMagneticNorthZVertical) {
+            reference = .xMagneticNorthZVertical
+            frameName = "magneticNorth"
+        } else if available.contains(.xArbitraryCorrectedZVertical) {
+            reference = .xArbitraryCorrectedZVertical
+            frameName = "correctedArbitrary"
+        } else {
+            reference = .xArbitraryZVertical
+            frameName = "arbitrary"
+        }
+        log.add("motion: reference \(frameName)")
+        motion.startDeviceMotionUpdates(using: reference, to: OperationQueue()) { @Sendable [weak self] m, _ in
             guard let m else { return }
             let a = m.attitude.quaternion, r = m.rotationRate, u = m.userAcceleration, g = m.gravity
             let sample = (t: m.timestamp, q: [a.x, a.y, a.z, a.w], rot: [r.x, r.y, r.z], acc: [u.x, u.y, u.z], grav: [g.x, g.y, g.z])
@@ -349,7 +367,7 @@ final class WatchLink {
     private func sendBatch() async {
         guard !pending.isEmpty else { return }
         let samples = Array(pending.prefix(MotionBatch.maxSamples))
-        let batch = MotionBatch(session: sessionID, sentAt: Self.uptime, samples: samples)
+        let batch = MotionBatch(session: sessionID, sentAt: Self.uptime, samples: samples, frame: frameName)
         guard let body = try? JSONEncoder().encode(batch),
               let data = await signedPost("/batch", body: body),
               let ack = try? JSONDecoder().decode(BatchAck.self, from: data) else { return }
