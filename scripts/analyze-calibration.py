@@ -31,6 +31,18 @@ def angle_deg(a, b):
     return math.degrees(2 * math.acos(w))
 
 
+def mean_q(qs):
+    """Average of nearby orientations: each flipped to the first one's hemisphere (q and -q are the same turn),
+    summed, normalised."""
+    first = qs[0]
+    acc = [0.0, 0.0, 0.0, 0.0]
+    for q in qs:
+        sign = 1.0 if sum(a * b for a, b in zip(q, first)) >= 0 else -1.0
+        acc = [a + sign * b for a, b in zip(acc, q)]
+    n = math.sqrt(sum(a * a for a in acc)) or 1.0
+    return [a / n for a in acc]
+
+
 def main():
     folder = os.path.expanduser("~/Library/Application Support/Touchpane/Sessions")
     path = sys.argv[1] if len(sys.argv) > 1 else max(glob.glob(os.path.join(folder, "*.json")), key=os.path.getmtime)
@@ -53,7 +65,7 @@ def main():
 
     # Same-target repeatability vs. spacing between neighbouring targets, in degrees of wrist rotation.
     repeat = {k: angle_deg(v[0], v[1]) for k, v in by_target.items() if len(v) >= 2}
-    means = {k: v[0] for k, v in by_target.items()}
+    means = {k: mean_q(v) for k, v in by_target.items()}
     keys = sorted(means)
     spacing = []
     for a in keys:

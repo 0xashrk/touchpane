@@ -247,6 +247,8 @@ final class LinkModel {
         delays = []
         arrivals = []
         recent = []
+        gaps = 0  // per stream, so "missed" describes this one, not every Start since launch
+        received = 0
     }
 
     // MARK: stats
