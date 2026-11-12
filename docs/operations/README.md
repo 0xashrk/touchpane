@@ -33,3 +33,9 @@ Error 4016 or "Locked": the phone is locked or out of reach. Details: the harnes
 ```sh
 cd ios/TouchpaneLogic && swift test
 ```
+
+## Why a calibration failed
+Every attempt is saved at the fit check, failed ones too, in `~/Library/Application Support/Touchpane/Sessions/`.
+`python3 scripts/analyze-calibration.py` (newest session, or pass a path) compares how far the wrist turned between
+neighbouring targets with how much two touches of the same target differed, lists retries, and counts touch windows
+with holes in the stream.
