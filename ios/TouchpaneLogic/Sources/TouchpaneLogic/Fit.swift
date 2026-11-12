@@ -152,4 +152,24 @@ public enum FitCheck {
             : crossValidate(passes, width: width, height: height, extra: traces, extraWeight: traceWeight)
         return Choice(pointOnly: pointOnly, traceAssisted: assisted)
     }
+
+    /// The check's verdict in one word, for the result card: how far off the fit was on touches it didn't see, as a
+    /// share of the display diagonal, and how many spots disagreed between visits. Starting values (spec: thresholds
+    /// are proposals).
+    public enum Verdict: Sendable, Equatable {
+        case good, shaky, poor
+
+        public static let goodShare = 0.03
+        public static let shakyShare = 0.06
+
+        public init(_ report: Report) {
+            if report.medianShare <= Self.goodShare, report.unstable.count <= 1 {
+                self = .good
+            } else if report.medianShare <= Self.shakyShare, report.unstable.count <= 3 {
+                self = .shaky
+            } else {
+                self = .poor
+            }
+        }
+    }
 }

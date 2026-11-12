@@ -42,4 +42,16 @@ struct FitTests {
     @Test func tooFewPointsDontFit() {
         #expect(OrientationFit.fit(Array(CalibrationTargets.nine.prefix(3)).map { OrientationFit.Point(pose($0), $0) }) == nil)
     }
+
+    @Test func theVerdictFollowsErrorAndDisagreement() {
+        func report(_ share: Double, unstable: Int) -> FitCheck.Report {
+            FitCheck.Report(errors: [], median: 0, p95: 0, medianShare: share,
+                            unstable: Array(CalibrationTargets.nine.prefix(unstable)))
+        }
+        #expect(FitCheck.Verdict(report(0.02, unstable: 0)) == .good)
+        #expect(FitCheck.Verdict(report(0.02, unstable: 2)) == .shaky)  // accurate on average, but spots disagree
+        #expect(FitCheck.Verdict(report(0.05, unstable: 0)) == .shaky)
+        #expect(FitCheck.Verdict(report(0.05, unstable: 9)) == .poor)
+        #expect(FitCheck.Verdict(report(0.10, unstable: 0)) == .poor)
+    }
 }

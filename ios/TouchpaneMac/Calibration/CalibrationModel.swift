@@ -112,7 +112,7 @@ final class CalibrationModel {
         case .touch:
             return "Touch the target with your left fingertip, then press Space. Target \(visit + 1) of \(visits.count)."
         case .check:
-            return "The pointer below is the fit's estimate. Space continues to traces, R redoes the touches."
+            return "Don't touch the screen now: the blue + shows where the fit thinks you're pointing."
         case .trace:
             let n = "Trace \(sweep + 1) of \(Sweep.standard.count)."
             switch tracePhase {
@@ -121,7 +121,7 @@ final class CalibrationModel {
             case .end: return "Hold on the target and press Space. R to redo this trace. \(n)"
             }
         case .done:
-            return "Saved. Space or Esc closes."
+            return "Done."
         }
     }
 

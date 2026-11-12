@@ -85,8 +85,10 @@ struct StreamBadge: View {
     }
 }
 
-/// After stage 1: every target's held-out error, the summary as a share of the diagonal, unstable targets flagged, and
-/// the fit's live estimate as a test pointer (drawn here; the system pointer is untouched).
+/// After stage 1, and at the end: one result card with the verdict, the reason in plain words, what to try, and
+/// the two keys, over faint markers of the nine spots. Replaced a grid of red rings with numbers everywhere, which
+/// looked like more targets to touch and buried the one instruction (12 Nov). The blue + is the fit's live estimate,
+/// drawn here; the system pointer is untouched.
 struct CheckOverlay: View {
     let model: CalibrationModel
     let size: CGSize
@@ -95,17 +97,19 @@ struct CheckOverlay: View {
         ZStack(alignment: .topLeading) {
             if let report = model.report {
                 ForEach(CalibrationTargets.nine, id: \.self) { t in
-                    let errors = report.errors.filter { $0.target == t }.map(\.error)
                     let unstable = report.unstable.contains(t)
-                    VStack(spacing: 4) {
-                        Circle().stroke(unstable ? Theme.bad : Theme.hairline, lineWidth: 2).frame(width: 30, height: 30)
-                        Text(errors.map { String(format: "%.0f", $0) }.joined(separator: " / ") + " pt")
-                            .font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.ink3)
-                        if unstable { Text("Visits disagree").font(.system(size: 12)).foregroundStyle(Theme.bad) }
+                    VStack(spacing: 3) {
+                        Circle().fill(unstable ? Theme.warn : Theme.hairline).frame(width: 8, height: 8)
+                        let errors = report.errors.filter { $0.target == t }.map(\.error)
+                        Text(errors.map { String(format: "%.0f", $0) }.joined(separator: " · "))
+                            .font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.ink3)
                     }
-                    .position(x: t.u * size.width, y: t.v * size.height + 14)
+                    .position(x: t.u * size.width, y: t.v * size.height)
+                    .accessibilityHidden(true)
                 }
-                summary(report).position(x: size.width / 2, y: size.height * 0.30)
+                ResultCard(model: model, report: report)
+                    .frame(width: 520)
+                    .position(x: size.width / 2, y: size.height * 0.30)
             }
             if model.stage == .check, let e = model.estimate {
                 Image(systemName: "plus.circle").font(.system(size: 28)).foregroundStyle(Theme.accent)
@@ -114,33 +118,105 @@ struct CheckOverlay: View {
             }
         }
     }
+}
 
-    private func summary(_ r: FitCheck.Report) -> some View {
-        let diagonal = model.display.diagonal
-        return VStack(spacing: 6) {
-            Text("Held-out error").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.ink2)
-            Text(String(format: "median %.0f pt (%.1f%% of diagonal), 95th percentile %.0f pt (%.1f%%)",
-                        r.median, r.medianShare * 100, r.p95, r.p95 / diagonal * 100))
-                .font(.system(size: 15).monospacedDigit()).foregroundStyle(Theme.ink)
-            if let c = model.choice, c.traceAssisted != nil {
-                Text(c.useTraces
-                     ? String(format: "Adding the traces cut the held-out median from %.0f to %.0f pt: they're in the fit",
-                              c.pointOnly.median, c.chosen.median)
-                     : "The traces didn't improve the held-out touches: the fit uses touches only")
-                    .font(.system(size: 13)).foregroundStyle(Theme.ink2)
+/// The verdict, why, what to try, and the keys.
+struct ResultCard: View {
+    let model: CalibrationModel
+    let report: FitCheck.Report
+
+    var body: some View {
+        let verdict = FitCheck.Verdict(report)
+        VStack(alignment: .leading, spacing: 12) {
+            Label {
+                Text(title(verdict)).font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.ink)
+            } icon: {
+                Image(systemName: symbol(verdict)).foregroundStyle(colour(verdict))
             }
-            if let t = model.traceError {
-                Text(String(format: "Traces: median %.0f pt, 95th percentile %.0f pt from the marker", t.median, t.p95))
-                    .font(.system(size: 15).monospacedDigit()).foregroundStyle(Theme.ink)
+            Text(reason(verdict)).font(.system(size: 15)).foregroundStyle(Theme.ink2).fixedSize(horizontal: false, vertical: true)
+            Text(String(format: "Off by %.0f pt typically (%.1f%% of the screen diagonal), %.0f pt at worst. %d of 9 spots disagree.",
+                        report.median, report.medianShare * 100, report.p95, report.unstable.count))
+                .font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.ink3)
+                .fixedSize(horizontal: false, vertical: true)
+            if model.stage == .done { doneLines }
+            HStack(spacing: 10) {
+                if model.stage == .check {
+                    KeyHint(key: "R", action: "Redo touches", primary: verdict == .poor)
+                    KeyHint(key: "Space", action: "Continue to markers", primary: verdict != .poor)
+                } else {
+                    KeyHint(key: "Space", action: "Close", primary: true)
+                }
             }
-            if !r.unstable.isEmpty {
-                Text("\(r.unstable.count) target(s) disagree between visits: posture or mapping unstable")
-                    .font(.system(size: 13)).foregroundStyle(Theme.bad)
-            }
-            if let saved = model.savedAs { Text("Saved session \(saved) and made it the active profile")
-                .font(.system(size: 13)).foregroundStyle(Theme.good) }
-            if let problem = model.saveProblem { Text(problem).font(.system(size: 13)).foregroundStyle(Theme.bad) }
+            .padding(.top, 4)
         }
-        .multilineTextAlignment(.center)
+        .padding(22)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.hairline))
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var doneLines: some View {
+        if let c = model.choice, c.traceAssisted != nil {
+            Text(c.useTraces ? String(format: "The moving markers helped: typical error %.0f → %.0f pt.", c.pointOnly.median, c.chosen.median)
+                 : "The moving markers didn't help, so the fit uses your touches only.")
+                .font(.system(size: 13)).foregroundStyle(Theme.ink2)
+        }
+        if let saved = model.savedAs {
+            Text("Saved as \(saved) and made the active calibration.").font(.system(size: 13)).foregroundStyle(Theme.good)
+        }
+        if let problem = model.saveProblem { Text(problem).font(.system(size: 13)).foregroundStyle(Theme.bad) }
+    }
+
+    private func title(_ v: FitCheck.Verdict) -> String {
+        switch v {
+        case .good: "Calibration looks good"
+        case .shaky: "Calibration is shaky"
+        case .poor: "Calibration needs another try"
+        }
+    }
+
+    private func reason(_ v: FitCheck.Verdict) -> String {
+        switch v {
+        case .good:
+            "On touches it hadn't seen, the fit landed close to the target. The blue + follows your wrist: point around to try it."
+        case .shaky:
+            "It works roughly, but some spots came out differently each time you touched them. Redo if you moved or the lid shifted."
+        case .poor:
+            "Your two touches of the same spots looked different to the Watch, so the fit can't tell spots apart. "
+                + "Keep your forearm still and aim by tilting your wrist, then press R."
+        }
+    }
+
+    private func symbol(_ v: FitCheck.Verdict) -> String {
+        switch v {
+        case .good: "checkmark.circle.fill"
+        case .shaky: "exclamationmark.triangle.fill"
+        case .poor: "xmark.circle.fill"
+        }
+    }
+
+    private func colour(_ v: FitCheck.Verdict) -> Color {
+        switch v {
+        case .good: Theme.good
+        case .shaky: Theme.warn
+        case .poor: Theme.bad
+        }
+    }
+}
+
+/// A key and what it does, drawn like a keycap so it reads as "press this", not as a button to click.
+struct KeyHint: View {
+    let key: String
+    let action: String
+    let primary: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(key).font(.system(size: 13, weight: .semibold, design: .rounded))
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(primary ? Theme.accent : Theme.hairline, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                .foregroundStyle(primary ? Theme.onAccent : Theme.ink)
+            Text(action).font(.system(size: 14)).foregroundStyle(Theme.ink)
+        }
     }
 }
