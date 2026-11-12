@@ -30,10 +30,18 @@ public enum Wire {
         public enum Action: String, Codable, Sendable { case arm, disarm, mode }
         public var action: Action
         public var mode: ControlEngine.Mode?
-        public init(action: Action, mode: ControlEngine.Mode? = nil) {
+        /// Unix time the button was pressed. A control request older than `maxAge` is refused, so an arm held back on
+        /// the network can't switch control on long after the tap (the signature's own window is 30 s).
+        public var issuedAt: Double
+        public static let maxAge = 2.0
+
+        public init(action: Action, mode: ControlEngine.Mode? = nil, issuedAt: Double = Date().timeIntervalSince1970) {
             self.action = action
             self.mode = mode
+            self.issuedAt = issuedAt
         }
+
+        public func isFresh(now: Double) -> Bool { abs(now - issuedAt) <= Self.maxAge }
     }
 
     /// Control as the Mac sees it, sent back on every control request and batch so the Watch shows the truth.

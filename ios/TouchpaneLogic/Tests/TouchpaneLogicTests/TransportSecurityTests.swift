@@ -84,7 +84,14 @@ struct PinningTests {
         #expect(try JSONDecoder().decode(BatchAck.self, from: JSONEncoder().encode(ack)) == ack)
         let old = try JSONDecoder().decode(BatchAck.self, from: Data(#"{"through":3}"#.utf8))
         #expect(old.control == nil)
-        let req = Wire.ControlRequest(action: .mode, mode: .zoom)
+        let req = Wire.ControlRequest(action: .mode, mode: .zoom, issuedAt: 1000)
         #expect(try JSONDecoder().decode(Wire.ControlRequest.self, from: JSONEncoder().encode(req)) == req)
+    }
+
+    @Test func aDelayedArmIsRefusedEvenThoughItsSignatureIsStillValid() {
+        let arm = Wire.ControlRequest(action: .arm, issuedAt: 1000)
+        #expect(arm.isFresh(now: 1001.5))
+        #expect(!arm.isFresh(now: 1003))  // held back 3 s: within the 30 s signature window, but refused
+        #expect(!arm.isFresh(now: 997))   // from the future
     }
 }

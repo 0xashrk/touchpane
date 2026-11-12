@@ -190,6 +190,7 @@ final class LinkModel {
         guard let body = try? JSONDecoder().decode(Wire.ControlRequest.self, from: request.body) else {
             return .problem(400, "bad control request")
         }
+        guard body.isFresh(now: Date().timeIntervalSince1970) else { return .problem(408, "control request too old") }
         guard let onControl else { return .problem(503, "control isn't available") }
         return .json(onControl(body))
     }

@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.2.1",
+    "date": "2026-11-12",
+    "title": "Late control taps are ignored",
+    "summary": "A Start control tap that reaches the Mac more than two seconds late no longer switches control on.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "lock.shield",
+        "text": "Control taps expire after 2 seconds"
+      }
+    ],
+    "changes": [
+      "Start control, Stop control and mode taps on the Watch now carry the time you tapped. The Mac ignores any that arrive more than two seconds later."
+    ]
+  },
+  {
     "version": "0.2.0",
     "date": "2026-11-12",
     "title": "Point at your Mac with your wrist",
