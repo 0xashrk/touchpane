@@ -41,6 +41,7 @@ struct RunView: View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
+                    connectionLine
                     controlSection
                     Divider().padding(.vertical, 4)
                     Button { link.phase == .streaming ? link.pause() : link.start() } label: {
@@ -63,6 +64,25 @@ struct RunView: View {
             }
         }
         .navigationTitle("Touchpane")
+    }
+
+    /// "Connected to Ash's MacBook Pro", in the same words as the Mac and iPhone.
+    private var connectionLine: some View {
+        let status = link.currentReport.status(now: .now)
+        let colour: Color = switch status.tone {
+        case .good: .green
+        case .warning: .orange
+        case .idle: .secondary
+        case .bad: .red
+        }
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Circle().fill(colour).frame(width: 8, height: 8)
+                Text(status.title).font(.headline)
+            }
+            Text(link.macName.map { "Mac: \($0)" } ?? "Mac").font(.footnote).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var controlSection: some View {
@@ -131,10 +151,11 @@ struct PairingStatusView: View {
         switch link.pairingState {
         case .none:
             EmptyView()
-        case .pairing:
+        case let .pairing(step):
             card {
                 ProgressView()
-                Text("Pairing with your Mac…").font(.headline)
+                Text("Pairing").font(.headline)
+                Text(step).font(.footnote).foregroundStyle(.secondary)
             }
         case .paired:
             card {

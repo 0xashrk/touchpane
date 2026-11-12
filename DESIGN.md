@@ -7,7 +7,8 @@ A desk, indoors, ordinary lighting. During calibration the Mac shows one target 
 
 ## Appearance
 Follows the system appearance. Neutral greys; one accent (system blue) only for the current target and the primary
-action; green only for an accepted capture, red only for a rejected one or a lost connection. Every state also has
+action; green only for an accepted capture or a good connection, orange for a slow connection, red only for a rejected
+capture or a failed connection. Every state also has
 words, never colour alone.
 
 | Token | Dark | Light | Job |
@@ -22,6 +23,7 @@ words, never colour alone.
 | `onAccent` | #FFFFFF | #FFFFFF | text on accent |
 | `good` | #30D158 | #248A3D | accepted capture |
 | `bad` | #FF453A | #D70015 | rejected capture, lost connection |
+| `warn` | #FF9F0A | #C93400 | working but not well enough: a slow connection |
 
 ## Type
 Screen title 28 pt semibold; body 15 pt (Mac) / 16 pt (Watch); numbers monospaced digits.
@@ -32,3 +34,9 @@ A 44 pt ring with a 6 pt centre dot in `accent`, on `bg`; the instruction below 
 
 ## Components
 `PrimaryButton`, `SecondaryButton`, `Eyebrow`, `PressStyle`, What's new.
+
+## Connection status
+Apple's connected-device pattern, the same words on Mac, iPhone and Watch (`LinkStatus`): the device's name, one status
+("Connected", "Connected, slow", "Connecting…", "Not connected", "Not paired") with a dot in `good`, `warn`, `ink3` or
+`bad`, and the numbers underneath. On the Mac it's a capsule in the window toolbar and a device card at the top of
+Overview; on the iPhone, an Apple Watch row and a Mac row; on the Watch, the line above Start control.

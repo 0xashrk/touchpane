@@ -45,6 +45,8 @@ final class LinkModel {
     private(set) var invite: PairingInvite?
     /// When the latest Watch paired (to confirm it on screen).
     private(set) var pairedAt: Date?
+    /// The paired Watch's own name, as it gave it when pairing.
+    private(set) var watchName = UserDefaults.standard.string(forKey: "watchName")
     /// The paired Watch used the QR secret (strong enough for control), not the typed code.
     private(set) var pairedByInvite = UserDefaults.standard.bool(forKey: LinkModel.strongKey)
     private static let strongKey = "pairedByInvite"
@@ -116,6 +118,8 @@ final class LinkModel {
         KeyStore.delete()
         UserDefaults.standard.removeObject(forKey: Self.counterKey)
         UserDefaults.standard.removeObject(forKey: Self.strongKey)
+        UserDefaults.standard.removeObject(forKey: "watchName")
+        watchName = nil
         pairedByInvite = false
         verifier = nil
         isPaired = false
@@ -166,13 +170,16 @@ final class LinkModel {
         UserDefaults.standard.removeObject(forKey: Self.counterKey)
         isPaired = true
         pairedAt = .now
+        watchName = body.watchName.map { String($0.prefix(60)) }
+        UserDefaults.standard.set(watchName, forKey: "watchName")
         // D8: a typed 6-digit code is fine for motion data but never authorises control; only the scanned secret does.
         pairedByInvite = code == invite?.secret
         UserDefaults.standard.set(pairedByInvite, forKey: Self.strongKey)
         closePairing()
         // The Watch saw this certificate on this very connection; the binding shows it's ours (D10).
         return .json(Wire.PairReply(fingerprint: fingerprint,
-                                    binding: Pairing.certificateBinding(fingerprint: fingerprint, key: key)))
+                                    binding: Pairing.certificateBinding(fingerprint: fingerprint, key: key),
+                                    macName: Host.current().localizedName))
     }
 
     private func verify(_ request: HTTPServer.Request) -> String? {
@@ -240,6 +247,12 @@ final class LinkModel {
 
     /// Spec section 5: motion older than 250 ms is stale.
     var isStale: Bool { lastBatchAt.map { Self.now - $0 > 0.25 } ?? true }
+
+    /// The connection in words, the same wording as the iPhone and Watch.
+    var status: LinkStatus {
+        LinkStatus.mac(paired: isPaired, sinceLastMotion: lastBatchAt.map { Self.now - $0 }, synced: clock.offset != nil,
+                       rate: rate, delayMedian: delayP50, delayP95: delayP95)
+    }
 
     var delayP50: Double? { Stats.percentile(delays, 0.5) }
     var delayP95: Double? { Stats.percentile(delays, 0.95) }

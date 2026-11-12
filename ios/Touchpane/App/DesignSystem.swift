@@ -42,6 +42,8 @@ enum Theme {
     static let good = Color(dark: 0x30D158, light: 0x248A3D)
     /// A rejected capture or a lost connection.
     static let bad = Color(dark: 0xFF453A, light: 0xD70015)
+    /// Working but not well enough: a slow connection.
+    static let warn = Color(dark: 0xFF9F0A, light: 0xC93400)
     static let margin: CGFloat = 20
 }
 

@@ -18,12 +18,35 @@ final class WatchSender: NSObject {
 
     private(set) var status = Status.idle
     private(set) var watchAppInstalled = false
+    /// Paired with this iPhone at all.
+    private(set) var watchPaired = false
+    /// Touchpane is open on the Watch right now.
+    private(set) var watchReachable = false
+    /// The Watch's latest report on its link to the Mac.
+    private(set) var report: WatchReport?
     private let relay = Relay()
 
     override init() {
         super.init()
-        relay.onState = { [weak self] installed in Task { @MainActor in self?.watchAppInstalled = installed } }
+        relay.onState = { [weak self] state in
+            Task { @MainActor in
+                self?.watchAppInstalled = state.installed
+                self?.watchPaired = state.paired
+                self?.watchReachable = state.reachable
+            }
+        }
+        relay.onReport = { [weak self] report in Task { @MainActor in self?.report = report } }
         relay.activate()
+    }
+
+    /// The Apple Watch row: is the Watch there, and is Touchpane open on it.
+    var watchStatus: LinkStatus {
+        if !watchPaired { return LinkStatus(title: "No Apple Watch", detail: "Pair an Apple Watch with this iPhone first.", tone: .idle) }
+        if !watchAppInstalled {
+            return LinkStatus(title: "Touchpane not installed", detail: "Install it from the Watch app on this iPhone.", tone: .bad)
+        }
+        if watchReachable { return LinkStatus(title: "Touchpane open", detail: nil, tone: .good) }
+        return LinkStatus(title: "Touchpane not open", detail: "Raise your wrist and open Touchpane.", tone: .idle)
     }
 
     func send(_ invite: PairingInvite) {
@@ -68,7 +91,9 @@ final class WatchSender: NSObject {
 
     /// The WatchConnectivity delegate lives off the main actor.
     private final class Relay: NSObject, WCSessionDelegate, @unchecked Sendable {
-        var onState: (@Sendable (Bool) -> Void)?
+        struct State: Sendable { let installed, paired, reachable: Bool }
+        var onState: (@Sendable (State) -> Void)?
+        var onReport: (@Sendable (WatchReport) -> Void)?
 
         func activate() {
             guard WCSession.isSupported() else { return }
@@ -76,10 +101,23 @@ final class WatchSender: NSObject {
             WCSession.default.activate()
         }
 
-        func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
-            onState?(session.isWatchAppInstalled)
+        private func publish(_ session: WCSession) {
+            onState?(State(installed: session.isWatchAppInstalled, paired: session.isPaired, reachable: session.isReachable))
         }
-        func sessionWatchStateDidChange(_ session: WCSession) { onState?(session.isWatchAppInstalled) }
+
+        private func read(_ context: [String: Any]) {
+            guard let data = context[WatchReport.contextKey] as? Data,
+                  let report = try? JSONDecoder().decode(WatchReport.self, from: data) else { return }
+            onReport?(report)
+        }
+
+        func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
+            publish(session)
+            read(session.receivedApplicationContext)
+        }
+        func sessionWatchStateDidChange(_ session: WCSession) { publish(session) }
+        func sessionReachabilityDidChange(_ session: WCSession) { publish(session) }
+        func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) { read(context) }
         func sessionDidBecomeInactive(_ session: WCSession) {}
         func sessionDidDeactivate(_ session: WCSession) { session.activate() }
     }

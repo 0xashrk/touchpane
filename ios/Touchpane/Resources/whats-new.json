@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.2.4",
+    "date": "2026-11-12",
+    "title": "See the connection at a glance",
+    "summary": "The Mac, iPhone and Watch all show whether the Watch is connected, in the same words, with the numbers underneath.",
+    "visual": "pointer",
+    "highlights": [
+      {
+        "symbol": "applewatch.radiowaves.left.and.right",
+        "text": "Connected, slow or not connected"
+      },
+      {
+        "symbol": "laptopcomputer",
+        "text": "Your Mac and Watch listed on the iPhone"
+      },
+      {
+        "symbol": "hourglass",
+        "text": "Pairing shows each step"
+      }
+    ],
+    "changes": [
+      "This iPhone now lists your Apple Watch and your Mac, with whether Touchpane is open on the Watch and whether the Watch is connected to the Mac.",
+      "The Mac shows the Watch's connection in the window's toolbar and at the top of Overview. Click it to see the numbers.",
+      "The Watch shows the connection above Start control, with the Mac's name.",
+      "Pairing on the Watch shows each step and gives up after a few seconds instead of hanging.",
+      "Scanning a code that failed to pair now really tries again."
+    ]
+  },
+  {
     "version": "0.2.3",
     "date": "2026-11-12",
     "title": "Pairing again just works",

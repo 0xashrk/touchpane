@@ -46,7 +46,18 @@ final class MacNavigation {
 
 /// A state in words with a coloured symbol; the words carry the meaning (DESIGN.md: never colour alone).
 struct StatusLabel: View {
-    enum Tone { case good, waiting, bad }
+    enum Tone {
+        case good, warning, waiting, bad
+
+        init(_ tone: LinkStatus.Tone) {
+            switch tone {
+            case .good: self = .good
+            case .warning: self = .warning
+            case .idle: self = .waiting
+            case .bad: self = .bad
+            }
+        }
+    }
     let text: String
     var detail: String?
     let tone: Tone
@@ -65,6 +76,7 @@ struct StatusLabel: View {
     private var symbol: String {
         switch tone {
         case .good: "checkmark.circle.fill"
+        case .warning: "exclamationmark.triangle.fill"
         case .waiting: "circle.dashed"
         case .bad: "exclamationmark.circle.fill"
         }
@@ -73,6 +85,7 @@ struct StatusLabel: View {
     private var colour: Color {
         switch tone {
         case .good: Theme.good
+        case .warning: Theme.warn
         case .waiting: Theme.ink3
         case .bad: Theme.bad
         }
@@ -137,13 +150,72 @@ struct QRCodeImage: View {
 
 extension LinkModel {
     var streaming: Bool { isPaired && !isStale && clock.offset != nil }
+    var watchDisplayName: String { watchName ?? "Apple Watch" }
+}
 
-    /// The Watch's state in one line for the sidebar and Overview.
-    var watchSummary: (text: String, tone: StatusLabel.Tone) {
-        if !isPaired { return ("No Watch paired", .waiting) }
-        if isStale { return ("Watch paired, not streaming", .waiting) }
-        if clock.offset == nil { return ("Syncing clocks…", .waiting) }
-        return (String(format: "Watch streaming, %.0f/s", rate), .good)
+extension StatusLabel {
+    init(_ status: LinkStatus, showDetail: Bool = true) {
+        self.init(text: status.title, detail: showDetail ? status.detail : nil, tone: Tone(status.tone))
+    }
+}
+
+/// The Watch's connection as a capsule in the window toolbar, like Xcode's activity view: always visible, one click
+/// to the numbers.
+struct ConnectionBadge: View {
+    @Environment(LinkModel.self) private var link
+    @Environment(MacNavigation.self) private var nav
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            let status = link.status
+            Button { nav.screen = .diagnostics } label: {
+                HStack(spacing: 6) {
+                    Circle().fill(dot(status.tone)).frame(width: 8, height: 8)
+                    Image(systemName: "applewatch").foregroundStyle(.secondary)
+                    Text(link.isPaired ? "\(link.watchDisplayName): \(status.title)" : status.title)
+                        .lineLimit(1)
+                }
+                .font(.callout)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+            }
+            .buttonStyle(.plain)
+            .help(status.detail ?? status.title)
+            .accessibilityLabel("Watch, \(status.title)")
+        }
+    }
+
+    private func dot(_ tone: LinkStatus.Tone) -> Color {
+        switch tone {
+        case .good: Theme.good
+        case .warning: Theme.warn
+        case .idle: Theme.ink3
+        case .bad: Theme.bad
+        }
+    }
+}
+
+/// The Watch as a device, the way System Settings shows a connected device: its symbol, its name, one status word,
+/// and the numbers underneath.
+struct WatchDeviceCard: View {
+    @Environment(LinkModel.self) private var link
+    @Environment(MacNavigation.self) private var nav
+
+    var body: some View {
+        let status = link.status
+        HStack(spacing: 14) {
+            Image(systemName: link.isPaired ? "applewatch.radiowaves.left.and.right" : "applewatch.slash")
+                .font(.system(size: 30)).foregroundStyle(Color(StatusLabel.Tone(status.tone) == .good ? Theme.accent : Theme.ink3))
+                .frame(width: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(link.isPaired ? link.watchDisplayName : "No Watch paired").font(.title3.weight(.semibold))
+                StatusLabel(status).font(.callout)
+            }
+            Spacer()
+            Button(link.isPaired ? "Pair Again…" : "Pair…") { nav.showPairing = true }
+                .prominent(!link.isPaired)
+        }
+        .padding(.vertical, 6)
     }
 }
 

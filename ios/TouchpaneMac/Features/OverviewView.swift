@@ -11,6 +11,7 @@ struct OverviewView: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.5)) { _ in
             Form {
+                Section { WatchDeviceCard() }
                 Section {
                     SetupStep(number: 1, title: "Pair your Watch",
                               status: link.isPaired
@@ -21,7 +22,7 @@ struct OverviewView: View {
                             .prominent(!link.isPaired)
                     }
                     SetupStep(number: 2, title: "Start the stream on the Watch",
-                              status: link.streaming ? link.watchSummary.text
+                              status: link.streaming ? (link.status.detail ?? link.status.title)
                                 : "Raise your wrist, open Touchpane on the Watch and press Start stream.",
                               done: link.streaming, enabled: link.isPaired) { EmptyView() }
                     SetupStep(number: 3, title: "Calibrate",

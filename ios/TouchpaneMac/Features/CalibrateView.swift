@@ -28,7 +28,7 @@ struct CalibrateView: View {
                         let d = Displays.info(screen)
                         LabeledContent("Display", value: String(format: "Built-in, %.0f × %.0f points", d.width, d.height))
                     }
-                    LabeledContent("Watch") { StatusLabel(text: link.watchSummary.text, tone: link.watchSummary.tone) }
+                    LabeledContent(link.watchDisplayName) { StatusLabel(link.status, showDetail: false) }
                     HStack {
                         if !link.isPaired {
                             Button("Pair a Watch…") { nav.showPairing = true }

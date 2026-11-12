@@ -11,7 +11,7 @@ struct DiagnosticsView: View {
         TimelineView(.periodic(from: .now, by: 0.5)) { _ in
             Form {
                 Section("Connection") {
-                    LabeledContent("Watch") { StatusLabel(text: link.watchSummary.text, tone: link.watchSummary.tone) }
+                    LabeledContent(link.watchDisplayName) { StatusLabel(link.status, showDetail: false) }
                     LabeledContent("Listener", value: link.listenerState)
                     LabeledContent("This Mac's addresses", value: link.addresses.isEmpty ? "No network" : link.addresses.joined(separator: ", "))
                     LabeledContent("Pairing") {

@@ -44,7 +44,7 @@ struct ControlView: View {
                         Button("Grant…") { InputAdapter.requestPermission() }
                         Button("Check again") { control.refreshPermission() }
                     }
-                    requirement(link.streaming, "Watch streaming", ok: link.watchSummary.text,
+                    requirement(link.streaming, "Watch streaming", ok: link.status.detail ?? link.status.title,
                                 missing: "Press Start stream on the Watch") { EmptyView() }
                     requirement(control.clicksEnabled, "Click gesture", ok: "Taught",
                                 missing: "Not taught: the pointer moves but never clicks") { EmptyView() }

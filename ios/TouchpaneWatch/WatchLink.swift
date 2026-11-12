@@ -2,6 +2,7 @@ import CoreMotion
 import CryptoKit
 import Foundation
 import TouchpaneLogic
+import WatchConnectivity
 import WatchKit
 
 /// Pairs with the Mac and streams device motion to it: 50 Hz samples, sent in batches every 100 ms, oldest first, kept
@@ -28,6 +29,10 @@ final class WatchLink {
     private(set) var lastAckAt: Date?
     /// Control as the Mac last reported it.
     private(set) var control: Wire.ControlState?
+    /// The paired Mac's name, as it gave it when pairing.
+    private(set) var macName = UserDefaults.standard.string(forKey: "macName") {
+        didSet { UserDefaults.standard.set(macName, forKey: "macName") }
+    }
 
     private let motion = CMMotionManager()
     private let pinning = PinningDelegate(pinned: UserDefaults.standard.string(forKey: "macFingerprint"))
@@ -67,7 +72,8 @@ final class WatchLink {
     /// What pairing is doing, shown over whichever screen is up so a scan from the iPhone is always visible.
     enum PairingState: Equatable {
         case none
-        case pairing
+        /// The step under way, in words.
+        case pairing(String)
         case paired
         case failed(String)
     }
@@ -86,7 +92,8 @@ final class WatchLink {
     func accept(_ invite: PairingInvite, report: Bool) async -> String? {
         let id = SHA256.hash(data: Data(invite.secret.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
         if let inFlight, inFlight.id == id { return await inFlight.task.value }
-        if pairedInvites.contains(id) {
+        // Only while still paired: after Reset the same code must really pair again.
+        if isPaired, pairedInvites.contains(id) {
             log.add("pair: already paired with this invite")
             return nil
         }
@@ -113,7 +120,7 @@ final class WatchLink {
         // Whatever the app was doing, pairing takes over: stop the stream so nothing competes for the Mac.
         pause()
         problem = nil
-        pairingState = .pairing
+        pairingState = .pairing("Finding your Mac…")
         var lastProblem: String?
         for candidate in invite.hosts {
             log.add("pair: trying \(candidate)")
@@ -135,7 +142,7 @@ final class WatchLink {
     /// Typed fallback: the Mac's address and the 6-digit code it shows.
     func pair(code: String) async {
         pause()
-        pairingState = .pairing
+        pairingState = .pairing("Finding your Mac…")
         if let problem = await pair(code: code, host: host, expectedFingerprint: nil) {
             pairingState = .failed(problem)
         } else {
@@ -156,16 +163,21 @@ final class WatchLink {
         // Scanned: only the Mac's own certificate. Typed: any for now; the signed reply proves it below.
         let check = PinningDelegate(pinned: expectedFingerprint)
         let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 4
+        // Bounded so "Pairing…" can't hang: each step gives up after 5 s (it sat on Pairing for long, 12 Nov).
+        config.timeoutIntervalForRequest = 5
+        config.timeoutIntervalForResource = 5
+        config.waitsForConnectivity = false
         let pairing = URLSession(configuration: config, delegate: check, delegateQueue: nil)
         defer { pairing.finishTasksAndInvalidate() }
         do {
             let (data, _) = try await pairing.data(from: helloURL)
             let hello = try JSONDecoder().decode(Wire.Hello.self, from: data)
             guard hello.pairingOpen else { return "Pairing is closed. On the Mac, choose Pair a Watch." }
+            pairingState = .pairing("Checking it's your Mac…")
             let watchNonce = Pairing.newNonce()
             let body = Wire.PairRequest(macNonce: hello.macNonce, watchNonce: watchNonce,
-                                        proof: Pairing.proof(code: code, macNonce: hello.macNonce, watchNonce: watchNonce))
+                                        proof: Pairing.proof(code: code, macNonce: hello.macNonce, watchNonce: watchNonce),
+                                        watchName: WKInterfaceDevice.current().name)
             var request = URLRequest(url: pairURL)
             request.httpMethod = "POST"
             request.httpBody = try JSONEncoder().encode(body)
@@ -179,12 +191,14 @@ final class WatchLink {
             }
             WatchKeyStore.write(Pairing.keyData(key))
             UserDefaults.standard.set(reply.fingerprint, forKey: "macFingerprint")
+            macName = reply.macName.map { String($0.prefix(60)) }
             pinning.pin(reply.fingerprint)
             self.key = key
             host = candidate
             control = nil
             problem = nil
             isPaired = true
+            report(force: true)
             return nil
         } catch {
             if check.takeRejection() { return "That isn't the Mac that showed the code. Scan again." }
@@ -199,7 +213,9 @@ final class WatchLink {
         pinning.pin(nil)
         key = nil
         control = nil
+        macName = nil
         isPaired = false
+        report(force: true)
     }
 
     /// The way out of any state, since watchOS can't force-quit apps: stop everything, forget the Mac, clear messages.
@@ -219,6 +235,7 @@ final class WatchLink {
     /// Back in front: an old error from before the app was put away no longer describes anything.
     func becameActive() {
         if phase != .streaming { problem = nil }
+        report(force: true)
     }
 
     // MARK: streaming
@@ -243,6 +260,7 @@ final class WatchLink {
             Task { @MainActor in self?.append(sample) }
         }
         phase = .streaming
+        report(force: true)
         loops = [
             // Sends as soon as the previous batch is acknowledged, everything queued up to the batch limit, so the
             // queue drains faster than samples arrive even on a slow link. 25 samples per request followed by a
@@ -271,6 +289,7 @@ final class WatchLink {
         loops.forEach { $0.cancel() }
         loops = []
         if phase == .streaming { phase = .paused }
+        report(force: true)
     }
 
     private func append(_ s: (t: Double, q: [Double], rot: [Double], acc: [Double], grav: [Double])) {
@@ -302,6 +321,30 @@ final class WatchLink {
         queued = pending.count
         lastAckAt = .now
         if let state = ack.control { update(state) }
+        report(force: false)
+    }
+
+    // MARK: report to the iPhone
+
+    @ObservationIgnored private var lastReport: (at: Date, key: String)?
+
+    /// The link as the Watch sees it, for the iPhone and the line on the Watch's own screen.
+    var currentReport: WatchReport {
+        WatchReport(paired: isPaired, macName: macName, streaming: phase == .streaming, lastAck: lastAckAt,
+                    roundTripMs: lastRoundTripMs, rate: measuredRate, controlArmed: control?.armed == true,
+                    problem: problem, sentAt: .now)
+    }
+
+    /// Sends the report to the iPhone when the state changes, and at most every 3 s otherwise (application context
+    /// keeps only the latest, and is delivered even if the iPhone app isn't running).
+    func report(force: Bool) {
+        let r = currentReport
+        let key = "\(r.paired)|\(r.streaming)|\(r.controlArmed)|\(r.problem ?? "")|\(r.macName ?? "")"
+        if !force, let last = lastReport, last.key == key, Date.now.timeIntervalSince(last.at) < 3 { return }
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+              let data = try? JSONEncoder().encode(r) else { return }
+        try? WCSession.default.updateApplicationContext([WatchReport.contextKey: data])
+        lastReport = (.now, key)
     }
 
     private func syncClock() async {

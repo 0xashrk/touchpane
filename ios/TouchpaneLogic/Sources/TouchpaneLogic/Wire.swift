@@ -19,9 +19,12 @@ public enum Wire {
     public struct PairReply: Codable, Sendable, Equatable {
         public var fingerprint: String
         public var binding: String
-        public init(fingerprint: String, binding: String) {
+        /// The Mac's name, for "Connected to Ash's MacBook Pro" on the Watch and iPhone.
+        public var macName: String?
+        public init(fingerprint: String, binding: String, macName: String? = nil) {
             self.fingerprint = fingerprint
             self.binding = binding
+            self.macName = macName
         }
     }
 
@@ -65,10 +68,13 @@ public enum Wire {
         public var macNonce: String
         public var watchNonce: String
         public var proof: String
-        public init(macNonce: String, watchNonce: String, proof: String) {
+        /// The Watch's name, for the Mac's status ("Ash's Apple Watch").
+        public var watchName: String?
+        public init(macNonce: String, watchNonce: String, proof: String, watchName: String? = nil) {
             self.macNonce = macNonce
             self.watchNonce = watchNonce
             self.proof = proof
+            self.watchName = watchName
         }
     }
 

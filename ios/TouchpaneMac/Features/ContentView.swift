@@ -25,6 +25,7 @@ struct ContentView: View {
             case .diagnostics: DiagnosticsView()
             }
         }
+        .toolbar { ToolbarItem(placement: .principal) { ConnectionBadge() } }
         .environment(nav)
         .sheet(item: $nav.sheet) { sheet in
             switch sheet {
@@ -37,7 +38,7 @@ struct ContentView: View {
     private var footer: some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             VStack(alignment: .leading, spacing: 8) {
-                StatusLabel(text: link.watchSummary.text, tone: link.watchSummary.tone)
+                StatusLabel(link.status, showDetail: false)
                 StatusLabel(text: control.armed ? "Controlling" : "Control paused", tone: control.armed ? .good : .waiting)
                 Button("What's new") { nav.sheet = .whatsNew }.buttonStyle(.link).accessibilityIdentifier("openWhatsNew")
             }

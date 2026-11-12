@@ -20,7 +20,7 @@ struct TestView: View {
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     TextField("Wrist and posture notes", text: $notes,
                               prompt: Text("Change the posture between runs to see what holds up"))
-                    LabeledContent("Watch") { StatusLabel(text: link.watchSummary.text, tone: link.watchSummary.tone) }
+                    LabeledContent(link.watchDisplayName) { StatusLabel(link.status, showDetail: false) }
                     HStack {
                         if control.profile == nil { Button("Calibrate first…") { nav.screen = .calibrate } }
                         Spacer()
