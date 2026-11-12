@@ -161,6 +161,7 @@ final class CalibrationModel {
         case .check:
             id = CalibrationModel.newID()  // the failed attempt stays saved under its own name
             savedAs = nil
+            samples.removeAll()  // its motion belongs to the failed attempt's file, not this one
             points.removeAll()
             visit = 0
             fit = nil
