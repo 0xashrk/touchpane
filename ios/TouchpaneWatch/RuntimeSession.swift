@@ -9,6 +9,8 @@ import WatchKit
 final class RuntimeSession: NSObject {
     enum State: Equatable {
         case off
+        /// Asked for; watchOS hasn't confirmed it yet.
+        case starting
         case running
         /// watchOS is about to end it (the hour is nearly up).
         case expiring
@@ -30,6 +32,7 @@ final class RuntimeSession: NSObject {
         let session = WKExtendedRuntimeSession()
         session.delegate = self
         self.session = session
+        state = .starting
         session.start()
     }
 

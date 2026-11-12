@@ -88,6 +88,8 @@ struct RunView: View {
     /// Whether the stream survives the screen turning off (D13).
     @ViewBuilder private var runtimeLine: some View {
         switch link.runtimeState {
+        case .starting:
+            Text("Starting screen-off streaming…").font(.footnote).foregroundStyle(.secondary)
         case .running:
             Text("Keeps streaming with the screen off, up to 1 hour").font(.footnote).foregroundStyle(.secondary)
         case .expiring:
