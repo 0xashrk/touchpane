@@ -17,7 +17,11 @@ xcrun devicectl device install app --device 00008120-001851262232201E /tmp/Touch
 Watch (when the iPhone install doesn't carry it over):
 `xcrun devicectl device install app --device 00008310-00010789343A601E /tmp/Touchpane-dev/Build/Products/Debug-iphoneos/Touchpane.app/Watch/TouchpaneWatch.app`
 
-Mac: build the `TouchpaneMac` scheme with `-destination 'platform=macOS'`; run one copy only (`open`, never `open -n`).
+Mac: build the `TouchpaneMac` scheme with `-destination 'platform=macOS'`, copy it to `/Applications/Touchpane.app`
+(`ditto`) and run that one copy (`open`, never `open -n`). The Mac firewall is on in stealth mode: it silently drops the
+Watch's connections to any Touchpane it hasn't allowed ("Can't reach the Mac" on the Watch, 12 Nov). Allow the
+`/Applications` copy once in System Settings > Network > Firewall > Options, or with
+`sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add /Applications/Touchpane.app --unblockapp /Applications/Touchpane.app`.
 
 ## Pairing
 On the Mac, Overview > Pair shows a QR code; scan it with Touchpane on the iPhone and the Watch pairs on its own (D11).
