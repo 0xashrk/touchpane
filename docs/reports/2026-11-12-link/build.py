@@ -10,6 +10,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(HERE, "stats.json")))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip()
 
 
 def svg(name):
@@ -64,7 +65,7 @@ code {{ font-family: 'JetBrains Mono', monospace; font-size: 8.3pt; background: 
 
 <div class="kicker">Touchpane · field report</div>
 <h1>The Watch link, and why calibration failed</h1>
-<div class="byline">12 November 2026 · Ash's MacBook Pro, Apple Watch Series 10, iPhone 14 Pro · data from the Mac's link log, {S['first']}–{S['last']}</div>
+<div class="byline">12 November 2026 · Ash's MacBook Pro, Apple Watch Series 10, iPhone 14 Pro · data from the Mac's link log, {S['first']}–{S['last']} · Touchpane 0.2.6–0.2.7 · code at commit {COMMIT}</div>
 
 <div class="callout"><span class="t">Bottom line</span>
 Motion reaches the Mac at the full 50 readings a second, and nothing was rejected. But the link is slow: the rolling 95th-percentile round trip stayed above 100 ms in all but one of {S['live']} logged
@@ -106,9 +107,10 @@ one-way delay well under 100 ms. The one-way delay can't be read reliably while 
 round trip is the warning sign here, not a measurement of that target.</p>
 
 <h2>2. Why calibration failed: not known yet</h2>
-<p>Every attempt last night ended at the fit check with all nine spots disagreeing between your two touches.
-The touches themselves weren't saved: a session was written only when the whole calibration finished. So there's
-no record of how your wrist was angled at each spot.</p>
+<p>The attempt in your photo ended at the fit check with every spot marked as disagreeing between your two touches.
+Its numbers are too blurred in the photo to read reliably, and nothing else from it, or from the other attempts, was
+kept: a session was written only when a whole calibration finished. So there's no record of how your wrist was angled
+at each spot.</p>
 <p>Two explanations fit what you saw, and they need opposite fixes:</p>
 <ul>
 <li><b>The wrist barely turns between spots.</b> The fit reads only how the Watch is rotated. Reaching spots by sliding
@@ -146,7 +148,9 @@ If it drops to tens of milliseconds, the Watch was going through the phone.</li>
 <li><b>If it stays slow:</b> keep one connection open (WebSocket) instead of a new request per batch, or relay through the iPhone
 on purpose over Wi-Fi (decision D4).</li>
 </ul>
-<p class="small">Rebuild: <code>python docs/reports/2026-11-12-link/charts.py && python docs/reports/2026-11-12-link/build.py</code>. Source log: <code>link.log</code> next to this report.</p>
+<p class="small">Rebuild (from the repo root): <code>python3 -m venv .venv-report && .venv-report/bin/pip install -r docs/reports/2026-11-12-link/requirements.txt
+&& .venv-report/bin/python docs/reports/2026-11-12-link/charts.py && .venv-report/bin/python docs/reports/2026-11-12-link/build.py</code>
+(needs Google Chrome). Source log: <code>link.log</code> next to this report.</p>
 </body></html>"""
 
 
