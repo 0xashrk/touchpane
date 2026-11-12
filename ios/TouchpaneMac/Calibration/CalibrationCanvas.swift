@@ -134,7 +134,7 @@ struct ResultCard: View {
                 Image(systemName: symbol(verdict)).foregroundStyle(colour(verdict))
             }
             Text(reason(verdict)).font(.system(size: 15)).foregroundStyle(Theme.ink2).fixedSize(horizontal: false, vertical: true)
-            Text(String(format: "Off by %.0f pt typically (%.1f%% of the screen diagonal), %.0f pt at worst. %d of 9 spots disagree.",
+            Text(String(format: "Off by %.0f pt typically (%.1f%% of the screen diagonal); 95%% of touches within %.0f pt. %d of 9 spots disagree.",
                         report.median, report.medianShare * 100, report.p95, report.unstable.count))
                 .font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.ink3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -142,7 +142,9 @@ struct ResultCard: View {
             HStack(spacing: 10) {
                 if model.stage == .check {
                     KeyHint(key: "R", action: "Redo touches", primary: verdict == .poor)
-                    KeyHint(key: "Space", action: "Continue to markers", primary: verdict != .poor)
+                    // A failed check can't continue: Space would build markers and a profile on a fit that can't
+                    // tell spots apart.
+                    if verdict != .poor { KeyHint(key: "Space", action: "Continue to markers", primary: true) }
                 } else {
                     KeyHint(key: "Space", action: "Close", primary: true)
                 }

@@ -40,3 +40,10 @@ Apple's connected-device pattern, the same words on Mac, iPhone and Watch (`Link
 ("Connected", "Connected, slow", "Connecting…", "Not connected", "Not paired") with a dot in `good`, `warn`, `ink3` or
 `bad`, and the numbers underneath. On the Mac it's a capsule in the window toolbar and a device card at the top of
 Overview; on the iPhone, an Apple Watch row and a Mac row; on the Watch, the line above Start control.
+
+## Calibration result
+After the touches (and at the end), one card replaces the targets: a verdict ("Calibration looks good", "is shaky",
+"needs another try") with its icon in `good`, `warn` or `bad`, one sentence of why and what to try, one line of numbers
+(typical error, share of the diagonal, 95% within, spots that disagree), and the keys as keycaps, the one to press in
+`accent`. A failed check offers only R (redo); Space doesn't continue. The nine spots stay as small `hairline` dots
+(`warn` where visits disagreed) so nothing looks touchable. The blue + is the fit's live estimate.

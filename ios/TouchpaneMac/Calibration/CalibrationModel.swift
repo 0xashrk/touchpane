@@ -138,7 +138,12 @@ final class CalibrationModel {
         guard !judging else { return }
         switch stage {
         case .touch: judgeStill { [weak self] verdict, at in self?.touched(verdict, at: at) }
-        case .check: stage = .trace; tracePhase = .start; feedback = nil
+        case .check:
+            if let report, FitCheck.Verdict(report) == .poor {
+                feedback = Feedback(text: "This calibration can't continue. Press R to redo the touches.", good: false)
+                return
+            }
+            stage = .trace; tracePhase = .start; feedback = nil
         case .trace:
             switch tracePhase {
             case .start: judgeStill { [weak self] verdict, _ in self?.traceStart(verdict) }
