@@ -37,7 +37,8 @@ final class CalibrationModel {
     private(set) var saveProblem: String?
 
     private let link: LinkModel
-    private let id = CalibrationModel.newID()
+    /// A new one for each attempt: a redo after a failed check is saved as its own session.
+    private var id = CalibrationModel.newID()
     private var subscription: UUID?
     private var samples: [MotionSample] = []
     private var lastSeq: [String: Int] = [:]
@@ -158,6 +159,8 @@ final class CalibrationModel {
         guard !paused, !judging else { return }
         switch stage {
         case .check:
+            id = CalibrationModel.newID()  // the failed attempt stays saved under its own name
+            savedAs = nil
             points.removeAll()
             visit = 0
             fit = nil
@@ -236,6 +239,9 @@ final class CalibrationModel {
         report = FitCheck.crossValidate(record.passes, width: display.width, height: display.height)
         stage = .check
         feedback = fit == nil ? Feedback(text: "The points couldn't be fitted. Press R to redo the touches.", good: false) : nil
+        // Every attempt is kept, a failed one too: it's the evidence for why it failed. Only the end of a calibration
+        // makes a profile.
+        saveSession()
     }
 
     private func traceStart(_ verdict: Capture.Verdict) {
@@ -310,6 +316,14 @@ final class CalibrationModel {
         SessionRecord(id: id, createdAt: .now, display: display, notes: notes, offset: link.clock.offset,
                       offsetUncertainty: link.clock.uncertainty, samples: samples, points: points, traces: traces,
                       fit: fit)
+    }
+
+    private func saveSession() {
+        do {
+            try Storage.sessions.save(makeRecord())
+        } catch {
+            saveProblem = "Couldn't save: \(error.localizedDescription)"
+        }
     }
 
     private func save() {
