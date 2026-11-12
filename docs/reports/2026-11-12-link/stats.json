@@ -1,0 +1,64 @@
+{
+ "windows": 517,
+ "live": 298,
+ "rtt_median": 751,
+ "rtt_min": 75,
+ "rtt_max": 6245,
+ "rtt_under_100_count": 1,
+ "off_median": 108,
+ "rate_median": 50.5,
+ "runs": [
+  {
+   "start": "01:17",
+   "end": "01:18",
+   "streaming_s": 40,
+   "missed": 127,
+   "received": 3216,
+   "rtt": 700,
+   "offset": 27,
+   "rejected": 0
+  },
+  {
+   "start": "01:21",
+   "end": "01:21",
+   "streaming_s": 18,
+   "missed": 0,
+   "received": 1044,
+   "rtt": 764,
+   "offset": 30,
+   "rejected": 0
+  },
+  {
+   "start": "01:21",
+   "end": "01:28",
+   "streaming_s": 98,
+   "missed": 0,
+   "received": 6501,
+   "rtt": 651,
+   "offset": 24,
+   "rejected": 0
+  },
+  {
+   "start": "01:45",
+   "end": "01:49",
+   "streaming_s": 206,
+   "missed": 305,
+   "received": 13255,
+   "rtt": 955,
+   "offset": 104,
+   "rejected": 0
+  },
+  {
+   "start": "01:50",
+   "end": "01:55",
+   "streaming_s": 234,
+   "missed": 992,
+   "received": 13910,
+   "rtt": 674,
+   "offset": 123,
+   "rejected": 0
+  }
+ ],
+ "first": "01:17",
+ "last": "01:55"
+}

@@ -1,0 +1,520 @@
+2026-11-12 01:13:47.305 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] pairing open for 180 s
+2026-11-12 01:17:07.130 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 17.5/s delay p50 - p95 - ms rtt p95 - ms offset ±- ms gaps 0 rejected 0 received 35
+2026-11-12 01:17:09.190 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 30.0/s delay p50 - p95 - ms rtt p95 293 ms offset ±- ms gaps 0 rejected 0 received 103 STALE
+2026-11-12 01:17:11.245 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 68.0/s delay p50 - p95 - ms rtt p95 293 ms offset ±- ms gaps 0 rejected 0 received 239
+2026-11-12 01:17:13.323 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 47.0/s delay p50 90 p95 90 ms rtt p95 293 ms offset ±61 ms gaps 0 rejected 0 received 345
+2026-11-12 01:17:15.401 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 31.0/s delay p50 37 p95 211 ms rtt p95 293 ms offset ±61 ms gaps 0 rejected 0 received 419 STALE
+2026-11-12 01:17:17.413 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 68.5/s delay p50 74 p95 325 ms rtt p95 293 ms offset ±27 ms gaps 0 rejected 0 received 556
+2026-11-12 01:17:19.521 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 65 p95 211 ms rtt p95 293 ms offset ±27 ms gaps 0 rejected 0 received 661
+2026-11-12 01:17:21.633 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 53.5/s delay p50 71 p95 287 ms rtt p95 293 ms offset ±27 ms gaps 0 rejected 0 received 768
+2026-11-12 01:17:23.700 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 70 p95 287 ms rtt p95 293 ms offset ±27 ms gaps 0 rejected 0 received 870
+2026-11-12 01:17:25.709 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 70 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 967
+2026-11-12 01:17:27.724 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 23.5/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:29.731 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:31.739 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:33.749 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:35.756 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:37.766 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 65 p95 325 ms rtt p95 365 ms offset ±27 ms gaps 0 rejected 0 received 1014 STALE
+2026-11-12 01:17:39.862 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 75.0/s delay p50 74 p95 8883 ms rtt p95 365 ms offset ±27 ms gaps 107 rejected 0 received 1164
+2026-11-12 01:17:41.866 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 81 p95 8883 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 1414
+2026-11-12 01:17:43.914 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 93 p95 8580 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 1664
+2026-11-12 01:17:46.048 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 112.0/s delay p50 114 p95 8580 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 1888
+2026-11-12 01:17:48.171 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 90 p95 8245 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 1994
+2026-11-12 01:17:50.306 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 40.5/s delay p50 90 p95 8245 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2082
+2026-11-12 01:17:52.408 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 59.0/s delay p50 93 p95 8245 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2200
+2026-11-12 01:17:54.430 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 90 p95 7904 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2306
+2026-11-12 01:17:56.434 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 4.5/s delay p50 90 p95 7904 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2315 STALE
+2026-11-12 01:17:58.557 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 90 p95 7904 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2315 STALE
+2026-11-12 01:18:00.690 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 90 p95 7904 ms rtt p95 870 ms offset ±27 ms gaps 107 rejected 0 received 2315 STALE
+2026-11-12 01:18:02.750 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 90 p95 7904 ms rtt p95 700 ms offset ±27 ms gaps 107 rejected 0 received 2315 STALE
+2026-11-12 01:18:04.764 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 12.5/s delay p50 90 p95 8245 ms rtt p95 700 ms offset ±17 ms gaps 119 rejected 0 received 2340
+2026-11-12 01:18:06.898 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 112.5/s delay p50 102 p95 8945 ms rtt p95 700 ms offset ±17 ms gaps 127 rejected 0 received 2565
+2026-11-12 01:18:08.968 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 131 p95 8883 ms rtt p95 700 ms offset ±17 ms gaps 127 rejected 0 received 2815
+2026-11-12 01:18:11.085 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 112.5/s delay p50 157 p95 8883 ms rtt p95 700 ms offset ±17 ms gaps 127 rejected 0 received 3065
+2026-11-12 01:18:13.180 Df Touchpane[67053:13f5d7b] [dev.ashrk.TouchpaneMac:link] [link] rate 63.0/s delay p50 149 p95 8628 ms rtt p95 700 ms offset ±17 ms gaps 127 rejected 0 received 3216 STALE
+2026-11-12 01:21:01.891 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 16.0/s delay p50 - p95 - ms rtt p95 141 ms offset ±- ms gaps 0 rejected 0 received 32
+2026-11-12 01:21:03.921 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 69.0/s delay p50 - p95 - ms rtt p95 764 ms offset ±- ms gaps 0 rejected 0 received 170
+2026-11-12 01:21:05.950 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 44 p95 102 ms rtt p95 764 ms offset ±46 ms gaps 0 rejected 0 received 271
+2026-11-12 01:21:07.961 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 54.5/s delay p50 39 p95 266 ms rtt p95 764 ms offset ±43 ms gaps 0 rejected 0 received 380
+2026-11-12 01:21:10.033 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 39 p95 102 ms rtt p95 764 ms offset ±30 ms gaps 0 rejected 0 received 481
+2026-11-12 01:21:12.073 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 39 p95 102 ms rtt p95 764 ms offset ±30 ms gaps 0 rejected 0 received 582
+2026-11-12 01:21:14.173 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 37.5/s delay p50 44 p95 220 ms rtt p95 764 ms offset ±30 ms gaps 0 rejected 0 received 668 STALE
+2026-11-12 01:21:16.190 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 61.5/s delay p50 44 p95 258 ms rtt p95 764 ms offset ±30 ms gaps 0 rejected 0 received 791
+2026-11-12 01:21:18.217 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 47 p95 238 ms rtt p95 764 ms offset ±28 ms gaps 0 rejected 0 received 888
+2026-11-12 01:21:20.218 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 47 p95 238 ms rtt p95 764 ms offset ±28 ms gaps 0 rejected 0 received 983
+2026-11-12 01:21:22.223 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 30.5/s delay p50 49 p95 238 ms rtt p95 764 ms offset ±28 ms gaps 0 rejected 0 received 1044 STALE
+2026-11-12 01:21:24.250 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 49 p95 238 ms rtt p95 764 ms offset ±28 ms gaps 0 rejected 0 received 1044 STALE
+2026-11-12 01:21:26.273 Df Touchpane[77196:1400f9b] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 49 p95 238 ms rtt p95 764 ms offset ±28 ms gaps 0 rejected 0 received 1044 STALE
+2026-11-12 01:21:33.659 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 87.5/s delay p50 - p95 - ms rtt p95 75 ms offset ±- ms gaps 0 rejected 0 received 175
+2026-11-12 01:21:35.676 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 37.5/s delay p50 - p95 - ms rtt p95 75 ms offset ±- ms gaps 0 rejected 0 received 250 STALE
+2026-11-12 01:21:37.804 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 - p95 - ms rtt p95 75 ms offset ±- ms gaps 0 rejected 0 received 250 STALE
+2026-11-12 01:21:39.922 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 63.5/s delay p50 - p95 - ms rtt p95 1031 ms offset ±- ms gaps 0 rejected 0 received 377
+2026-11-12 01:21:41.943 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -226 p95 -99 ms rtt p95 1031 ms offset ±37 ms gaps 0 rejected 0 received 472
+2026-11-12 01:21:43.999 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -197 p95 65 ms rtt p95 1031 ms offset ±37 ms gaps 0 rejected 0 received 574
+2026-11-12 01:21:46.007 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 28 p95 167 ms rtt p95 1031 ms offset ±31 ms gaps 0 rejected 0 received 678
+2026-11-12 01:21:48.098 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 36 p95 167 ms rtt p95 1031 ms offset ±31 ms gaps 0 rejected 0 received 784
+2026-11-12 01:21:50.231 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 42.5/s delay p50 42 p95 164 ms rtt p95 1031 ms offset ±31 ms gaps 0 rejected 0 received 877
+2026-11-12 01:21:52.362 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 46 p95 164 ms rtt p95 1031 ms offset ±31 ms gaps 0 rejected 0 received 994
+2026-11-12 01:21:54.491 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 47 p95 164 ms rtt p95 1031 ms offset ±30 ms gaps 0 rejected 0 received 1105
+2026-11-12 01:21:56.509 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 47 p95 164 ms rtt p95 1031 ms offset ±30 ms gaps 0 rejected 0 received 1105 STALE
+2026-11-12 01:21:58.521 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 47 p95 164 ms rtt p95 1031 ms offset ±30 ms gaps 0 rejected 0 received 1105 STALE
+2026-11-12 01:22:00.552 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 47 p95 164 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1105 STALE
+2026-11-12 01:22:02.573 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 47 p95 6011 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1205
+2026-11-12 01:22:04.597 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 75.0/s delay p50 52 p95 6036 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1355
+2026-11-12 01:22:06.730 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 62 p95 6031 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1630
+2026-11-12 01:22:08.752 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 96.0/s delay p50 62 p95 6027 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1822
+2026-11-12 01:22:10.809 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 65 p95 6027 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 1925
+2026-11-12 01:22:12.850 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 62 p95 6027 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 2028
+2026-11-12 01:22:14.866 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 61 p95 6011 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 2129
+2026-11-12 01:22:16.914 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 59 p95 6011 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 2235
+2026-11-12 01:22:18.989 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 59 p95 5724 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 2336
+2026-11-12 01:22:21.014 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 59 p95 5724 ms rtt p95 1031 ms offset ±26 ms gaps 0 rejected 0 received 2435
+2026-11-12 01:22:23.060 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 38.0/s delay p50 59 p95 5475 ms rtt p95 651 ms offset ±26 ms gaps 0 rejected 0 received 2511 STALE
+2026-11-12 01:22:25.146 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 55.0/s delay p50 60 p95 5475 ms rtt p95 651 ms offset ±26 ms gaps 0 rejected 0 received 2646
+2026-11-12 01:22:27.274 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 61 p95 5158 ms rtt p95 651 ms offset ±26 ms gaps 0 rejected 0 received 2754
+2026-11-12 01:22:29.287 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 44.5/s delay p50 62 p95 5158 ms rtt p95 651 ms offset ±26 ms gaps 0 rejected 0 received 2843
+2026-11-12 01:22:31.413 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 58.5/s delay p50 62 p95 4847 ms rtt p95 651 ms offset ±26 ms gaps 0 rejected 0 received 2960
+2026-11-12 01:22:33.430 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 47.0/s delay p50 63 p95 4847 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3054
+2026-11-12 01:22:35.467 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 62 p95 4847 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3168
+2026-11-12 01:22:37.501 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 62 p95 4550 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3268
+2026-11-12 01:22:39.559 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 63 p95 4550 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3370
+2026-11-12 01:22:41.562 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 45.0/s delay p50 64 p95 4250 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3460
+2026-11-12 01:22:43.668 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 64 p95 4250 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3577
+2026-11-12 01:22:45.792 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 63 p95 3928 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3684
+2026-11-12 01:22:47.818 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 45.5/s delay p50 64 p95 3928 ms rtt p95 651 ms offset ±24 ms gaps 0 rejected 0 received 3775
+2026-11-12 01:22:49.906 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 57.5/s delay p50 64 p95 3661 ms rtt p95 445 ms offset ±24 ms gaps 0 rejected 0 received 3890
+2026-11-12 01:22:52.028 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 53.5/s delay p50 64 p95 3661 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 3997
+2026-11-12 01:22:54.087 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 43.5/s delay p50 63 p95 3363 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 4084 STALE
+2026-11-12 01:22:56.196 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 57.5/s delay p50 63 p95 3363 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 4199 STALE
+2026-11-12 01:22:58.310 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 19.0/s delay p50 63 p95 3363 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 4245 STALE
+2026-11-12 01:23:00.416 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 63 p95 3363 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 4245 STALE
+2026-11-12 01:23:02.503 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 87.5/s delay p50 64 p95 3571 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 4420
+2026-11-12 01:23:04.613 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 105.0/s delay p50 65 p95 3571 ms rtt p95 445 ms offset ±24 ms gaps 0 rejected 0 received 4630
+2026-11-12 01:23:06.621 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 45.0/s delay p50 65 p95 3363 ms rtt p95 445 ms offset ±24 ms gaps 0 rejected 0 received 4720 STALE
+2026-11-12 01:23:08.724 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 58.0/s delay p50 65 p95 3363 ms rtt p95 445 ms offset ±24 ms gaps 0 rejected 0 received 4836
+2026-11-12 01:23:10.802 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 64 p95 3257 ms rtt p95 445 ms offset ±24 ms gaps 0 rejected 0 received 4945
+2026-11-12 01:23:12.852 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 41.5/s delay p50 64 p95 3257 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5028 STALE
+2026-11-12 01:23:14.980 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 65 p95 3257 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5147
+2026-11-12 01:23:17.073 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5256
+2026-11-12 01:23:19.088 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 24.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:21.225 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:23.361 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:25.486 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:27.616 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:29.743 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:31.767 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:33.817 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:35.830 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:37.836 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:39.848 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:41.852 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:43.865 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:45.872 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:47.879 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:49.889 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:51.895 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:53.905 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:55.914 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:23:57.960 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:00.000 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:02.097 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:04.219 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:06.313 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:08.437 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:10.472 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:12.498 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:14.523 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:16.544 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:18.567 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:20.676 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:22.808 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:24.943 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:27.076 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:29.210 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:31.341 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:33.443 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:35.579 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:37.714 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:39.804 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:41.823 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:43.846 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:45.893 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:47.896 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:49.911 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:51.931 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:53.955 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:56.082 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:24:58.216 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:00.349 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:02.472 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:04.606 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:06.697 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:08.806 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:10.941 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:13.077 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:15.213 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:17.346 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:19.483 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:21.486 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:23.573 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:25.666 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:27.788 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:29.795 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:31.862 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:33.998 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:36.124 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:38.259 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:40.382 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:42.509 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:44.625 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:46.646 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:48.667 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:50.697 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:52.716 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:54.741 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:56.773 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:25:58.806 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:00.833 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:02.953 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:04.962 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:06.974 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:08.978 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:11.022 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:13.036 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:15.041 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:17.051 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:19.057 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:21.081 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:23.103 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:25.123 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:27.255 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:29.332 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:31.468 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:33.581 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:35.680 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:37.805 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:39.941 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:42.076 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:44.088 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:46.093 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:48.095 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:50.109 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:52.115 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:54.122 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:56.130 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:26:58.135 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:27:00.143 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 64 p95 3054 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5304 STALE
+2026-11-12 01:27:02.192 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 20.5/s delay p50 65 p95 3928 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5345
+2026-11-12 01:27:04.202 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 44.0/s delay p50 66 p95 6039 ms rtt p95 243 ms offset ±24 ms gaps 0 rejected 0 received 5433
+2026-11-12 01:27:06.216 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 58.0/s delay p50 69 p95 17148 ms rtt p95 395 ms offset ±24 ms gaps 0 rejected 0 received 5549
+2026-11-12 01:27:08.316 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 73 p95 17162 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 5653
+2026-11-12 01:27:10.324 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 78 p95 17163 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 5754
+2026-11-12 01:27:12.439 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 83 p95 17164 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 5861
+2026-11-12 01:27:14.450 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 94 p95 17167 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 5963
+2026-11-12 01:27:16.532 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 97 p95 17168 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6067
+2026-11-12 01:27:18.633 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 125 p95 17169 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6169
+2026-11-12 01:27:20.741 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 2.5/s delay p50 133 p95 17170 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6183 STALE
+2026-11-12 01:27:22.823 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 133 p95 17170 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6183 STALE
+2026-11-12 01:27:24.908 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 152.5/s delay p50 222 p95 17172 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6488
+2026-11-12 01:27:26.972 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 4.5/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:29.063 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:31.103 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:33.233 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:35.364 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:37.493 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:39.624 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:41.757 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:43.849 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:45.985 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:48.120 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:50.253 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:52.388 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:54.508 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:56.645 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:27:58.780 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:00.806 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:02.839 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:04.941 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:07.007 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:09.122 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:11.214 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:13.228 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:15.247 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:17.348 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:19.412 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:21.511 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:23.637 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:25.773 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:27.900 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:29.946 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:28:31.988 Df Touchpane[77679:1401a23] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 249 p95 17173 ms rtt p95 570 ms offset ±24 ms gaps 0 rejected 0 received 6501 STALE
+2026-11-12 01:44:40.668 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] pairing open for 180 s
+2026-11-12 01:45:24.311 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 292.5/s delay p50 -135 p95 5138 ms rtt p95 973 ms offset ±174 ms gaps 0 rejected 0 received 585
+2026-11-12 01:45:26.368 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -130 p95 -98 ms rtt p95 973 ms offset ±174 ms gaps 0 rejected 0 received 689
+2026-11-12 01:45:28.464 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -132 p95 -56 ms rtt p95 973 ms offset ±129 ms gaps 0 rejected 0 received 794
+2026-11-12 01:45:30.524 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -119 p95 -44 ms rtt p95 973 ms offset ±129 ms gaps 0 rejected 0 received 899
+2026-11-12 01:45:32.549 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -85 p95 -32 ms rtt p95 973 ms offset ±129 ms gaps 0 rejected 0 received 999
+2026-11-12 01:45:34.604 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -71 p95 -20 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1103
+2026-11-12 01:45:36.660 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 41.0/s delay p50 -65 p95 -19 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1188 STALE
+2026-11-12 01:45:38.765 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 62.5/s delay p50 -64 p95 -4 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1313
+2026-11-12 01:45:40.808 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -59 p95 -3 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1414
+2026-11-12 01:45:42.927 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -58 p95 -1 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1523
+2026-11-12 01:45:44.934 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -57 p95 -1 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1621
+2026-11-12 01:45:46.939 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 46.0/s delay p50 -56 p95 -0 ms rtt p95 973 ms offset ±112 ms gaps 0 rejected 0 received 1713
+2026-11-12 01:45:48.956 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 55.5/s delay p50 -55 p95 1 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 1824
+2026-11-12 01:45:51.083 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -53 p95 2 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 1931
+2026-11-12 01:45:53.160 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -53 p95 2 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 2037
+2026-11-12 01:45:55.209 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -51 p95 11 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 2138
+2026-11-12 01:45:57.287 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -50 p95 10 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 2243
+2026-11-12 01:45:59.289 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -49 p95 10 ms rtt p95 973 ms offset ±109 ms gaps 0 rejected 0 received 2343
+2026-11-12 01:46:01.372 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -49 p95 11 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2447
+2026-11-12 01:46:03.406 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -48 p95 11 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2548
+2026-11-12 01:46:05.446 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -48 p95 11 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2652
+2026-11-12 01:46:07.474 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -47 p95 11 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2751
+2026-11-12 01:46:09.581 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -45 p95 10 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2861
+2026-11-12 01:46:11.660 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -44 p95 10 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 2965
+2026-11-12 01:46:13.795 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -43 p95 10 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3074
+2026-11-12 01:46:15.909 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -42 p95 12 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3180
+2026-11-12 01:46:17.991 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -42 p95 14 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3278
+2026-11-12 01:46:20.011 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -42 p95 15 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3383
+2026-11-12 01:46:22.034 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -42 p95 15 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3489
+2026-11-12 01:46:24.076 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -43 p95 12 ms rtt p95 815 ms offset ±109 ms gaps 0 rejected 0 received 3590
+2026-11-12 01:46:26.097 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -42 p95 12 ms rtt p95 815 ms offset ±104 ms gaps 0 rejected 0 received 3691
+2026-11-12 01:46:28.139 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 -41 p95 12 ms rtt p95 512 ms offset ±104 ms gaps 0 rejected 0 received 3790
+2026-11-12 01:46:30.174 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -41 p95 14 ms rtt p95 512 ms offset ±104 ms gaps 0 rejected 0 received 3893
+2026-11-12 01:46:32.279 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -40 p95 12 ms rtt p95 512 ms offset ±104 ms gaps 0 rejected 0 received 4001
+2026-11-12 01:46:34.316 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -40 p95 10 ms rtt p95 501 ms offset ±104 ms gaps 0 rejected 0 received 4104
+2026-11-12 01:46:36.386 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.5/s delay p50 -40 p95 12 ms rtt p95 501 ms offset ±104 ms gaps 0 rejected 0 received 4195
+2026-11-12 01:46:38.396 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 58.0/s delay p50 -39 p95 12 ms rtt p95 487 ms offset ±104 ms gaps 0 rejected 0 received 4311
+2026-11-12 01:46:40.458 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 46.5/s delay p50 -39 p95 12 ms rtt p95 751 ms offset ±104 ms gaps 0 rejected 0 received 4407
+2026-11-12 01:46:42.460 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -39 p95 12 ms rtt p95 751 ms offset ±104 ms gaps 0 rejected 0 received 4513
+2026-11-12 01:46:44.579 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -38 p95 13 ms rtt p95 751 ms offset ±104 ms gaps 0 rejected 0 received 4620
+2026-11-12 01:46:46.697 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 -38 p95 12 ms rtt p95 751 ms offset ±104 ms gaps 0 rejected 0 received 4728
+2026-11-12 01:46:48.709 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -38 p95 11 ms rtt p95 751 ms offset ±104 ms gaps 0 rejected 0 received 4827
+2026-11-12 01:46:50.713 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -38 p95 12 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 4925
+2026-11-12 01:46:52.762 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -39 p95 12 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 5030
+2026-11-12 01:46:54.847 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -40 p95 12 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 5139
+2026-11-12 01:46:56.863 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -40 p95 12 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 5240
+2026-11-12 01:46:58.896 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -40 p95 12 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 5339
+2026-11-12 01:47:00.991 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -40 p95 9 ms rtt p95 567 ms offset ±104 ms gaps 0 rejected 0 received 5443
+2026-11-12 01:47:03.120 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.5/s delay p50 -40 p95 13 ms rtt p95 567 ms offset ±92 ms gaps 0 rejected 0 received 5538 STALE
+2026-11-12 01:47:05.214 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 44.0/s delay p50 -39 p95 16 ms rtt p95 567 ms offset ±92 ms gaps 0 rejected 0 received 5626
+2026-11-12 01:47:07.291 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 66.0/s delay p50 -39 p95 19 ms rtt p95 567 ms offset ±92 ms gaps 0 rejected 0 received 5758
+2026-11-12 01:47:09.320 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -38 p95 25 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 5864
+2026-11-12 01:47:11.355 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -37 p95 31 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 5966
+2026-11-12 01:47:13.421 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -36 p95 37 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 6068
+2026-11-12 01:47:15.499 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.5/s delay p50 -36 p95 39 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 6165
+2026-11-12 01:47:17.508 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 41.0/s delay p50 -35 p95 51 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 6252
+2026-11-12 01:47:19.607 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 64.5/s delay p50 -35 p95 56 ms rtt p95 751 ms offset ±92 ms gaps 0 rejected 0 received 6381
+2026-11-12 01:47:21.610 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -35 p95 56 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 6481
+2026-11-12 01:47:23.741 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 41.5/s delay p50 -35 p95 56 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 6569 STALE
+2026-11-12 01:47:25.813 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 59.5/s delay p50 -35 p95 76 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 6688
+2026-11-12 01:47:27.906 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -34 p95 82 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 6795
+2026-11-12 01:47:29.965 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -34 p95 82 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 6899
+2026-11-12 01:47:32.016 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -35 p95 78 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 7002
+2026-11-12 01:47:34.051 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.0/s delay p50 -35 p95 88 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 7092
+2026-11-12 01:47:36.122 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 57.5/s delay p50 -35 p95 121 ms rtt p95 894 ms offset ±92 ms gaps 0 rejected 0 received 7207
+2026-11-12 01:47:38.240 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 54.5/s delay p50 -34 p95 123 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7316
+2026-11-12 01:47:40.322 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -34 p95 123 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7411
+2026-11-12 01:47:42.399 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -34 p95 137 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7527
+2026-11-12 01:47:44.448 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -35 p95 145 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7629
+2026-11-12 01:47:46.482 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 40.0/s delay p50 -35 p95 155 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7709
+2026-11-12 01:47:48.542 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 62.0/s delay p50 -34 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7833
+2026-11-12 01:47:50.655 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -34 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 7941
+2026-11-12 01:47:52.735 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -33 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8046
+2026-11-12 01:47:54.739 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -33 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8145
+2026-11-12 01:47:56.834 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -32 p95 172 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8252
+2026-11-12 01:47:58.962 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.0/s delay p50 -31 p95 176 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8349
+2026-11-12 01:48:01.020 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 56.5/s delay p50 -31 p95 176 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8462
+2026-11-12 01:48:03.111 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -30 p95 176 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8568
+2026-11-12 01:48:05.220 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -30 p95 176 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8674
+2026-11-12 01:48:07.316 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -30 p95 178 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8779
+2026-11-12 01:48:09.409 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -29 p95 178 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8885
+2026-11-12 01:48:11.504 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -29 p95 178 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 8989
+2026-11-12 01:48:13.522 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 42.0/s delay p50 -30 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 9073 STALE
+2026-11-12 01:48:15.658 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -31 p95 169 ms rtt p95 955 ms offset ±92 ms gaps 0 rejected 0 received 9190
+2026-11-12 01:48:17.703 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.0/s delay p50 -31 p95 155 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9294
+2026-11-12 01:48:19.807 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 41.5/s delay p50 -31 p95 163 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9389 STALE
+2026-11-12 01:48:21.941 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 45.5/s delay p50 -31 p95 169 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9480 STALE
+2026-11-12 01:48:24.012 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 169 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9480 STALE
+2026-11-12 01:48:26.137 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 169 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9480 STALE
+2026-11-12 01:48:28.267 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 169 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9480 STALE
+2026-11-12 01:48:30.364 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 2.0/s delay p50 -31 p95 170 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9484 STALE
+2026-11-12 01:48:32.498 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 170 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9484 STALE
+2026-11-12 01:48:34.552 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 170 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9484 STALE
+2026-11-12 01:48:36.579 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 170 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9484 STALE
+2026-11-12 01:48:38.707 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 -31 p95 172 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9734 STALE
+2026-11-12 01:48:40.832 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 172 ms rtt p95 955 ms offset ±100 ms gaps 0 rejected 0 received 9734 STALE
+2026-11-12 01:48:42.965 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 172 ms rtt p95 1224 ms offset ±100 ms gaps 0 rejected 0 received 9734 STALE
+2026-11-12 01:48:45.048 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 -31 p95 178 ms rtt p95 1224 ms offset ±100 ms gaps 0 rejected 0 received 9984 STALE
+2026-11-12 01:48:47.117 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 -31 p95 180 ms rtt p95 6245 ms offset ±100 ms gaps 239 rejected 0 received 10234 STALE
+2026-11-12 01:48:49.216 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 180 ms rtt p95 6245 ms offset ±100 ms gaps 239 rejected 0 received 10234 STALE
+2026-11-12 01:48:51.331 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -31 p95 180 ms rtt p95 6245 ms offset ±100 ms gaps 239 rejected 0 received 10234 STALE
+2026-11-12 01:48:53.338 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 -31 p95 180 ms rtt p95 6245 ms offset ±100 ms gaps 305 rejected 0 received 10484
+2026-11-12 01:48:55.402 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 178.0/s delay p50 -31 p95 190 ms rtt p95 6245 ms offset ±100 ms gaps 305 rejected 0 received 10840
+2026-11-12 01:48:57.434 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 59.5/s delay p50 -31 p95 209 ms rtt p95 6245 ms offset ±100 ms gaps 305 rejected 0 received 10959
+2026-11-12 01:48:59.468 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -29 p95 220 ms rtt p95 6245 ms offset ±100 ms gaps 305 rejected 0 received 11063
+2026-11-12 01:49:01.516 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -28 p95 231 ms rtt p95 6245 ms offset ±100 ms gaps 305 rejected 0 received 11158
+2026-11-12 01:49:03.600 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 56.5/s delay p50 -27 p95 242 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11271
+2026-11-12 01:49:05.616 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -25 p95 246 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11368
+2026-11-12 01:49:07.750 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 -21 p95 249 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11475
+2026-11-12 01:49:09.809 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -18 p95 254 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11583
+2026-11-12 01:49:11.939 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 47.0/s delay p50 -15 p95 240 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11686
+2026-11-12 01:49:13.953 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -11 p95 240 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11790
+2026-11-12 01:49:15.996 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 9 p95 238 ms rtt p95 6245 ms offset ±101 ms gaps 305 rejected 0 received 11894
+2026-11-12 01:49:18.089 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 21 p95 235 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12000
+2026-11-12 01:49:20.186 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 53 p95 236 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12105
+2026-11-12 01:49:22.209 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 121 p95 239 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12202
+2026-11-12 01:49:24.237 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 121 p95 240 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12304
+2026-11-12 01:49:26.365 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 39.5/s delay p50 121 p95 240 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12394 STALE
+2026-11-12 01:49:28.481 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 240 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12394 STALE
+2026-11-12 01:49:30.599 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 240 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12394 STALE
+2026-11-12 01:49:32.657 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 129.5/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12653
+2026-11-12 01:49:34.699 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.5/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12834
+2026-11-12 01:49:36.715 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 12936
+2026-11-12 01:49:38.755 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 13040
+2026-11-12 01:49:40.829 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±114 ms gaps 305 rejected 0 received 13142
+2026-11-12 01:49:42.940 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13251
+2026-11-12 01:49:45.058 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:47.106 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:49.212 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:51.307 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:53.415 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:55.488 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:57.578 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:49:59.669 Df Touchpane[96250:1414d2d] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 121 p95 242 ms rtt p95 6245 ms offset ±122 ms gaps 305 rejected 0 received 13255 STALE
+2026-11-12 01:50:55.888 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.5/s delay p50 - p95 - ms rtt p95 325 ms offset ±- ms gaps 0 rejected 0 received 1 STALE
+2026-11-12 01:50:58.013 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 318.5/s delay p50 - p95 - ms rtt p95 1085 ms offset ±- ms gaps 646 rejected 0 received 638
+2026-11-12 01:51:00.147 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 43.5/s delay p50 -80 p95 -5 ms rtt p95 1085 ms offset ±110 ms gaps 646 rejected 0 received 730
+2026-11-12 01:51:01.876 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] new Watch session: clock and stats reset
+2026-11-12 01:51:02.175 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 17.5/s delay p50 - p95 - ms rtt p95 - ms offset ±- ms gaps 646 rejected 0 received 765
+2026-11-12 01:51:04.187 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 - p95 - ms rtt p95 440 ms offset ±- ms gaps 646 rejected 0 received 864
+2026-11-12 01:51:06.272 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 - p95 - ms rtt p95 440 ms offset ±- ms gaps 646 rejected 0 received 970
+2026-11-12 01:51:08.277 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 - p95 - ms rtt p95 440 ms offset ±- ms gaps 646 rejected 0 received 1068
+2026-11-12 01:51:10.313 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -66 p95 27 ms rtt p95 440 ms offset ±130 ms gaps 646 rejected 0 received 1171
+2026-11-12 01:51:12.404 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -65 p95 27 ms rtt p95 440 ms offset ±130 ms gaps 646 rejected 0 received 1276
+2026-11-12 01:51:14.507 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -65 p95 27 ms rtt p95 440 ms offset ±130 ms gaps 646 rejected 0 received 1382
+2026-11-12 01:51:16.604 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -64 p95 25 ms rtt p95 514 ms offset ±130 ms gaps 646 rejected 0 received 1487
+2026-11-12 01:51:18.702 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 47.0/s delay p50 -58 p95 25 ms rtt p95 514 ms offset ±130 ms gaps 646 rejected 0 received 1586
+2026-11-12 01:51:20.804 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -50 p95 25 ms rtt p95 514 ms offset ±130 ms gaps 646 rejected 0 received 1691
+2026-11-12 01:51:22.904 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 -46 p95 30 ms rtt p95 514 ms offset ±130 ms gaps 646 rejected 0 received 1796
+2026-11-12 01:51:24.991 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -47 p95 49 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 1902
+2026-11-12 01:51:27.102 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -46 p95 49 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 2008
+2026-11-12 01:51:29.191 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -45 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 2108
+2026-11-12 01:51:31.261 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 58.5/s delay p50 -45 p95 59 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 2225
+2026-11-12 01:51:33.263 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -46 p95 53 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2322
+2026-11-12 01:51:35.379 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 39.5/s delay p50 -46 p95 58 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2409 STALE
+2026-11-12 01:51:37.489 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 63.5/s delay p50 -45 p95 59 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2536
+2026-11-12 01:51:39.512 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 -45 p95 58 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2638
+2026-11-12 01:51:41.521 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -45 p95 59 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2740
+2026-11-12 01:51:43.583 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 46.5/s delay p50 -45 p95 58 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2837
+2026-11-12 01:51:45.590 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -45 p95 52 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 2947
+2026-11-12 01:51:47.629 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 43.0/s delay p50 -45 p95 63 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 3033
+2026-11-12 01:51:49.714 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 59.5/s delay p50 -44 p95 63 ms rtt p95 927 ms offset ±130 ms gaps 646 rejected 0 received 3152
+2026-11-12 01:51:51.796 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -45 p95 59 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3253
+2026-11-12 01:51:53.828 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 39.0/s delay p50 -45 p95 59 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3333
+2026-11-12 01:51:55.921 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -44 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3463
+2026-11-12 01:51:57.989 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 27.0/s delay p50 -45 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3517 STALE
+2026-11-12 01:52:00.001 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3517 STALE
+2026-11-12 01:52:02.019 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3517 STALE
+2026-11-12 01:52:04.067 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 649 ms offset ±130 ms gaps 646 rejected 0 received 3517 STALE
+2026-11-12 01:52:06.088 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 646 rejected 0 received 3517 STALE
+2026-11-12 01:52:08.161 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 125.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:10.258 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:12.353 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:14.490 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:16.554 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:18.663 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 0.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±130 ms gaps 657 rejected 0 received 3767 STALE
+2026-11-12 01:52:20.718 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 299.5/s delay p50 -44 p95 74 ms rtt p95 873 ms offset ±130 ms gaps 992 rejected 0 received 4366
+2026-11-12 01:52:22.745 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±132 ms gaps 992 rejected 0 received 4463
+2026-11-12 01:52:24.779 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±132 ms gaps 992 rejected 0 received 4567
+2026-11-12 01:52:26.839 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -44 p95 63 ms rtt p95 873 ms offset ±129 ms gaps 992 rejected 0 received 4673
+2026-11-12 01:52:28.952 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -44 p95 63 ms rtt p95 873 ms offset ±129 ms gaps 992 rejected 0 received 4778
+2026-11-12 01:52:31.017 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±129 ms gaps 992 rejected 0 received 4877
+2026-11-12 01:52:33.026 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 35.5/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±129 ms gaps 992 rejected 0 received 4955 STALE
+2026-11-12 01:52:35.160 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 66.0/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±129 ms gaps 992 rejected 0 received 5087
+2026-11-12 01:52:37.178 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -45 p95 61 ms rtt p95 873 ms offset ±123 ms gaps 992 rejected 0 received 5190
+2026-11-12 01:52:39.188 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -45 p95 63 ms rtt p95 873 ms offset ±123 ms gaps 992 rejected 0 received 5293
+2026-11-12 01:52:41.249 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 -45 p95 71 ms rtt p95 873 ms offset ±123 ms gaps 992 rejected 0 received 5398
+2026-11-12 01:52:43.353 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -44 p95 68 ms rtt p95 873 ms offset ±123 ms gaps 992 rejected 0 received 5503
+2026-11-12 01:52:45.368 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -44 p95 68 ms rtt p95 873 ms offset ±123 ms gaps 992 rejected 0 received 5605
+2026-11-12 01:52:47.397 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 -43 p95 68 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 5701
+2026-11-12 01:52:49.481 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -43 p95 68 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 5810
+2026-11-12 01:52:51.538 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -44 p95 63 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 5911
+2026-11-12 01:52:53.632 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 53.0/s delay p50 -44 p95 63 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6017
+2026-11-12 01:52:55.766 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 45.0/s delay p50 -44 p95 63 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6116
+2026-11-12 01:52:57.887 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 58.0/s delay p50 -44 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6232
+2026-11-12 01:52:59.901 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -44 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6333
+2026-11-12 01:53:01.994 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 41.0/s delay p50 -44 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6415 STALE
+2026-11-12 01:53:04.061 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 60.5/s delay p50 -44 p95 54 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6536
+2026-11-12 01:53:06.154 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -44 p95 55 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6642
+2026-11-12 01:53:08.251 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 42.5/s delay p50 -44 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6736
+2026-11-12 01:53:10.283 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 59.0/s delay p50 -44 p95 55 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6854
+2026-11-12 01:53:12.295 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -44 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 6955
+2026-11-12 01:53:14.431 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 41.5/s delay p50 -44 p95 58 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 7042 STALE
+2026-11-12 01:53:16.461 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 55.0/s delay p50 -45 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 7167
+2026-11-12 01:53:18.480 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -45 p95 57 ms rtt p95 870 ms offset ±123 ms gaps 992 rejected 0 received 7269
+2026-11-12 01:53:20.505 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -45 p95 57 ms rtt p95 705 ms offset ±123 ms gaps 992 rejected 0 received 7371
+2026-11-12 01:53:22.534 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -46 p95 54 ms rtt p95 705 ms offset ±123 ms gaps 992 rejected 0 received 7471
+2026-11-12 01:53:24.555 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -45 p95 53 ms rtt p95 705 ms offset ±123 ms gaps 992 rejected 0 received 7572
+2026-11-12 01:53:26.579 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 -47 p95 50 ms rtt p95 705 ms offset ±123 ms gaps 992 rejected 0 received 7677
+2026-11-12 01:53:28.596 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -47 p95 49 ms rtt p95 705 ms offset ±123 ms gaps 992 rejected 0 received 7777
+2026-11-12 01:53:30.613 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -48 p95 34 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 7879
+2026-11-12 01:53:32.630 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -48 p95 34 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 7982
+2026-11-12 01:53:34.764 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -48 p95 33 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8087
+2026-11-12 01:53:36.797 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -49 p95 33 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8186
+2026-11-12 01:53:38.932 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -49 p95 31 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8298
+2026-11-12 01:53:40.943 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -50 p95 28 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8398
+2026-11-12 01:53:42.974 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -51 p95 24 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8499
+2026-11-12 01:53:44.984 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -51 p95 25 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8601
+2026-11-12 01:53:47.004 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -51 p95 19 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8702
+2026-11-12 01:53:49.045 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -52 p95 19 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8806
+2026-11-12 01:53:51.092 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -52 p95 17 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 8908
+2026-11-12 01:53:53.217 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 53.5/s delay p50 -52 p95 18 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9015
+2026-11-12 01:53:55.330 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -52 p95 14 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9120
+2026-11-12 01:53:57.359 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -52 p95 6 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9221
+2026-11-12 01:53:59.383 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.0/s delay p50 -52 p95 2 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9322
+2026-11-12 01:54:01.445 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -52 p95 -2 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9428
+2026-11-12 01:54:03.560 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 53.5/s delay p50 -52 p95 -2 ms rtt p95 674 ms offset ±123 ms gaps 992 rejected 0 received 9535
+2026-11-12 01:54:05.641 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -53 p95 -8 ms rtt p95 685 ms offset ±123 ms gaps 992 rejected 0 received 9642
+2026-11-12 01:54:07.730 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -52 p95 -7 ms rtt p95 685 ms offset ±123 ms gaps 992 rejected 0 received 9745
+2026-11-12 01:54:09.845 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -51 p95 -10 ms rtt p95 685 ms offset ±122 ms gaps 992 rejected 0 received 9851
+2026-11-12 01:54:11.901 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -51 p95 -10 ms rtt p95 685 ms offset ±110 ms gaps 992 rejected 0 received 9951
+2026-11-12 01:54:13.905 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.5/s delay p50 -50 p95 -10 ms rtt p95 685 ms offset ±110 ms gaps 992 rejected 0 received 10056
+2026-11-12 01:54:15.948 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 48.5/s delay p50 -49 p95 -10 ms rtt p95 685 ms offset ±110 ms gaps 992 rejected 0 received 10156
+2026-11-12 01:54:17.978 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -49 p95 -10 ms rtt p95 685 ms offset ±110 ms gaps 992 rejected 0 received 10257
+2026-11-12 01:54:19.982 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -48 p95 -8 ms rtt p95 685 ms offset ±110 ms gaps 992 rejected 0 received 10359
+2026-11-12 01:54:21.989 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -48 p95 -8 ms rtt p95 674 ms offset ±110 ms gaps 992 rejected 0 received 10461
+2026-11-12 01:54:24.057 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -47 p95 -8 ms rtt p95 674 ms offset ±110 ms gaps 992 rejected 0 received 10565
+2026-11-12 01:54:26.162 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -46 p95 -7 ms rtt p95 674 ms offset ±110 ms gaps 992 rejected 0 received 10671
+2026-11-12 01:54:28.268 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -46 p95 -7 ms rtt p95 446 ms offset ±110 ms gaps 992 rejected 0 received 10777
+2026-11-12 01:54:30.361 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -46 p95 -7 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 10882
+2026-11-12 01:54:32.367 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -46 p95 -8 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 10983
+2026-11-12 01:54:34.468 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -45 p95 -7 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11087
+2026-11-12 01:54:36.581 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -45 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11195
+2026-11-12 01:54:38.632 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 52.0/s delay p50 -44 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11299
+2026-11-12 01:54:40.689 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -44 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11402
+2026-11-12 01:54:42.794 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -44 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11508
+2026-11-12 01:54:44.890 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -43 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11614
+2026-11-12 01:54:47.000 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -43 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11719
+2026-11-12 01:54:49.029 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -42 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11818
+2026-11-12 01:54:51.153 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 46.5/s delay p50 -41 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 11919
+2026-11-12 01:54:53.271 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 58.5/s delay p50 -41 p95 -6 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 12036
+2026-11-12 01:54:55.405 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -40 p95 -4 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 12138
+2026-11-12 01:54:57.540 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 38.0/s delay p50 -40 p95 -2 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 12224 STALE
+2026-11-12 01:54:59.641 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 56.5/s delay p50 -40 p95 -1 ms rtt p95 431 ms offset ±110 ms gaps 992 rejected 0 received 12352
+2026-11-12 01:55:01.732 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 54.0/s delay p50 -40 p95 3 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12460
+2026-11-12 01:55:03.761 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -40 p95 6 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12561
+2026-11-12 01:55:05.807 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -40 p95 7 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12664
+2026-11-12 01:55:07.889 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -41 p95 6 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12769
+2026-11-12 01:55:09.963 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -41 p95 7 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12873
+2026-11-12 01:55:11.994 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -41 p95 9 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 12976
+2026-11-12 01:55:14.040 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.0/s delay p50 -42 p95 7 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13078
+2026-11-12 01:55:16.081 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 51.5/s delay p50 -42 p95 7 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13181
+2026-11-12 01:55:18.115 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 47.5/s delay p50 -42 p95 10 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13276
+2026-11-12 01:55:20.215 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 56.5/s delay p50 -42 p95 12 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13389
+2026-11-12 01:55:22.291 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.0/s delay p50 -43 p95 9 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13489
+2026-11-12 01:55:24.367 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 49.5/s delay p50 -43 p95 9 ms rtt p95 431 ms offset ±108 ms gaps 992 rejected 0 received 13597
+2026-11-12 01:55:26.428 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -44 p95 7 ms rtt p95 431 ms offset ±98 ms gaps 992 rejected 0 received 13701
+2026-11-12 01:55:28.502 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.0/s delay p50 -44 p95 7 ms rtt p95 431 ms offset ±98 ms gaps 992 rejected 0 received 13805
+2026-11-12 01:55:30.590 Df Touchpane[1437:141a4ac] [dev.ashrk.TouchpaneMac:link] [link] rate 50.5/s delay p50 -44 p95 6 ms rtt p95 428 ms offset ±98 ms gaps 992 rejected 0 received 13910
