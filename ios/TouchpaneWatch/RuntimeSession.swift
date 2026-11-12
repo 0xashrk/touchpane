@@ -22,16 +22,15 @@ final class RuntimeSession: NSObject {
     var onChange: ((State) -> Void)?
     private var session: WKExtendedRuntimeSession?
 
-    /// Starts a session if none is running. Only works while the app is in front (Start stream, or raising the wrist).
-    func start() {
-        if let session, session.state == .running || session.state == .scheduled { return }
-        let session = WKExtendedRuntimeSession()
-        session.delegate = self
     /// Starts a session if none is current. Only works while the app is in front (Start stream, or raising the
     /// wrist). Any session not yet ended counts, including one still starting: a second would be refused
     /// (`sessionInProgress`) and report the stream as ended.
     func start() {
         if let session, session.state != .invalid { return }
+        let session = WKExtendedRuntimeSession()
+        session.delegate = self
+        self.session = session
+        session.start()
     }
 
     func stop() {
