@@ -153,14 +153,19 @@ final class WatchLink {
     }
 
     /// Typed fallback: the Mac's address and the 6-digit code it shows.
+    /// Tracked like a scanned invite, so Cancel and Reset stop it too.
     func pair(code: String) async {
         pause()
+        problem = nil
         pairingState = .pairing("Finding your Mac…")
-        if let problem = await pair(code: code, host: host, expectedFingerprint: nil) {
-            pairingState = .failed(problem)
-        } else {
-            pairingState = .paired
-        }
+        let id = "typed-\(UUID().uuidString)"
+        let host = self.host
+        let task = Task { await self.pair(code: code, host: host, expectedFingerprint: nil) }
+        inFlight = (id, task)
+        let outcome = await task.value
+        if inFlight?.id == id { inFlight = nil }
+        guard !task.isCancelled else { return }  // Cancel already cleared the screen
+        pairingState = outcome.map { .failed($0) } ?? .paired
     }
 
     func dismissPairingState() { pairingState = .none }
