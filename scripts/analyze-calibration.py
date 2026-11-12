@@ -84,6 +84,14 @@ def main():
             ratio = spacing[len(spacing) // 2] / max(sorted(repeat.values())[len(repeat) // 2], 0.1)
             print(f"   => spots are {ratio:.1f}x further apart than the repeat noise "
                   f"({'enough' if ratio >= 4 else 'too close to tell apart reliably'})")
+            noise = sorted(repeat.values())[len(repeat) // 2]
+            if ratio < 4:
+                if noise > 3:
+                    print("   cause: two touches of the same spot point the wrist differently (posture or hand moved)")
+                elif spacing[len(spacing) // 2] < 3:
+                    print("   cause: the wrist barely turns between spots (reaching by moving the hand, not tilting)")
+                else:
+                    print("   cause: both: modest turns and inconsistent repeats")
     for k in keys:
         r = repeat.get(k)
         print(f"   target ({k[0]:.1f},{k[1]:.1f}): repeat {r:.1f}°" if r is not None else f"   target {k}: one touch")
