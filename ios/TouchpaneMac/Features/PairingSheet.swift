@@ -41,6 +41,8 @@ struct PairingSheet: View {
                 .background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .frame(width: 240, height: 240)
             Text("Expires in \(Int(until.timeIntervalSinceNow)) s").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            Text("Watch says it can't reach the Mac? Allow Touchpane in System Settings > Network > Firewall > Options.")
+                .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             DisclosureGroup("No iPhone nearby?") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("On the Watch, open Touchpane, choose Type it instead, and enter:").font(.callout)
