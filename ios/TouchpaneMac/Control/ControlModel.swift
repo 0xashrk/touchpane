@@ -57,8 +57,21 @@ final class ControlModel {
         Wire.ControlState(allowedOnMac: allowed, armed: armed, mode: mode, reason: reason, lastClick: lastClick)
     }
 
+    /// The newest Test run on the active profile, if any (spec section 6).
+    private(set) var latestTest: HeldOutTest.Record?
+
+    /// What the pointer is, in honest words: spec decision rule, "if the finger map does not generalise beyond its
+    /// calibration posture, retain a calibrated wrist-rotation controller and describe it as such".
+    var mappingDescription: String? {
+        guard let report = latestTest?.report else { return nil }
+        return report.meetsGoal ? "Touch mapping: passed the test"
+            : String(format: "Wrist-rotation pointer: the touch test reached %.0f%% within 30 pt, short of 90%%",
+                     report.within * 100)
+    }
+
     func reloadProfile() {
         profile = Profile.load(from: Storage.profileURL)
+        latestTest = profile.flatMap { p in TestStore.all().first { $0.profileSession == p.sessionID } }
         stop(.notArmed)
         engine = profile.map { ControlEngine(fit: $0.fit, thrust: $0.thrust, firstClickID: lastClick + 1) }
         engine?.setMode(mode)
@@ -71,6 +84,7 @@ final class ControlModel {
         if !allowed { return "Control isn't allowed on the Mac" }
         if !link.pairedByInvite { return "The Watch was paired with a typed code: pair by scanning the QR code to use control" }
         guard let profile else { return "No calibration profile yet" }
+        if latestTest == nil { return "Run the Test on this calibration first" }
         if !hasPermission { return "Touchpane needs the Accessibility permission to move the pointer" }
         if !Displays.isUnchanged(profile.display) { return "The calibrated display isn't connected as it was" }
         if link.isStale || link.clock.offset == nil { return "The Watch isn't streaming" }

@@ -24,5 +24,12 @@ actual sample rate, batch delivery rate, round-trip time and clock offset, drops
    two visits disagree.
 7. **Sessions:** saved per session on the Mac (motion, labels, display, profile, model version); export and delete.
 
-## Not in this milestone
-Moving the pointer, clicking, scrolling, zooming (spec steps 2 to 4).
+## After milestone 1 (built 12 Nov 2026, version 0.2.0)
+Spec steps 2 to 4 on Ash's request: a Test stage (20 unseen targets, three visits each, pointer hidden), a
+trace-assisted fit kept only when held-out touches improve, live control (pointer, double-thrust click once taught,
+scroll, zoom) behind D10's HTTPS, pinning and arming, and QR pairing through the iPhone (D11).
+
+## Still to measure on the real devices
+- Step 0: the Watch to Mac delay and gaps on Wi-Fi (Diagnostics screen; pass is 95th percentile well under 100 ms).
+- The held-out Test result across postures and sessions (spec section 6 table).
+- Click detection: at least 95 of 100 deliberate double thrusts, at most one false click in ten minutes.

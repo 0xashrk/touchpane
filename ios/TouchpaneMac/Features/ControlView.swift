@@ -31,6 +31,10 @@ struct ControlView: View {
                     requirement(control.profile != nil, "Calibration profile", ok: "Ready", missing: "Calibrate first") {
                         Button("Calibrate…") { nav.screen = .calibrate }
                     }
+                    requirement(control.latestTest != nil, "Accuracy test", ok: control.mappingDescription ?? "",
+                                missing: "Not run on this calibration") {
+                        Button("Test…") { nav.screen = .test }
+                    }
                     requirement(link.isPaired && link.pairedByInvite, "Watch paired by QR code",
                                 ok: "Ready", missing: link.isPaired ? "Paired with a typed code" : "Not paired") {
                         Button("Pair…") { nav.showPairing = true }

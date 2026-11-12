@@ -1,5 +1,36 @@
 [
   {
+    "version": "0.2.0",
+    "date": "2026-11-12",
+    "title": "Point at your Mac with your wrist",
+    "summary": "Calibrate, test and then control the MacBook's pointer from your Watch, and pair by scanning a code.",
+    "visual": "firstBuild",
+    "highlights": [
+      {
+        "symbol": "qrcode.viewfinder",
+        "text": "Pair by scanning the Mac's code"
+      },
+      {
+        "symbol": "scope",
+        "text": "Calibrate and test on the Mac"
+      },
+      {
+        "symbol": "cursorarrow.motionlines",
+        "text": "Move, click, scroll and zoom"
+      }
+    ],
+    "changes": [
+      "To pair, choose Pair on the Mac and scan the code with Touchpane on this iPhone. Your Watch pairs on its own.",
+      "The Mac app has new screens: Overview walks you through pairing, calibrating, testing and control.",
+      "Calibration now has nine targets twice, a check of the fit, and eight markers to follow.",
+      "Test touches 20 new targets with no pointer shown and reports how close the pointer would have been.",
+      "Control moves the pointer as you point. Two quick forward pushes click, once you have taught the gesture on the Control screen.",
+      "Scroll and Zoom modes follow the tilt of your wrist. Choose them on the Watch or the Mac.",
+      "Control stops if motion stops arriving, the display changes, or you press the pause shortcut. Only Start control on the Watch resumes it.",
+      "The Watch and Mac now talk over an encrypted connection to a certificate the Watch trusts only after pairing."
+    ]
+  },
+  {
     "version": "0.1.2",
     "date": "2026-11-10",
     "title": "Start no longer crashes",

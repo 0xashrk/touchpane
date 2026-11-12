@@ -29,7 +29,14 @@ struct OverviewView: View {
                         Button(control.profile == nil ? "Calibrate…" : "Recalibrate…") { nav.screen = .calibrate }
                             .prominent(control.profile == nil && link.streaming)
                     }
-                    SetupStep(number: 4, title: "Control the Mac",
+                    SetupStep(number: 4, title: "Test",
+                              status: control.mappingDescription
+                                ?? "Touch 20 new targets three times each, with no pointer shown. About five minutes.",
+                              done: control.latestTest != nil, enabled: control.profile != nil) {
+                        Button("Test…") { nav.screen = .test }
+                            .prominent(control.profile != nil && control.latestTest == nil && link.streaming)
+                    }
+                    SetupStep(number: 5, title: "Control the Mac",
                               status: control.armed ? "Controlling the pointer. Stop it from the Watch or press \(control.shortcut.title)."
                                 : (control.blocker ?? "Ready. Press Start control on the Watch."),
                               done: control.armed, enabled: true) {
