@@ -81,8 +81,23 @@ struct RunView: View {
                 Text(status.title).font(.headline)
             }
             Text(link.macName.map { "Mac: \($0)" } ?? "Mac").font(.footnote).foregroundStyle(.secondary)
+            if link.phase == .streaming { runtimeLine }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Whether the stream survives the screen turning off (D13).
+    @ViewBuilder private var runtimeLine: some View {
+        switch link.runtimeState {
+        case .running:
+            Text("Keeps streaming with the screen off, up to 1 hour").font(.footnote).foregroundStyle(.secondary)
+        case .expiring:
+            Text("Screen-off streaming ends in a moment. Raise your wrist to continue.").font(.footnote).foregroundStyle(.orange)
+        case let .ended(why):
+            Text("Streams only with the screen on. \(why) Raise your wrist to restart.").font(.footnote).foregroundStyle(.orange)
+        case .off:
+            Text("Streams only with the screen on").font(.footnote).foregroundStyle(.orange)
+        }
     }
 
     @ViewBuilder private var controlSection: some View {
@@ -156,6 +171,7 @@ struct PairingStatusView: View {
                 ProgressView()
                 Text("Pairing").font(.headline)
                 Text(step).font(.footnote).foregroundStyle(.secondary)
+                Button("Cancel", role: .cancel) { link.cancelPairing() }
             }
         case .paired:
             card {

@@ -83,9 +83,13 @@ public enum Wire {
     public struct TimeRequest: Codable, Sendable, Equatable {
         public var t0: Double
         public var last: ClockSync.Exchange?
-        public init(t0: Double, last: ClockSync.Exchange?) {
+        /// The Watch's stream session: a new one (Start pressed again, or the Watch restarted and its uptime began
+        /// again) means the old clock estimate no longer applies.
+        public var session: String?
+        public init(t0: Double, last: ClockSync.Exchange?, session: String? = nil) {
             self.t0 = t0
             self.last = last
+            self.session = session
         }
     }
 

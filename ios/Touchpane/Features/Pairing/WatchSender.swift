@@ -76,6 +76,8 @@ final class WatchSender: NSObject {
             Task { @MainActor [weak self] in
                 log.add("send: watch replied \(problem == nil ? "paired" : "problem")")
                 self?.status = problem.map { .failed($0) } ?? .paired
+                // Paired: the code has done its job; don't leave it waiting for the Watch's next launch.
+                if problem == nil { try? WCSession.default.updateApplicationContext([:]) }
             }
         }, errorHandler: { error in
             let code = (error as NSError).code

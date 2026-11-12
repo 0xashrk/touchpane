@@ -18,7 +18,9 @@ final class WatchLink {
     private(set) var isPaired = WatchKeyStore.read() != nil && UserDefaults.standard.string(forKey: "macFingerprint") != nil
         && !(UserDefaults.standard.string(forKey: "macHost") ?? "").isEmpty
     private(set) var phase: Phase = .idle
-    private(set) var problem: String?
+    private(set) var problem: String? {
+        didSet { if problem != oldValue { report(force: false) } }
+    }
     private(set) var busy = false
     /// Measured from the samples' own timestamps (spec: check the actual rate, don't assume 50 Hz).
     private(set) var measuredRate: Double = 0
@@ -49,6 +51,9 @@ final class WatchLink {
     /// The delayed arm after Start control, cancelled by Stop, pause or forgetting the Mac.
     private var armTask: Task<Void, Never>?
     private let log = DiagnosticLog()
+    /// Keeps the stream running with the screen off (D13).
+    let runtime = RuntimeSession()
+    private(set) var runtimeState = RuntimeSession.State.off
 
     init() {
         let config = URLSessionConfiguration.ephemeral
@@ -59,6 +64,10 @@ final class WatchLink {
         // Clock exchanges get their own connection: queued behind a slow batch they measured the queue, not the
         // network (12 Nov).
         clockSession = URLSession(configuration: config, delegate: pinning, delegateQueue: nil)
+        runtime.onChange = { [weak self] state in
+            self?.runtimeState = state
+            self?.log.add("runtime: \(state)")
+        }
     }
 
     static var uptime: Double { ProcessInfo.processInfo.systemUptime }
@@ -107,8 +116,9 @@ final class WatchLink {
         let task = Task { await self.pairWithInvite(invite) }
         inFlight = (id, task)
         let outcome = await task.value
-        inFlight = nil
-        if outcome == nil {
+        // Only this attempt's own slot: after a cancel, a newer invite may already be in flight.
+        if inFlight?.id == id { inFlight = nil }
+        if outcome == nil, !task.isCancelled {
             pairedInvites.append(id)
             if pairedInvites.count > 20 { pairedInvites.removeFirst(pairedInvites.count - 20) }
             UserDefaults.standard.set(pairedInvites, forKey: "pairedInvites")
@@ -124,7 +134,10 @@ final class WatchLink {
         var lastProblem: String?
         for candidate in invite.hosts {
             log.add("pair: trying \(candidate)")
-            switch await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) {
+            let result = await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint)
+            // Cancelled: the screen was already cleared; say nothing more.
+            if Task.isCancelled { return "Pairing was cancelled." }
+            switch result {
             case nil:
                 log.add("pair: paired with \(candidate)")
                 pairingState = .paired
@@ -151,6 +164,15 @@ final class WatchLink {
     }
 
     func dismissPairingState() { pairingState = .none }
+
+    /// Stops a pairing attempt at once and clears the screen (Cancel on the pairing card, and Reset).
+    func cancelPairing() {
+        inFlight?.task.cancel()
+        inFlight = nil
+        busy = false
+        pairingState = .none
+        log.add("pair: cancelled")
+    }
 
     /// One pairing attempt on its own connection and its own certificate check, so it never waits behind the stream
     /// or disturbs the saved pin until it succeeds. Nil when paired, or the problem.
@@ -189,6 +211,8 @@ final class WatchLink {
                   Pairing.certificateBindingIsValid(reply.binding, fingerprint: reply.fingerprint, key: key) else {
                 return "The Mac's certificate didn't check out. Pair again on your home network."
             }
+            // Cancel or Reset while the reply was on its way: save nothing.
+            guard !Task.isCancelled else { return "Pairing was cancelled." }
             WatchKeyStore.write(Pairing.keyData(key))
             UserDefaults.standard.set(reply.fingerprint, forKey: "macFingerprint")
             macName = reply.macName.map { String($0.prefix(60)) }
@@ -221,6 +245,7 @@ final class WatchLink {
     /// The way out of any state, since watchOS can't force-quit apps: stop everything, forget the Mac, clear messages.
     func reset() {
         log.add("reset")
+        cancelPairing()
         forgetMac()
         problem = nil
         pairingState = .none
@@ -235,6 +260,9 @@ final class WatchLink {
     /// Back in front: an old error from before the app was put away no longer describes anything.
     func becameActive() {
         if phase != .streaming { problem = nil }
+        // Raising the wrist brings the app to the front, the one moment a new session may start (after the hour, or
+        // after watchOS ended one).
+        if phase == .streaming { runtime.start() }
         report(force: true)
     }
 
@@ -247,6 +275,7 @@ final class WatchLink {
         }
         problem = nil
         sessionID = UUID().uuidString
+        lastExchange = nil  // an exchange from before belongs to the old session
         nextSeq = 0
         pending = []
         dropped = 0
@@ -260,6 +289,7 @@ final class WatchLink {
             Task { @MainActor in self?.append(sample) }
         }
         phase = .streaming
+        runtime.start()
         report(force: true)
         loops = [
             // Sends as soon as the previous batch is acknowledged, everything queued up to the batch limit, so the
@@ -288,6 +318,7 @@ final class WatchLink {
         motion.stopDeviceMotionUpdates()
         loops.forEach { $0.cancel() }
         loops = []
+        runtime.stop()
         if phase == .streaming { phase = .paused }
         report(force: true)
     }
@@ -349,7 +380,7 @@ final class WatchLink {
 
     private func syncClock() async {
         let t0 = Self.uptime
-        guard let body = try? JSONEncoder().encode(Wire.TimeRequest(t0: t0, last: lastExchange)),
+        guard let body = try? JSONEncoder().encode(Wire.TimeRequest(t0: t0, last: lastExchange, session: sessionID)),
               let data = await signedPost("/time", body: body, using: clockSession),
               let reply = try? JSONDecoder().decode(Wire.TimeReply.self, from: data) else { return }
         let exchange = ClockSync.Exchange(t0: t0, t1: reply.t1, t2: reply.t2, t3: Self.uptime)

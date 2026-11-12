@@ -207,6 +207,7 @@ final class LinkModel {
         guard let body = try? JSONDecoder().decode(Wire.TimeRequest.self, from: request.body) else {
             return .problem(400, "bad time request")
         }
+        if let session = body.session { noteSession(session) }
         if let last = body.last { clock.add(last) }
         return .json(Wire.TimeReply(t1: request.receivedAt, t2: Self.now))
     }
@@ -218,7 +219,7 @@ final class LinkModel {
         }
         let fresh = batch.samples.filter { $0.seq > (lastSeq[batch.session] ?? -1) }
         if let first = fresh.first, let before = lastSeq[batch.session], first.seq > before + 1 { gaps += first.seq - before - 1 }
-        if session != batch.session { session = batch.session }
+        noteSession(batch.session)
         lastSeq[batch.session] = max(lastSeq[batch.session] ?? -1, last.seq)
         received += fresh.count
         recent.append(contentsOf: fresh)
@@ -234,6 +235,18 @@ final class LinkModel {
             for handler in subscribers.values { handler(delivered) }
         }
         return .json(BatchAck(through: lastSeq[batch.session] ?? last.seq, control: controlState?()))
+    }
+
+    /// A new stream session starts the link's numbers again: after a Watch restart its uptime begins again, so old
+    /// clock exchanges, delays and samples would place new motion at the wrong time.
+    private func noteSession(_ id: String) {
+        guard id != session else { return }
+        if session != nil { trace("[link] new Watch session: clock and stats reset") }
+        session = id
+        clock = ClockSync()
+        delays = []
+        arrivals = []
+        recent = []
     }
 
     // MARK: stats

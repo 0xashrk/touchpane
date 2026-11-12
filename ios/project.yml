@@ -15,8 +15,8 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: RAC3A6G5ZP
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "0.2.4"     # one version for all three apps; bump with every install
-    CURRENT_PROJECT_VERSION: "8"
+    MARKETING_VERSION: "0.2.6"     # one version for all three apps; bump with every install
+    CURRENT_PROJECT_VERSION: "10"
 targets:
   # The Mac app: pairing, calibration, sessions, live control. Runs the HTTPS listener the Watch streams to.
   TouchpaneMac:
@@ -63,6 +63,7 @@ targets:
         WKCompanionAppBundleIdentifier: dev.ashrk.Touchpane
         WKRunsIndependentlyOfCompanionApp: true
         NSMotionUsageDescription: Touchpane sends your wrist's motion to your Mac to calibrate touch on its screen.
+        WKBackgroundModes: [physical-therapy]   # extended runtime session: stream with the screen off, up to 1 h (D13)
         NSLocalNetworkUsageDescription: Touchpane sends your wrist's motion to your Mac on your local network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true   # HTTPS to the Mac's local address with a pinned self-signed certificate (D10)

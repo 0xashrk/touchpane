@@ -31,6 +31,10 @@
 	<string>Touchpane sends your wrist's motion to your Mac to calibrate touch on its screen.</string>
 	<key>WKApplication</key>
 	<true/>
+	<key>WKBackgroundModes</key>
+	<array>
+		<string>physical-therapy</string>
+	</array>
 	<key>WKCompanionAppBundleIdentifier</key>
 	<string>dev.ashrk.Touchpane</string>
 	<key>WKRunsIndependentlyOfCompanionApp</key>

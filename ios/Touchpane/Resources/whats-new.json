@@ -1,5 +1,45 @@
 [
   {
+    "version": "0.2.6",
+    "date": "2026-11-12",
+    "title": "Screen-off streaming holds steady",
+    "summary": "Starting the stream again right after stopping it no longer makes the Watch say screen-off streaming ended.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Screen-off streaming status stays right"
+      }
+    ],
+    "changes": [
+      "A late notice from the previous stream's screen-off session could mark the new one as ended. The Watch now only listens to the current one."
+    ]
+  },
+  {
+    "version": "0.2.5",
+    "date": "2026-11-12",
+    "title": "Streams with the Watch screen off",
+    "summary": "Once you press Start stream, the Watch keeps sending motion for up to an hour, even with its screen off.",
+    "visual": "pointer",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Keeps streaming with the screen off"
+      },
+      {
+        "symbol": "xmark.circle",
+        "text": "Cancel a pairing that's taking too long"
+      }
+    ],
+    "changes": [
+      "Start stream keeps the Watch sending motion with its screen off, for up to an hour. The Watch says whether this is on, and taps your wrist when the hour is nearly up.",
+      "If watchOS ends it early, raise your wrist and it starts again.",
+      "Pairing on the Watch has a Cancel button, and Reset stops a pairing in progress.",
+      "After the Watch restarts, the Mac starts its timing afresh instead of mixing in old measurements.",
+      "The iPhone shows when the Watch can't reach the Mac, not just that it's not connected."
+    ]
+  },
+  {
     "version": "0.2.4",
     "date": "2026-11-12",
     "title": "See the connection at a glance",
