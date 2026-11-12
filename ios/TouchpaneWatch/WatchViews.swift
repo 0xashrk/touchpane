@@ -14,7 +14,6 @@ struct PairView: View {
                 Image(systemName: "qrcode.viewfinder").font(.title2).foregroundStyle(.blue)
                 Text("On the Mac, choose Pair a Watch. Scan the code with Touchpane on your iPhone.")
                     .font(.footnote)
-                if link.busy { ProgressView("Pairing…") }
                 if let problem = link.problem { Text(problem).font(.footnote).foregroundStyle(.red) }
                 if typing {
                     TextField("Mac address", text: $link.host).textContentType(.URL)
@@ -27,6 +26,7 @@ struct PairView: View {
                 } else {
                     Button("Type it instead") { typing = true }.font(.footnote)
                 }
+                ResetButton()
             }
         }
         .navigationTitle("Pair")
@@ -58,7 +58,7 @@ struct RunView: View {
                     }
                     .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                     if let problem = link.problem { Text(problem).font(.footnote).foregroundStyle(.red) }
-                    Button("Forget Mac", role: .destructive) { link.forgetMac() }.font(.footnote).padding(.top, 8)
+                    ResetButton().padding(.top, 8)
                 }
             }
         }
@@ -103,5 +103,59 @@ struct RunView: View {
         case .streaming:
             if let last = link.lastAckAt, Date.now.timeIntervalSince(last) < 1 { "Streaming" } else { "Connecting…" }
         }
+    }
+}
+
+/// The way out of any stuck state (watchOS can't force-quit apps): stops everything and forgets the Mac, after a
+/// confirmation.
+struct ResetButton: View {
+    @Environment(WatchLink.self) private var link
+    @State private var confirming = false
+
+    var body: some View {
+        Button("Reset Touchpane", role: .destructive) { confirming = true }
+            .font(.footnote)
+            .confirmationDialog("Reset Touchpane?", isPresented: $confirming) {
+                Button("Reset", role: .destructive) { link.reset() }
+            } message: {
+                Text("Stops the stream and forgets the Mac. Pair again from the Mac afterwards.")
+            }
+    }
+}
+
+/// What pairing is doing, over whichever screen is up: a scan from the iPhone always shows here.
+struct PairingStatusView: View {
+    @Environment(WatchLink.self) private var link
+
+    var body: some View {
+        switch link.pairingState {
+        case .none:
+            EmptyView()
+        case .pairing:
+            card {
+                ProgressView()
+                Text("Pairing with your Mac…").font(.headline)
+            }
+        case .paired:
+            card {
+                Image(systemName: "checkmark.circle.fill").font(.title).foregroundStyle(.green)
+                Text("Paired").font(.headline)
+                Text("Press Start stream to send motion.").font(.footnote).foregroundStyle(.secondary)
+                Button("OK") { link.dismissPairingState() }.buttonStyle(.borderedProminent)
+            }
+        case let .failed(message):
+            card {
+                Image(systemName: "exclamationmark.triangle.fill").font(.title).foregroundStyle(.red)
+                Text(message).font(.footnote).multilineTextAlignment(.center)
+                Button("OK") { link.dismissPairingState() }.buttonStyle(.borderedProminent)
+            }
+        }
+    }
+
+    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        ScrollView {
+            VStack(spacing: 8) { content() }.padding().frame(maxWidth: .infinity)
+        }
+        .background(.black)
     }
 }

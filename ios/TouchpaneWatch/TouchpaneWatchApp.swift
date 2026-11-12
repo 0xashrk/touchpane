@@ -9,15 +9,19 @@ struct TouchpaneWatchApp: App {
     init() {
         let link = WatchLink()
         _link = State(initialValue: link)
-        invites = PhoneInvites { invite in await link.accept(invite) }
+        invites = PhoneInvites { invite, report in await link.accept(invite, report: report) }
     }
+
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 if link.isPaired { RunView() } else { PairView() }
             }
+            .overlay { PairingStatusView() }
             .environment(link)
         }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { link.becameActive() } }
     }
 }

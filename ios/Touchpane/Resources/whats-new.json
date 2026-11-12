@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.2.3",
+    "date": "2026-11-12",
+    "title": "Pairing again just works",
+    "summary": "Scanning the Mac's code pairs the Watch once, whatever it was doing, and the Watch shows how it went.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Pairing shows on the Watch every time"
+      },
+      {
+        "symbol": "arrow.counterclockwise",
+        "text": "Reset Touchpane on the Watch"
+      }
+    ],
+    "changes": [
+      "Each scan pairs the Watch once. Before, it paired twice at the same moment and showed the second attempt's error even when pairing had worked.",
+      "An old code no longer comes back every time you open Touchpane on the Watch.",
+      "Pairing stops the stream first and shows its progress over any screen, then says whether it worked.",
+      "Reset Touchpane, at the bottom of the Watch app, stops everything and forgets the Mac, since apps can't be force-quit on the Watch.",
+      "Old error messages clear when you come back to the app."
+    ]
+  },
+  {
     "version": "0.2.2",
     "date": "2026-11-12",
     "title": "A faster, steadier Watch stream",

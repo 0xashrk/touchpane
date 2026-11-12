@@ -64,73 +64,131 @@ final class WatchLink {
 
     // MARK: pairing
 
-    /// Pairing from the iPhone's scan of the Mac's QR code (D11): tries each address until one answers.
-    /// Returns nil when paired, or the problem in words (shown here and sent back to the iPhone).
-    func accept(_ invite: PairingInvite) async -> String? {
-        guard invite.expires > Date().timeIntervalSince1970 else {
-            problem = "That code has expired. Show a new one on the Mac and scan again."
-            log.add("pair: invite expired")
-            return problem
+    /// What pairing is doing, shown over whichever screen is up so a scan from the iPhone is always visible.
+    enum PairingState: Equatable {
+        case none
+        case pairing
+        case paired
+        case failed(String)
+    }
+
+    private(set) var pairingState = PairingState.none
+    /// The invite being paired with now, so a second copy of it waits for the same result instead of pairing again.
+    private var inFlight: (id: String, task: Task<String?, Never>)?
+    /// Invites already paired with (a short hash of each secret, newest last), kept across launches: the iPhone hands
+    /// each one over twice (a message and a stored copy) and the stored copy comes back at every launch. Only
+    /// successes are kept, so a code that failed (Mac unreachable) can be scanned again and really retried.
+    private var pairedInvites: [String] = UserDefaults.standard.stringArray(forKey: "pairedInvites") ?? []
+
+    /// Pairing from the iPhone's scan of the Mac's QR code (D11): tries each address until one answers. Returns nil
+    /// when paired, or the problem in words (shown here and sent back to the iPhone). `report`: false for the copy
+    /// replayed at launch, which is dropped quietly if it's old.
+    func accept(_ invite: PairingInvite, report: Bool) async -> String? {
+        let id = SHA256.hash(data: Data(invite.secret.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        if let inFlight, inFlight.id == id { return await inFlight.task.value }
+        if pairedInvites.contains(id) {
+            log.add("pair: already paired with this invite")
+            return nil
         }
+        guard invite.expires > Date().timeIntervalSince1970 else {
+            log.add("pair: invite expired (\(report ? "reported" : "ignored"))")
+            guard report else { return nil }
+            let message = "That code has expired. Show a new one on the Mac and scan again."
+            pairingState = .failed(message)
+            return message
+        }
+        let task = Task { await self.pairWithInvite(invite) }
+        inFlight = (id, task)
+        let outcome = await task.value
+        inFlight = nil
+        if outcome == nil {
+            pairedInvites.append(id)
+            if pairedInvites.count > 20 { pairedInvites.removeFirst(pairedInvites.count - 20) }
+            UserDefaults.standard.set(pairedInvites, forKey: "pairedInvites")
+        }
+        return outcome
+    }
+
+    private func pairWithInvite(_ invite: PairingInvite) async -> String? {
+        // Whatever the app was doing, pairing takes over: stop the stream so nothing competes for the Mac.
+        pause()
+        problem = nil
+        pairingState = .pairing
+        var lastProblem: String?
         for candidate in invite.hosts {
             log.add("pair: trying \(candidate)")
-            if await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) {
+            switch await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) {
+            case nil:
                 log.add("pair: paired with \(candidate)")
+                pairingState = .paired
                 return nil
+            case let problem?:
+                log.add("pair: \(candidate) failed: \(problem)")
+                lastProblem = problem
             }
-            log.add("pair: \(candidate) failed: \(problem ?? "unknown")")
         }
-        return problem ?? "Couldn't reach the Mac."
+        let message = lastProblem ?? "Couldn't reach the Mac."
+        pairingState = .failed(message)
+        return message
     }
 
     /// Typed fallback: the Mac's address and the 6-digit code it shows.
     func pair(code: String) async {
-        _ = await pair(code: code, host: host, expectedFingerprint: nil)
+        pause()
+        pairingState = .pairing
+        if let problem = await pair(code: code, host: host, expectedFingerprint: nil) {
+            pairingState = .failed(problem)
+        } else {
+            pairingState = .paired
+        }
     }
 
-    private func pair(code: String, host candidate: String, expectedFingerprint: String?) async -> Bool {
-        problem = nil
+    func dismissPairingState() { pairingState = .none }
+
+    /// One pairing attempt on its own connection and its own certificate check, so it never waits behind the stream
+    /// or disturbs the saved pin until it succeeds. Nil when paired, or the problem.
+    private func pair(code: String, host candidate: String, expectedFingerprint: String?) async -> String? {
         busy = true
         defer { busy = false }
         guard let helloURL = url("/hello", host: candidate), let pairURL = url("/pair", host: candidate) else {
-            problem = "Check the Mac address."
-            return false
+            return "Check the Mac address."
         }
-        let previous = UserDefaults.standard.string(forKey: "macFingerprint")
         // Scanned: only the Mac's own certificate. Typed: any for now; the signed reply proves it below.
-        pinning.pin(expectedFingerprint)
-        var paired = false
-        defer { if !paired { pinning.pin(previous) } }
+        let check = PinningDelegate(pinned: expectedFingerprint)
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 4
+        let pairing = URLSession(configuration: config, delegate: check, delegateQueue: nil)
+        defer { pairing.finishTasksAndInvalidate() }
         do {
-            let (data, _) = try await session.data(from: helloURL)
+            let (data, _) = try await pairing.data(from: helloURL)
             let hello = try JSONDecoder().decode(Wire.Hello.self, from: data)
-            guard hello.pairingOpen else { problem = "Pairing is closed. On the Mac, choose Pair a Watch."; return false }
+            guard hello.pairingOpen else { return "Pairing is closed. On the Mac, choose Pair a Watch." }
             let watchNonce = Pairing.newNonce()
             let body = Wire.PairRequest(macNonce: hello.macNonce, watchNonce: watchNonce,
                                         proof: Pairing.proof(code: code, macNonce: hello.macNonce, watchNonce: watchNonce))
             var request = URLRequest(url: pairURL)
             request.httpMethod = "POST"
             request.httpBody = try JSONEncoder().encode(body)
-            let (replyData, response) = try await session.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { problem = "Wrong code, or pairing closed."; return false }
+            let (replyData, response) = try await pairing.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { return "Wrong code, or pairing closed." }
             let key = Pairing.key(code: code, macNonce: hello.macNonce, watchNonce: watchNonce)
             guard let reply = try? JSONDecoder().decode(Wire.PairReply.self, from: replyData),
-                  reply.fingerprint == pinning.lastSeen, expectedFingerprint.map({ $0 == reply.fingerprint }) ?? true,
+                  reply.fingerprint == check.lastSeen, expectedFingerprint.map({ $0 == reply.fingerprint }) ?? true,
                   Pairing.certificateBindingIsValid(reply.binding, fingerprint: reply.fingerprint, key: key) else {
-                problem = "The Mac's certificate didn't check out. Pair again on your home network."
-                return false
+                return "The Mac's certificate didn't check out. Pair again on your home network."
             }
             WatchKeyStore.write(Pairing.keyData(key))
             UserDefaults.standard.set(reply.fingerprint, forKey: "macFingerprint")
             pinning.pin(reply.fingerprint)
             self.key = key
             host = candidate
+            control = nil
+            problem = nil
             isPaired = true
-            paired = true
-            return true
+            return nil
         } catch {
-            problem = "Can't reach the Mac at \(candidate). Same Wi-Fi? (\((error as NSError).code))"
-            return false
+            if check.takeRejection() { return "That isn't the Mac that showed the code. Scan again." }
+            return "Can't reach the Mac at \(candidate). Same Wi-Fi? (\((error as NSError).code))"
         }
     }
 
@@ -142,6 +200,25 @@ final class WatchLink {
         key = nil
         control = nil
         isPaired = false
+    }
+
+    /// The way out of any state, since watchOS can't force-quit apps: stop everything, forget the Mac, clear messages.
+    func reset() {
+        log.add("reset")
+        forgetMac()
+        problem = nil
+        pairingState = .none
+        lastAckAt = nil
+        lastRoundTripMs = nil
+        measuredRate = 0
+        sent = 0
+        dropped = 0
+        queued = 0
+    }
+
+    /// Back in front: an old error from before the app was put away no longer describes anything.
+    func becameActive() {
+        if phase != .streaming { problem = nil }
     }
 
     // MARK: streaming
