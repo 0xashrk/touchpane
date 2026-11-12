@@ -1,14 +1,18 @@
 import SwiftUI
 import TouchpaneLogic
 
-/// Sidebar of the Mac app's screens. Calibration and sessions arrive in the next slices.
+/// Sidebar of the Mac app's screens.
 struct ContentView: View {
     enum Screen: String, CaseIterable, Identifiable {
         case connection = "Connection"
+        case calibrate = "Calibrate"
+        case sessions = "Sessions"
         var id: String { rawValue }
         var symbol: String {
             switch self {
             case .connection: "applewatch.radiowaves.left.and.right"
+            case .calibrate: "scope"
+            case .sessions: "tray.full"
             }
         }
     }
@@ -27,6 +31,8 @@ struct ContentView: View {
         } detail: {
             switch screen ?? .connection {
             case .connection: ConnectionView()
+            case .calibrate: CalibrateView()
+            case .sessions: SessionsView()
             }
         }
         .sheet(isPresented: $showWhatsNew) { WhatsNewView().frame(minWidth: 520, minHeight: 560) }

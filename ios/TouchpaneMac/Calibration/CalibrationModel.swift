@@ -1,0 +1,294 @@
+import Foundation
+import TouchpaneLogic
+
+/// One calibration session (spec sections 2 and 3, plan slices 4 to 7): stage 1 touches on nine targets twice, a fit
+/// checked on held-out visits, stage 2 traces along straight sweeps, then the session is saved and its fit becomes the
+/// active profile. Keys: Space confirms, R rejects a trace, Esc pauses (and, paused, Q quits).
+@MainActor @Observable
+final class CalibrationModel {
+    enum Stage: Equatable { case touch, check, trace, done }
+    enum TracePhase: Equatable { case start, moving(start: Double, duration: Double), end }
+    struct Feedback: Equatable {
+        let text: String
+        let good: Bool
+    }
+
+    let display: DisplayInfo
+    let notes: String
+    private(set) var stage = Stage.touch
+    private(set) var paused = false
+    /// Waiting for the second half of the still window to arrive after Space.
+    private(set) var judging = false
+    private(set) var feedback: Feedback?
+
+    let visits: [ScreenPoint]
+    private(set) var visit = 0
+    private(set) var points: [SessionRecord.PointLabel] = []
+
+    private(set) var sweep = 0
+    private(set) var tracePhase = TracePhase.start
+    private(set) var traces: [SessionRecord.TraceLabel] = []
+
+    private(set) var fit: OrientationFit?
+    private(set) var report: FitCheck.Report?
+    /// Median and 95th-percentile pointer-to-marker distance over accepted traces, logical points.
+    private(set) var traceError: (median: Double, p95: Double)?
+    private(set) var savedAs: String?
+    private(set) var saveProblem: String?
+
+    private let link: LinkModel
+    private let id = CalibrationModel.newID()
+    private var subscription: UUID?
+    private var samples: [MotionSample] = []
+    private var lastSeq: [String: Int] = [:]
+    /// Called when the window should close.
+    var onFinish: (() -> Void)?
+
+    /// Seconds after Space before judging: the window runs 0.25 s past the press, plus batch and network delay.
+    static let settle = 0.45
+
+    init(link: LinkModel, display: DisplayInfo, notes: String) {
+        self.link = link
+        self.display = display
+        self.notes = notes
+        visits = CalibrationTargets.visits(seed: UInt64.random(in: 1...UInt64.max))
+        subscription = link.subscribe { [weak self] batch in self?.receive(batch) }
+    }
+
+    static func newID() -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd-HHmmss"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f.string(from: .now)
+    }
+
+    func stop() {
+        if let subscription { link.unsubscribe(subscription) }
+        subscription = nil
+    }
+
+    private func receive(_ batch: MotionBatch) {
+        // Several Watch sessions (Start pressed again) have their own sequence numbers; keep every fresh sample.
+        let fresh = batch.samples.filter { $0.seq > (lastSeq[batch.session] ?? -1) }
+        if let last = fresh.last { lastSeq[batch.session] = last.seq }
+        samples.append(contentsOf: fresh)
+    }
+
+    // MARK: what's on screen
+
+    var currentTarget: ScreenPoint? {
+        switch stage {
+        case .touch: visit < visits.count ? visits[visit] : nil
+        case .trace:
+            switch tracePhase {
+            case .start: Sweep.standard[sweep].from
+            case .moving: nil
+            case .end: Sweep.standard[sweep].to
+            }
+        case .check, .done: nil
+        }
+    }
+
+    func marker(at now: Double) -> ScreenPoint? {
+        guard stage == .trace, case let .moving(start, duration) = tracePhase else { return nil }
+        return Sweep.standard[sweep].position(at: now - start, duration: duration)
+    }
+
+    var instruction: String {
+        if paused { return "Paused. Space resumes, Q quits." }
+        if judging { return "Hold still…" }
+        switch stage {
+        case .touch:
+            return "Touch the target with your left fingertip, then press Space. Target \(visit + 1) of \(visits.count)."
+        case .check:
+            return "The pointer below is the fit's estimate. Space continues to traces, R redoes the touches."
+        case .trace:
+            let n = "Trace \(sweep + 1) of \(Sweep.standard.count)."
+            switch tracePhase {
+            case .start: return "Touch the target and press Space. The marker then moves: follow it. \(n)"
+            case .moving: return "Follow the marker with your fingertip. R if you lost it. \(n)"
+            case .end: return "Hold on the target and press Space. R to redo this trace. \(n)"
+            }
+        case .done:
+            return "Saved. Space or Esc closes."
+        }
+    }
+
+    /// The fit's estimate from the latest sample, for the test pointer.
+    var estimate: ScreenPoint? {
+        guard let fit, let last = samples.last else { return nil }
+        return fit.predict(last.quaternion)
+    }
+
+    // MARK: keys
+
+    func space() {
+        if paused { paused = false; feedback = nil; return }
+        guard !judging else { return }
+        switch stage {
+        case .touch: judgeStill { [weak self] verdict, at in self?.touched(verdict, at: at) }
+        case .check: stage = .trace; tracePhase = .start; feedback = nil
+        case .trace:
+            switch tracePhase {
+            case .start: judgeStill { [weak self] verdict, _ in self?.traceStart(verdict) }
+            case .moving: break
+            case .end: judgeStill { [weak self] verdict, _ in self?.traceEnd(verdict) }
+            }
+        case .done: finish()
+        }
+    }
+
+    func reject() {
+        guard !paused, !judging else { return }
+        switch stage {
+        case .check:
+            points.removeAll()
+            visit = 0
+            fit = nil
+            report = nil
+            stage = .touch
+            feedback = Feedback(text: "Touches cleared: starting again", good: false)
+        case .trace:
+            guard case let .moving(start, duration) = tracePhase else {
+                if tracePhase == .end { rejectTrace(start: nil, duration: nil) }
+                return
+            }
+            rejectTrace(start: start, duration: duration)
+        default: break
+        }
+    }
+
+    func escape() {
+        if stage == .done { finish(); return }
+        if paused { return }
+        paused = true
+        // A trace in motion can't be paused midway: it's dropped and repeated.
+        if stage == .trace, case let .moving(start, duration) = tracePhase {
+            rejectTrace(start: start, duration: duration, reason: "paused")
+        }
+    }
+
+    func quit() {
+        guard paused || stage == .done else { return }
+        finish()
+    }
+
+    private func finish() {
+        stop()
+        onFinish?()
+    }
+
+    // MARK: capture
+
+    private func judgeStill(_ then: @escaping (Capture.Verdict, Double) -> Void) {
+        let at = LinkModel.now
+        judging = true
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.settle))
+            guard let self else { return }
+            self.judging = false
+            guard let offset = self.link.clock.offset else {
+                then(.tooFewSamples(0), at)
+                return
+            }
+            then(Capture.judge(Capture.window(self.samples, around: at, offset: offset)), at)
+        }
+    }
+
+    private func show(_ verdict: Capture.Verdict) {
+        feedback = Feedback(text: verdict.message, good: verdict.isAccepted)
+    }
+
+    private func touched(_ verdict: Capture.Verdict, at: Double) {
+        guard stage == .touch, visit < visits.count else { return }
+        let orientation: [Double]? = if case let .accepted(q) = verdict { [q.x, q.y, q.z, q.w] } else { nil }
+        points.append(.init(target: visits[visit], pass: visit < CalibrationTargets.nine.count ? 1 : 2, macTime: at,
+                            accepted: verdict.isAccepted, reason: verdict.isAccepted ? nil : verdict.message,
+                            orientation: orientation))
+        show(verdict)
+        guard verdict.isAccepted else { return }
+        visit += 1
+        if visit == visits.count { check() }
+    }
+
+    private func check() {
+        let record = makeRecord()
+        fit = OrientationFit.fit(record.passes.flatMap { $0 })
+        report = FitCheck.crossValidate(record.passes, width: display.width, height: display.height)
+        stage = .check
+        feedback = fit == nil ? Feedback(text: "The points couldn't be fitted. Press R to redo the touches.", good: false) : nil
+    }
+
+    private func traceStart(_ verdict: Capture.Verdict) {
+        show(verdict)
+        guard verdict.isAccepted else { return }
+        let duration = Sweep.standard[sweep].duration(width: display.width, height: display.height)
+        let start = LinkModel.now
+        tracePhase = .moving(start: start, duration: duration)
+        let current = sweep
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(duration))
+            guard let self, self.sweep == current, case .moving = self.tracePhase else { return }
+            self.lastMoving = (start, duration)
+            self.tracePhase = .end
+        }
+    }
+
+    private func traceEnd(_ verdict: Capture.Verdict) {
+        show(verdict)
+        guard verdict.isAccepted, let moving = lastMoving else { return }
+        traces.append(.init(sweep: Sweep.standard[sweep], start: moving.start, duration: moving.duration, accepted: true,
+                            reason: nil))
+        lastMoving = nil
+        sweep += 1
+        tracePhase = .start
+        if sweep == Sweep.standard.count { complete() }
+    }
+
+    /// The motion of the trace waiting for its end confirmation.
+    private var lastMoving: (start: Double, duration: Double)?
+
+    private func rejectTrace(start: Double?, duration: Double?, reason: String = "rejected by Ash") {
+        let s = start ?? lastMoving?.start, d = duration ?? lastMoving?.duration
+        if let s, let d {
+            traces.append(.init(sweep: Sweep.standard[sweep], start: s, duration: d, accepted: false, reason: reason))
+        }
+        lastMoving = nil
+        tracePhase = .start
+        feedback = Feedback(text: "Trace dropped: start it again from the first target", good: false)
+    }
+
+    // MARK: saving
+
+    private func complete() {
+        stage = .done
+        if let fit, let offset = link.clock.offset {
+            let pairs = traces.filter(\.accepted).flatMap {
+                Trace.pairs(samples, sweep: $0.sweep, start: $0.start, duration: $0.duration, offset: offset)
+            }
+            traceError = Trace.error(pairs, fit: fit, width: display.width, height: display.height)
+        }
+        save()
+    }
+
+    private func makeRecord() -> SessionRecord {
+        SessionRecord(id: id, createdAt: .now, display: display, notes: notes, offset: link.clock.offset,
+                      offsetUncertainty: link.clock.uncertainty, samples: samples, points: points, traces: traces,
+                      fit: fit)
+    }
+
+    private func save() {
+        do {
+            try Storage.sessions.save(makeRecord())
+            savedAs = id
+            if let fit {
+                // Keep a learned click gesture across recalibrations.
+                let thrust = Profile.load(from: Storage.profileURL)?.thrust
+                try Profile(fit: fit, display: display, sessionID: id, createdAt: .now, medianShare: report?.medianShare,
+                            thrust: thrust).save(to: Storage.profileURL)
+            }
+        } catch {
+            saveProblem = "Couldn't save: \(error.localizedDescription)"
+        }
+    }
+}

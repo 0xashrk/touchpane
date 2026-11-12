@@ -23,8 +23,17 @@ final class LinkModel {
     /// would lag by.
     private(set) var delays: [Double] = []
     var addresses: [String] = LocalAddresses.ipv4()
-    /// Every accepted batch, for whoever is recording (calibration, sessions).
-    var onBatch: ((MotionBatch) -> Void)?
+    /// Every accepted batch goes to each subscriber (calibration recording, live control).
+    @ObservationIgnored private var subscribers: [UUID: (MotionBatch) -> Void] = [:]
+
+    @discardableResult
+    func subscribe(_ handler: @escaping (MotionBatch) -> Void) -> UUID {
+        let id = UUID()
+        subscribers[id] = handler
+        return id
+    }
+
+    func unsubscribe(_ id: UUID) { subscribers[id] = nil }
 
     private var server: HTTPServer?
     private var macNonce = Pairing.newNonce()
@@ -157,7 +166,10 @@ final class LinkModel {
             delays.append((request.receivedAt - (last.watchUptime + offset)) * 1000)
             if delays.count > 600 { delays.removeFirst(delays.count - 600) }
         }
-        if !fresh.isEmpty { onBatch?(MotionBatch(session: batch.session, sentAt: batch.sentAt, samples: fresh)) }
+        if !fresh.isEmpty {
+            let delivered = MotionBatch(session: batch.session, sentAt: batch.sentAt, samples: fresh)
+            for handler in subscribers.values { handler(delivered) }
+        }
         return .json(BatchAck(through: lastSeq[batch.session] ?? last.seq))
     }
 
