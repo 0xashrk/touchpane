@@ -1,9 +1,26 @@
 [
   {
+    "version": "0.2.9",
+    "date": "2026-11-12",
+    "title": "Back to the Watch's own heading",
+    "summary": "The Watch measures direction from its own starting point again; magnetic north could be bent by the Mac's magnets.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "applewatch",
+        "text": "Heading from the Watch's own reference"
+      }
+    ],
+    "changes": [
+      "The Watch no longer uses magnetic north to measure direction. The MacBook's magnets can bend it differently at each spot on the screen, which could make calibration worse.",
+      "Calibration still starts the touches again if the Watch restarts its stream, so readings from two different streams are never mixed."
+    ]
+  },
+  {
     "version": "0.2.8",
     "date": "2026-11-12",
-    "title": "Steadier aim between rounds",
-    "summary": "The Watch now measures direction against magnetic north, so the same spot reads the same on both rounds of calibration.",
+    "title": "Trying a steadier heading",
+    "summary": "The Watch measured direction against magnetic north where it could, to steady calibration between rounds. Replaced in 0.2.9.",
     "visual": "pointer",
     "highlights": [
       {
@@ -16,7 +33,7 @@
       }
     ],
     "changes": [
-      "The Watch measures which way your wrist points against magnetic north instead of a starting point that drifts, so touching the same spot twice gives the same reading.",
+      "Where available, the Watch measured which way your wrist points against magnetic north instead of a drifting starting point. Whether that helped was never measured, and 0.2.9 went back to the Watch's own heading.",
       "Screen-off streaming shows 'Starting…' while the Watch confirms it.",
       "On the Mac, if the Watch restarts its stream during calibration, the touches start again with a message, instead of mixing readings that can't be compared."
     ]

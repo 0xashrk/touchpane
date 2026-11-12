@@ -291,22 +291,12 @@ final class WatchLink {
         motion.deviceMotionUpdateInterval = 1.0 / 50
         // @Sendable: Core Motion calls this on its own queue. Without it the closure inherits the main actor and Swift
         // traps on the first reading (crashed on Start, 10 Nov).
-        // Heading against magnetic north where available: it survives stream restarts and doesn't drift, so the same
-        // spot reads the same on both rounds of calibration. The arbitrary frames start from wherever the wrist was
-        // and drift; every spot disagreed between rounds on 12 Nov.
-        let available = CMMotionManager.availableAttitudeReferenceFrames()
-        let reference: CMAttitudeReferenceFrame
-        if available.contains(.xMagneticNorthZVertical) {
-            reference = .xMagneticNorthZVertical
-            frameName = "magneticNorth"
-        } else if available.contains(.xArbitraryCorrectedZVertical) {
-            reference = .xArbitraryCorrectedZVertical
-            frameName = "correctedArbitrary"
-        } else {
-            reference = .xArbitraryZVertical
-            frameName = "arbitrary"
-        }
-        log.add("motion: reference \(frameName)")
+        // Arbitrary heading: fixed for the stream, and the fit measures everything relative to the centre touches, so
+        // its zero doesn't matter. Magnetic north was tried (0.2.8) and dropped untested: the MacBook's magnets can bend
+        // it differently at each spot. Mixing touches from different streams was the real hazard; the Mac now restarts
+        // a calibration when the stream changes.
+        let reference = CMAttitudeReferenceFrame.xArbitraryZVertical
+        frameName = "arbitrary"
         motion.startDeviceMotionUpdates(using: reference, to: OperationQueue()) { @Sendable [weak self] m, _ in
             guard let m else { return }
             let a = m.attitude.quaternion, r = m.rotationRate, u = m.userAcceleration, g = m.gravity
