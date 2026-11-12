@@ -122,6 +122,13 @@ struct CheckOverlay: View {
             Text(String(format: "median %.0f pt (%.1f%% of diagonal), 95th percentile %.0f pt (%.1f%%)",
                         r.median, r.medianShare * 100, r.p95, r.p95 / diagonal * 100))
                 .font(.system(size: 15).monospacedDigit()).foregroundStyle(Theme.ink)
+            if let c = model.choice, c.traceAssisted != nil {
+                Text(c.useTraces
+                     ? String(format: "Adding the traces cut the held-out median from %.0f to %.0f pt: they're in the fit",
+                              c.pointOnly.median, c.chosen.median)
+                     : "The traces didn't improve the held-out touches: the fit uses touches only")
+                    .font(.system(size: 13)).foregroundStyle(Theme.ink2)
+            }
             if let t = model.traceError {
                 Text(String(format: "Traces: median %.0f pt, 95th percentile %.0f pt from the marker", t.median, t.p95))
                     .font(.system(size: 15).monospacedDigit()).foregroundStyle(Theme.ink)

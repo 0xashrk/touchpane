@@ -20,6 +20,7 @@ struct ContentView: View {
             switch nav.screen ?? .overview {
             case .overview: OverviewView()
             case .calibrate: CalibrateView()
+            case .test: TestView()
             case .control: ControlView()
             case .sessions: SessionsView()
             case .diagnostics: DiagnosticsView()

@@ -222,6 +222,23 @@ struct ControlEngineTests {
         #expect(actions.contains { if case .move = $0 { true } else { false } })
     }
 
+    @Test func aLateBurstPausesAndFreshMotionAfterItDoesNothingUntilArmed() {
+        var e = engine()
+        var late = Motion()
+        late.still(0.2)
+        #expect(run(&e, late, lag: 0.4).isEmpty)
+        #expect(!e.armed && e.pauseReason == .stale)
+        var fresh = Motion()
+        fresh.t = late.t
+        fresh.still(0.5)
+        #expect(run(&e, fresh).isEmpty)
+        e.arm(now: fresh.t)
+        var after = Motion()
+        after.t = fresh.t
+        after.still(0.2)
+        #expect(!run(&e, after).isEmpty)
+    }
+
     @Test func armingWithoutMotionArrivingPausesAsStale() {
         var e = ControlEngine(fit: unitFit, thrust: .standard)
         e.arm(now: 10)

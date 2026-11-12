@@ -105,13 +105,14 @@ public struct ControlEngine: Sendable {
         if let prev, t <= prev { return [] }  // a resent or out-of-order sample
         lastSampleAt = t
         let dt = prev.map { min(t - $0, 0.1) } ?? 0.02
-        // Late motion still moves the filter state but never acts: a stall's backlog mustn't click or jump.
         let late = now - t > settings.staleAfter
         // Where the pointer was just before the push began: detection lags the push's start by a few samples.
         let before = pointer.point(at: t - Self.freezeLead)
         let p = pointer.update(s.quaternion, at: t)
         if late {
-            thrust?.reset()
+            // Motion this old means the stream stalled: stop now, before any fresher sample in the same delivery can
+            // act. Only an explicit arm resumes.
+            disarm(.stale)
             return []
         }
         switch mode {

@@ -11,15 +11,18 @@ public struct Profile: Codable, Sendable, Equatable {
     public var medianShare: Double?
     /// Recorded double-thrust profile, when Ash has taught one.
     public var thrust: ThrustProfile?
+    /// The fit includes stage 2 traces at lower confidence because they improved the held-out touches.
+    public var traceAssisted: Bool?
 
     public init(fit: OrientationFit, display: DisplayInfo, sessionID: String, createdAt: Date, medianShare: Double?,
-                thrust: ThrustProfile? = nil) {
+                thrust: ThrustProfile? = nil, traceAssisted: Bool = false) {
         self.fit = fit
         self.display = display
         self.sessionID = sessionID
         self.createdAt = createdAt
         self.medianShare = medianShare
         self.thrust = thrust
+        self.traceAssisted = traceAssisted
     }
 
     public static func load(from url: URL) -> Profile? {

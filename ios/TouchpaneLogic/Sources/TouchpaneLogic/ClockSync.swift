@@ -33,10 +33,13 @@ public struct ClockSync: Sendable {
         if exchanges.count > window { exchanges.removeFirst(exchanges.count - window) }
     }
 
-    /// The offset from the quickest third of recent exchanges, and at least three of them (their median): slow round trips are the ones whose
-    /// two directions are least likely to have taken equal time.
+    /// Fewer exchanges than this and there's no offset yet: calibration and control wait (nil means not synced).
+    public static let minimumExchanges = 3
+
+    /// The offset from the quickest third of recent exchanges, and at least three of them (their median): slow round
+    /// trips are the ones whose two directions are least likely to have taken equal time.
     public var offset: Double? {
-        guard !exchanges.isEmpty else { return nil }
+        guard exchanges.count >= Self.minimumExchanges else { return nil }
         // Round trips within a microsecond count as equal; ties go to the newer exchange, so a drifting clock is followed.
         func key(_ e: (offset: Int, element: Exchange)) -> (Double, Int) { ((e.element.roundTrip * 1e6).rounded(), -e.offset) }
         let fastest = exchanges.enumerated().sorted { key($0) < key($1) }
@@ -46,7 +49,10 @@ public struct ClockSync: Sendable {
     }
 
     /// Uncertainty of the offset: half the quickest round trip (the offset can be wrong by at most that much).
-    public var uncertainty: Double? { exchanges.map(\.roundTrip).min().map { $0 / 2 } }
+    public var uncertainty: Double? {
+        guard exchanges.count >= Self.minimumExchanges else { return nil }
+        return exchanges.map(\.roundTrip).min().map { $0 / 2 }
+    }
 
     public func roundTripPercentile(_ p: Double) -> Double? {
         Stats.percentile(exchanges.map(\.roundTrip), p)

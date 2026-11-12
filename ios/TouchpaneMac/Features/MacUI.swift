@@ -9,6 +9,7 @@ final class MacNavigation {
     enum Screen: String, CaseIterable, Identifiable {
         case overview = "Overview"
         case calibrate = "Calibrate"
+        case test = "Test"
         case control = "Control"
         case sessions = "Sessions"
         case diagnostics = "Diagnostics"
@@ -17,6 +18,7 @@ final class MacNavigation {
             switch self {
             case .overview: "checklist"
             case .calibrate: "scope"
+            case .test: "target"
             case .control: "cursorarrow.motionlines"
             case .sessions: "tray.full"
             case .diagnostics: "waveform.path.ecg"

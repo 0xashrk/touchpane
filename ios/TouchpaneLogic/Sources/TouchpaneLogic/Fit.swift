@@ -27,15 +27,18 @@ public struct OrientationFit: Codable, Sendable, Equatable {
     }
 
     /// Fits on confirmed points. The neutral pose is the mean orientation of the centre target's visits, or of all
-    /// points when there's no centre.
-    public static func fit(_ points: [Point], lambda: Double = 1e-4) -> OrientationFit? {
+    /// points when there's no centre. `extra` are lower-confidence labels (trace samples, spec section 3) counted at
+    /// `extraWeight` each; they never move the neutral pose.
+    public static func fit(_ points: [Point], extra: [Point] = [], extraWeight: Double = 0, lambda: Double = 1e-4)
+        -> OrientationFit? {
         guard points.count >= 4 else { return nil }
         let centre = points.filter { abs($0.target.u - 0.5) < 1e-9 && abs($0.target.v - 0.5) < 1e-9 }
         let neutral = Quaternion.mean((centre.isEmpty ? points : centre).map(\.orientation))
-        let x = points.map { features($0.orientation, neutral: neutral) }
-        guard let wu = ridge(x, points.map(\.target.u), lambda), let wv = ridge(x, points.map(\.target.v), lambda) else {
-            return nil
-        }
+        let used = extraWeight > 0 ? points + extra : points
+        let weights = points.map { _ in 1.0 } + (extraWeight > 0 ? extra.map { _ in extraWeight } : [])
+        let x = used.map { features($0.orientation, neutral: neutral) }
+        guard let wu = ridge(x, used.map(\.target.u), weights, lambda),
+              let wv = ridge(x, used.map(\.target.v), weights, lambda) else { return nil }
         return OrientationFit(neutral: [neutral.x, neutral.y, neutral.z, neutral.w], wu: wu, wv: wv, lambda: lambda)
     }
 
@@ -44,18 +47,19 @@ public struct OrientationFit: Codable, Sendable, Equatable {
         return ScreenPoint(u: zip(f, wu).map(*).reduce(0, +), v: zip(f, wv).map(*).reduce(0, +))
     }
 
-    /// Solves (XᵀX + λI)w = Xᵀy, not penalising the constant. Nil if the system is singular.
-    static func ridge(_ x: [[Double]], _ y: [Double], _ lambda: Double) -> [Double]? {
+    /// Solves (XᵀWX + λΣw·I)w = XᵀWy, not penalising the constant. Nil if the system is singular.
+    static func ridge(_ x: [[Double]], _ y: [Double], _ weights: [Double], _ lambda: Double) -> [Double]? {
         let n = x[0].count
         var a = [[Double]](repeating: [Double](repeating: 0, count: n), count: n)
         var b = [Double](repeating: 0, count: n)
-        for (row, target) in zip(x, y) {
+        for ((row, target), w) in zip(zip(x, y), weights) {
             for i in 0..<n {
-                b[i] += row[i] * target
-                for j in 0..<n { a[i][j] += row[i] * row[j] }
+                b[i] += w * row[i] * target
+                for j in 0..<n { a[i][j] += w * row[i] * row[j] }
             }
         }
-        for i in 1..<n { a[i][i] += lambda * Double(x.count) }
+        let total = weights.reduce(0, +)
+        for i in 1..<n { a[i][i] += lambda * total }
         return solve(a, b)
     }
 
@@ -99,13 +103,16 @@ public enum FitCheck {
     }
 
     /// `passes`: two lists of confirmed points (pass 1, pass 2). Display size in logical points.
+    /// `extra`/`extraWeight`: trace labels added to every training fold. They come from separate trials, so the
+    /// held-out touches stay independent of them.
     public static func crossValidate(_ passes: [[OrientationFit.Point]], width: Double, height: Double,
-                                     disagreement: Double = 60) -> Report? {
+                                     disagreement: Double = 60, extra: [OrientationFit.Point] = [],
+                                     extraWeight: Double = 0) -> Report? {
         guard passes.count == 2 else { return nil }
         var errors: [TargetError] = []
         var predicted: [ScreenPoint: [ScreenPoint]] = [:]
         for (train, test) in [(0, 1), (1, 0)] {
-            guard let model = OrientationFit.fit(passes[train]) else { return nil }
+            guard let model = OrientationFit.fit(passes[train], extra: extra, extraWeight: extraWeight) else { return nil }
             for p in passes[test] {
                 let guess = model.predict(p.orientation)
                 errors.append(TargetError(target: p.target, error: guess.distance(to: p.target, width: width, height: height)))
@@ -120,5 +127,29 @@ public enum FitCheck {
         let median = Stats.median(values) ?? 0
         return Report(errors: errors, median: median, p95: Stats.percentile(values, 0.95) ?? 0,
                       medianShare: median / diagonal, unstable: unstable)
+    }
+
+    /// Point-only versus trace-assisted (spec section 3: "Use trace data at lower confidence, and keep it only if it
+    /// improves independent tests"). Both are judged on the same held-out touches; traces win only by lowering the
+    /// median error by at least 5% without raising the 95th percentile.
+    public struct Choice: Sendable, Equatable {
+        public let pointOnly: Report
+        public let traceAssisted: Report?
+        public var useTraces: Bool {
+            guard let t = traceAssisted else { return false }
+            return t.median <= pointOnly.median * 0.95 && t.p95 <= pointOnly.p95
+        }
+        public var chosen: Report { useTraces ? traceAssisted! : pointOnly }
+    }
+
+    /// Trace samples count a tenth of a confirmed touch each: a moving marker is a weak label.
+    public static let traceWeight = 0.1
+
+    public static func choose(_ passes: [[OrientationFit.Point]], traces: [OrientationFit.Point], width: Double,
+                              height: Double) -> Choice? {
+        guard let pointOnly = crossValidate(passes, width: width, height: height) else { return nil }
+        let assisted = traces.isEmpty ? nil
+            : crossValidate(passes, width: width, height: height, extra: traces, extraWeight: traceWeight)
+        return Choice(pointOnly: pointOnly, traceAssisted: assisted)
     }
 }

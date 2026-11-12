@@ -260,16 +260,32 @@ final class CalibrationModel {
 
     // MARK: saving
 
+    /// Spec section 3: fit on confirmed touches first, then try adding the traces at lower confidence and keep them
+    /// only if the held-out touches improve.
     private func complete() {
         stage = .done
-        if let fit, let offset = link.clock.offset {
+        let record = makeRecord()
+        if let pointFit = fit, let offset = link.clock.offset {
             let pairs = traces.filter(\.accepted).flatMap {
                 Trace.pairs(samples, sweep: $0.sweep, start: $0.start, duration: $0.duration, offset: offset)
             }
-            traceError = Trace.error(pairs, fit: fit, width: display.width, height: display.height)
+            traceError = Trace.error(pairs, fit: pointFit, width: display.width, height: display.height)
+            // 10 Hz is plenty: neighbouring samples at 50 Hz say the same thing.
+            let tracePoints = pairs.enumerated().filter { $0.offset % 5 == 0 }
+                .map { OrientationFit.Point($0.element.sample.quaternion, $0.element.marker) }
+            if let choice = FitCheck.choose(record.passes, traces: tracePoints, width: display.width, height: display.height) {
+                self.choice = choice
+                report = choice.chosen
+                if choice.useTraces {
+                    fit = OrientationFit.fit(record.passes.flatMap { $0 }, extra: tracePoints, extraWeight: FitCheck.traceWeight)
+                }
+            }
         }
         save()
     }
+
+    /// Point-only against trace-assisted, after stage 2.
+    private(set) var choice: FitCheck.Choice?
 
     private func makeRecord() -> SessionRecord {
         SessionRecord(id: id, createdAt: .now, display: display, notes: notes, offset: link.clock.offset,
@@ -285,7 +301,7 @@ final class CalibrationModel {
                 // Keep a learned click gesture across recalibrations.
                 let thrust = Profile.load(from: Storage.profileURL)?.thrust
                 try Profile(fit: fit, display: display, sessionID: id, createdAt: .now, medianShare: report?.medianShare,
-                            thrust: thrust).save(to: Storage.profileURL)
+                            thrust: thrust, traceAssisted: choice?.useTraces ?? false).save(to: Storage.profileURL)
             }
         } catch {
             saveProblem = "Couldn't save: \(error.localizedDescription)"

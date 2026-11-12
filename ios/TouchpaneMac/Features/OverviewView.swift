@@ -32,7 +32,7 @@ struct OverviewView: View {
                     SetupStep(number: 4, title: "Control the Mac",
                               status: control.armed ? "Controlling the pointer. Stop it from the Watch or press \(control.shortcut.title)."
                                 : (control.blocker ?? "Ready. Press Start control on the Watch."),
-                              done: control.armed, enabled: control.profile != nil) {
+                              done: control.armed, enabled: true) {
                         Button("Open Control") { nav.screen = .control }
                     }
                 } header: {
