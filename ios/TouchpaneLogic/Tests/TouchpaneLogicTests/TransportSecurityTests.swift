@@ -94,4 +94,19 @@ struct PinningTests {
         #expect(!arm.isFresh(now: 1003))  // held back 3 s: within the 30 s signature window, but refused
         #expect(!arm.isFresh(now: 997))   // from the future
     }
+
+    @Test func requestsArrivingSlightlyOutOfOrderAreAcceptedButNeverTwice() {
+        let key = SymmetricKey(size: .bits256)
+        var v = SignatureVerifier(key: key)
+        func check(_ counter: Int) -> SignatureVerifier.Rejection? {
+            let sig = RequestSignature.sign(method: "POST", path: "/batch", body: Data(), time: 1000, counter: counter, key: key)
+            return v.check(method: "POST", path: "/batch", body: Data(), signature: sig, now: 1000)
+        }
+        #expect(check(11) == nil)
+        #expect(check(10) == nil)  // the clock exchange sent just before, landing after
+        #expect(check(10) == .replayed && check(11) == .replayed)
+        for c in 12..<(12 + SignatureVerifier.window) { #expect(check(c) == nil) }
+        #expect(check(9) == .replayed)  // below everything remembered
+        #expect(v.highestCounter == 11 + SignatureVerifier.window)
+    }
 }

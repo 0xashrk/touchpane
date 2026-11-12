@@ -82,31 +82,45 @@ public struct RequestSignature: Sendable, Equatable {
 }
 
 /// The Mac's side: checks signatures, freshness and that each counter is used once.
+///
+/// Counters may arrive slightly out of order: the Watch sends clock exchanges and motion batches on separate
+/// connections, so a request numbered n can land after n+1. The verifier remembers the last `window` accepted
+/// counters and accepts any new one above the oldest it remembers; anything at or below that floor, or already seen,
+/// is a replay.
 public struct SignatureVerifier: Sendable {
     public enum Rejection: Error, Equatable { case badSignature, stale, replayed }
+
+    public static let window = 64
 
     public let key: SymmetricKey
     /// How far the Watch's clock may be from the Mac's, plus delivery time.
     public let allowedSkew: Double
-    public private(set) var highestCounter = -1
+    /// Every counter at or below this is refused.
+    private var floor: Int
+    private var seen: Set<Int> = []
 
-    /// `highestCounter`: the last accepted counter, kept across launches so a request captured before a restart
-    /// can't be replayed after it.
+    /// The highest accepted counter: kept across launches (as the floor after a restart) so a request captured
+    /// before a restart can't be replayed after it.
+    public var highestCounter: Int { seen.max() ?? floor }
+
     public init(key: SymmetricKey, allowedSkew: Double = 30, highestCounter: Int = -1) {
         self.key = key
         self.allowedSkew = allowedSkew
-        self.highestCounter = highestCounter
+        floor = highestCounter
     }
 
-    /// Counters must increase: the Watch sends one per request and retries reuse nothing.
     public mutating func check(method: String, path: String, body: Data, signature: RequestSignature,
                                now: Double) -> Rejection? {
         let expected = RequestSignature.authCode(method, path, body, signature.time, signature.counter, key)
         guard let a = Data(base64Encoded: expected), let b = Data(base64Encoded: signature.mac), a.count == b.count,
               zip(a, b).reduce(0, { $0 | ($1.0 ^ $1.1) }) == 0 else { return .badSignature }
         guard abs(now - signature.time) <= allowedSkew else { return .stale }
-        guard signature.counter > highestCounter else { return .replayed }
-        highestCounter = signature.counter
+        guard signature.counter > floor, !seen.contains(signature.counter) else { return .replayed }
+        seen.insert(signature.counter)
+        if seen.count > Self.window, let oldest = seen.min() {
+            seen.remove(oldest)
+            floor = oldest
+        }
         return nil
     }
 }
