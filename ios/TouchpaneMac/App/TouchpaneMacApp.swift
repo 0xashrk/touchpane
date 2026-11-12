@@ -32,10 +32,6 @@ struct TouchpaneMacApp: App {
                     if open { control.stop(.user) } else { control.reloadProfile() }
                 }
         }
-        MenuBarExtra {
-            ControlMenu().environment(control)
-        } label: {
-            Image(systemName: control.armed ? "cursorarrow.motionlines" : "applewatch")
-        }
+        .commands { ControlCommands(control: control) }
     }
 }

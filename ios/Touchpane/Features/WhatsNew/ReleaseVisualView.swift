@@ -13,7 +13,17 @@ struct ReleaseVisualView: View {
             case .firstBuild:
                 VStack(spacing: 4) {
                     Text("Touchpane").font(hero ? .largeTitle.weight(.bold) : .title3.weight(.bold)).foregroundStyle(Theme.ink)
-                    Text("Version \(note.version)")  // the release's own version, not the app's current one.font(.caption.monospacedDigit()).foregroundStyle(Theme.ink3)
+                    // The release's own version, not the app's current one.
+                    Text("Version \(note.version)").font(.caption.monospacedDigit()).foregroundStyle(Theme.ink3)
+                }
+            case .pointer:
+                // DESIGN.md's calibration target (44 pt ring, 6 pt dot in accent) with the system pointer on it.
+                let scale: CGFloat = hero ? 1.6 : 0.9
+                ZStack {
+                    Circle().stroke(Theme.accent, lineWidth: 3).frame(width: 44 * scale, height: 44 * scale)
+                    Circle().fill(Theme.accent).frame(width: 6 * scale, height: 6 * scale)
+                    Image(systemName: "cursorarrow").font(.system(size: 26 * scale, weight: .regular))
+                        .foregroundStyle(Theme.ink).offset(x: 12 * scale, y: 14 * scale)
                 }
             case .fix:
                 Image(systemName: "checkmark.seal").font(.system(size: hero ? 56 : 28, weight: .regular))

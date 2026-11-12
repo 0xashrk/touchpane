@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import AppKit
 import Foundation
 import TouchpaneLogic
@@ -24,14 +25,19 @@ final class ControlModel {
     let teacher = ThrustTeacher()
     var shortcut: EmergencyShortcut = EmergencyShortcut(rawValue: UserDefaults.standard.string(forKey: "shortcut") ?? "")
         ?? .controlOptionSpace {
-        didSet { UserDefaults.standard.set(shortcut.rawValue, forKey: "shortcut") }
+        didSet {
+            UserDefaults.standard.set(shortcut.rawValue, forKey: "shortcut")
+            registerShortcut()
+        }
     }
 
     private let link: LinkModel
     private let input = InputAdapter()
     @ObservationIgnored private var engine: ControlEngine?
     @ObservationIgnored private var ticker: Timer?
-    @ObservationIgnored private var monitors: [Any] = []
+    @ObservationIgnored private var hotKey: HotKey?
+    /// False if another app already holds the shortcut.
+    private(set) var shortcutRegistered = false
     @ObservationIgnored private var screenObserver: NSObjectProtocol?
 
     init(link: LinkModel) {
@@ -47,7 +53,7 @@ final class ControlModel {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.screensChanged() }
         }
-        installShortcutMonitors()
+        registerShortcut()
     }
 
     static let unavailable = Wire.ControlState(allowedOnMac: false, armed: false, mode: .pointer,
@@ -184,42 +190,38 @@ final class ControlModel {
 
     // MARK: emergency shortcut
 
-    private func installShortcutMonitors() {
-        let check: (NSEvent) -> Bool = { [weak self] event in
-            MainActor.assumeIsolated {
-                guard let self, self.shortcut.matches(event) else { return false }
-                self.stop(.user)
-                return true
-            }
-        }
-        if let global = NSEvent.addGlobalMonitorForEvents(matching: .keyDown, handler: { _ = check($0) }) {
-            monitors.append(global)
-        }
-        if let local = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: { check($0) ? nil : $0 }) {
-            monitors.append(local)
-        }
+    private func registerShortcut() {
+        hotKey?.unregister()
+        hotKey = HotKey(keyCode: shortcut.keyCode, modifiers: shortcut.carbonModifiers) { [weak self] in self?.stop(.user) }
+        shortcutRegistered = hotKey != nil
     }
 }
 
-/// The configurable Mac emergency shortcut (spec section 1): pauses control from anywhere.
+/// The configurable Mac emergency shortcut (spec section 1): pauses control from any app.
 enum EmergencyShortcut: String, CaseIterable, Identifiable {
-    case controlOptionSpace, controlOptionCommandP, escape
+    case controlOptionSpace, controlOptionCommandP, controlOptionEscape
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .controlOptionSpace: "Control-Option-Space"
         case .controlOptionCommandP: "Control-Option-Command-P"
-        case .escape: "Escape"
+        case .controlOptionEscape: "Control-Option-Escape"
         }
     }
 
-    func matches(_ e: NSEvent) -> Bool {
-        let mods = e.modifierFlags.intersection([.control, .option, .command, .shift])
+    var keyCode: UInt32 {
         switch self {
-        case .controlOptionSpace: return e.keyCode == 49 && mods == [.control, .option]
-        case .controlOptionCommandP: return e.charactersIgnoringModifiers?.lowercased() == "p" && mods == [.control, .option, .command]
-        case .escape: return e.keyCode == 53 && mods.isEmpty
+        case .controlOptionSpace: UInt32(kVK_Space)
+        case .controlOptionCommandP: UInt32(kVK_ANSI_P)
+        case .controlOptionEscape: UInt32(kVK_Escape)
+        }
+    }
+
+    var carbonModifiers: UInt32 {
+        switch self {
+        case .controlOptionSpace, .controlOptionEscape: UInt32(controlKey | optionKey)
+        case .controlOptionCommandP: UInt32(controlKey | optionKey | cmdKey)
         }
     }
 }

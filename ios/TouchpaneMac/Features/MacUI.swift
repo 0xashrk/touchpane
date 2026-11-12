@@ -26,8 +26,22 @@ final class MacNavigation {
         }
     }
 
+    /// One sheet at a time (guidelines/swiftui.md: one `.sheet(item:)` per screen).
+    enum Sheet: String, Identifiable {
+        case pairing, whatsNew
+        var id: String { rawValue }
+    }
+
     var screen: Screen? = .overview
-    var showPairing = false
+    /// What's new never opens by itself on the Mac: an automatic sheet blocked the window (12 Nov). The iPhone
+    /// install shows the release note; here it's in the sidebar.
+    var sheet: Sheet?
+
+    /// Shows the pairing sheet (replacing What's new if it's up).
+    var showPairing: Bool {
+        get { sheet == .pairing }
+        set { sheet = newValue ? .pairing : (sheet == .pairing ? nil : sheet) }
+    }
 }
 
 /// A state in words with a coloured symbol; the words carry the meaning (DESIGN.md: never colour alone).

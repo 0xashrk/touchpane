@@ -6,7 +6,6 @@ struct ContentView: View {
     @Environment(LinkModel.self) private var link
     @Environment(ControlModel.self) private var control
     @State private var nav = MacNavigation()
-    @State private var showWhatsNew = ReleaseNote.isUnseenUpdate
 
     var body: some View {
         @Bindable var nav = nav
@@ -27,8 +26,12 @@ struct ContentView: View {
             }
         }
         .environment(nav)
-        .sheet(isPresented: $nav.showPairing) { PairingSheet().environment(link) }
-        .sheet(isPresented: $showWhatsNew) { WhatsNewView().frame(minWidth: 520, minHeight: 560) }
+        .sheet(item: $nav.sheet) { sheet in
+            switch sheet {
+            case .pairing: PairingSheet().environment(link)
+            case .whatsNew: WhatsNewView().frame(minWidth: 520, minHeight: 560)
+            }
+        }
     }
 
     private var footer: some View {
@@ -36,7 +39,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 8) {
                 StatusLabel(text: link.watchSummary.text, tone: link.watchSummary.tone)
                 StatusLabel(text: control.armed ? "Controlling" : "Control paused", tone: control.armed ? .good : .waiting)
-                Button("What's new") { showWhatsNew = true }.buttonStyle(.link).accessibilityIdentifier("openWhatsNew")
+                Button("What's new") { nav.sheet = .whatsNew }.buttonStyle(.link).accessibilityIdentifier("openWhatsNew")
             }
             .font(.callout)
             .padding(12)

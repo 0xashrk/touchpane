@@ -78,4 +78,5 @@ public struct ReleaseNote: Decodable, Identifiable, Hashable, Sendable {
 public enum ReleaseVisual: String, Decodable, CaseIterable, Sendable {
     case firstBuild  // the app's name and version, set like a title card
     case fix         // small fixes: a single check mark
+    case pointer     // live control: a calibration target with the pointer resting on it
 }

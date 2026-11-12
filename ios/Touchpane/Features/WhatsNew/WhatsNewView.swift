@@ -67,6 +67,16 @@ struct WhatsNewView: View {
                 }
             }
         }
+        #if os(macOS)
+        // A Mac sheet blocks its window until closed: always give it a visible Close that Escape also triggers.
+        .safeAreaInset(edge: .bottom) {
+            HStack {
+                Spacer()
+                Button("Close") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("whatsNewCloseMac")
+            }
+            .padding(12)
+        }
+        #endif
         .onAppear { ReleaseNote.markSeen() }
     }
 

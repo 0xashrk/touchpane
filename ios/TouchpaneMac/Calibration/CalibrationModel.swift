@@ -187,6 +187,8 @@ final class CalibrationModel {
             try? await Task.sleep(for: .seconds(Self.settle))
             guard let self else { return }
             self.judging = false
+            // Esc during the hold wins: the touch is dropped, never accepted behind a "Paused" screen.
+            guard !self.paused else { return }
             guard let offset = self.link.clock.offset else {
                 then(.tooFewSamples(0), at)
                 return

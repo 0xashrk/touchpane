@@ -20,7 +20,7 @@
     "date": "2026-11-12",
     "title": "Point at your Mac with your wrist",
     "summary": "Calibrate, test and then control the MacBook's pointer from your Watch, and pair by scanning a code.",
-    "visual": "firstBuild",
+    "visual": "pointer",
     "highlights": [
       {
         "symbol": "qrcode.viewfinder",

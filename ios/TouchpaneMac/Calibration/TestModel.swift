@@ -65,6 +65,7 @@ final class TestModel {
             try? await Task.sleep(for: .seconds(CalibrationModel.settle))
             guard let self else { return }
             self.judging = false
+            guard !self.paused else { return }  // Esc during the hold drops the touch
             let verdict: Capture.Verdict = self.link.clock.offset.map {
                 Capture.judge(Capture.window(self.samples, around: at, offset: $0))
             } ?? .tooFewSamples(0)

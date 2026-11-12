@@ -1,24 +1,18 @@
 import SwiftUI
 import TouchpaneLogic
 
-/// The Mac menu for control (spec section 1: "Explicit control in the Watch app and Mac menu"): state, Pause, and
-/// the Mac side of arming. Plain buttons only: a SwiftUI Toggle in a menu bar menu left the menu stuck open (12 Nov).
-struct ControlMenu: View {
-    @Environment(ControlModel.self) private var control
+/// The Mac menu for control (spec section 1: "Explicit control in the Watch app and Mac menu"), as a Control menu in
+/// the app's own menu bar. Replaced a menu bar extra that froze open twice (12 Nov) and couldn't be exercised here.
+struct ControlCommands: Commands {
+    let control: ControlModel
 
-    var body: some View {
-        Text(control.armed ? "Controlling (\(control.mode.rawValue))" : "Control paused")
-        if control.armed {
+    var body: some Commands {
+        CommandMenu("Control") {
             Button("Pause Control") { control.stop(.user) }
+                .keyboardShortcut(".", modifiers: [.command])
+            Button(control.allowed ? "Stop Allowing the Watch to Control" : "Allow the Watch to Control This Mac") {
+                control.allowed.toggle()
+            }
         }
-        Button(control.allowed ? "Stop Allowing the Watch to Control" : "Allow the Watch to Control This Mac") {
-            control.allowed.toggle()
-        }
-        Divider()
-        Button("Open Touchpane") {
-            NSApplication.shared.activate()
-            NSApplication.shared.windows.first { $0.canBecomeMain }?.makeKeyAndOrderFront(nil)
-        }
-        Button("Quit Touchpane") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
     }
 }
