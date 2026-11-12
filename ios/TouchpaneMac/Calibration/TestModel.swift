@@ -62,7 +62,8 @@ final class TestModel {
         let at = LinkModel.now
         judging = true
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(CalibrationModel.settle))
+            guard let me = self else { return }
+            await CalibrationModel.waitForWindow(at: at, link: me.link) { [weak me] in me?.samples ?? [] }
             guard let self else { return }
             self.judging = false
             guard !self.paused else { return }  // Esc during the hold drops the touch

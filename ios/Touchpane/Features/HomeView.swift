@@ -51,10 +51,13 @@ struct HomeView: View {
     @ViewBuilder private var statusView: some View {
         switch sender.status {
         case .idle: EmptyView()
-        case let .sent(reachable):
-            Label(reachable ? "Sent. Your Watch is pairing now." : "Sent. Open Touchpane on your Watch to finish pairing.",
-                  systemImage: "checkmark.circle.fill")
+        case .pairing:
+            Label("Your Watch is pairing…", systemImage: "applewatch.radiowaves.left.and.right").foregroundStyle(Theme.ink2)
+        case .paired:
+            Label("Watch paired. Press Start stream on the Watch.", systemImage: "checkmark.circle.fill")
                 .foregroundStyle(Theme.good)
+        case .waiting:
+            Label("Open Touchpane on your Watch to finish pairing.", systemImage: "applewatch").foregroundStyle(Theme.ink2)
         case let .failed(reason):
             Label(reason, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.bad)
         }

@@ -8,7 +8,11 @@ import WatchConnectivity
 final class WatchSender: NSObject {
     enum Status: Equatable {
         case idle
-        case sent(reachable: Bool)
+        /// Handed to the Watch app, which is open and pairing now.
+        case pairing
+        case paired
+        /// Waiting on the Watch: Touchpane isn't open there, so it pairs the next time it opens.
+        case waiting
         case failed(String)
     }
 
@@ -28,19 +32,36 @@ final class WatchSender: NSObject {
             status = .failed("The iPhone isn't connected to your Watch yet. Try again in a moment.")
             return
         }
-        guard session.isWatchAppInstalled else {
-            status = .failed("Touchpane isn't on your Watch. Install it from the Watch app on this iPhone.")
-            return
-        }
+        let log = DiagnosticLog()
+        log.add("send: installed \(session.isWatchAppInstalled) reachable \(session.isReachable)")
         let payload = ["invite": invite.url]
         do {
             try session.updateApplicationContext(payload)
         } catch {
+            log.add("send: context failed \((error as NSError).code)")
             status = .failed("Couldn't hand the code to the Watch: \(error.localizedDescription)")
             return
         }
-        if session.isReachable { session.sendMessage(payload, replyHandler: nil) }
-        status = .sent(reachable: session.isReachable)
+        guard session.isReachable else {
+            status = .waiting
+            return
+        }
+        status = .pairing
+        // The Watch answers once it has tried: the status shows what really happened, not just that it was sent.
+        session.sendMessage(payload, replyHandler: { reply in
+            let problem = reply["problem"] as? String
+            Task { @MainActor [weak self] in
+                log.add("send: watch replied \(problem == nil ? "paired" : "problem")")
+                self?.status = problem.map { .failed($0) } ?? .paired
+            }
+        }, errorHandler: { error in
+            let code = (error as NSError).code
+            Task { @MainActor [weak self] in
+                log.add("send: message failed \(code)")
+                // The application context still gets there when the Watch app next opens.
+                self?.status = .waiting
+            }
+        })
     }
 
     func reset() { status = .idle }

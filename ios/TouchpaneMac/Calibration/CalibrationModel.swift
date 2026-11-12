@@ -44,8 +44,19 @@ final class CalibrationModel {
     /// Called when the window should close.
     var onFinish: (() -> Void)?
 
-    /// Seconds after Space before judging: the window runs 0.25 s past the press, plus batch and network delay.
-    static let settle = 0.45
+    /// After Space, judging waits until readings from past the end of the still window (0.25 s after the press) have
+    /// arrived, up to `maxSettle`: a fixed short wait failed every touch when the link ran a second or more behind
+    /// (12 Nov).
+    static let maxSettle = 3.0
+
+    /// Waits until `samples()` holds a reading from after `at + 0.25` on the Mac's clock, or `maxSettle` passes.
+    static func waitForWindow(at: Double, link: LinkModel, samples: @MainActor () -> [MotionSample]) async {
+        let deadline = LinkModel.now + maxSettle
+        while LinkModel.now < deadline {
+            if let offset = link.clock.offset, let last = samples().last, last.watchUptime + offset >= at + 0.25 { return }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+    }
 
     init(link: LinkModel, display: DisplayInfo, notes: String) {
         self.link = link
@@ -184,7 +195,8 @@ final class CalibrationModel {
         let at = LinkModel.now
         judging = true
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(Self.settle))
+            guard let me = self else { return }
+            await Self.waitForWindow(at: at, link: me.link) { [weak me] in me?.samples ?? [] }
             guard let self else { return }
             self.judging = false
             // Esc during the hold wins: the touch is dropped, never accepted behind a "Paused" screen.

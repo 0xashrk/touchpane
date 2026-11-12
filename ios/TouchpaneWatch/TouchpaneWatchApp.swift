@@ -9,7 +9,7 @@ struct TouchpaneWatchApp: App {
     init() {
         let link = WatchLink()
         _link = State(initialValue: link)
-        invites = PhoneInvites { invite in Task { await link.accept(invite) } }
+        invites = PhoneInvites { invite in await link.accept(invite) }
     }
 
     var body: some Scene {

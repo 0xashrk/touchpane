@@ -42,6 +42,7 @@ final class WatchLink {
     private var rateWindow: [Double] = []
     /// The delayed arm after Start control, cancelled by Stop, pause or forgetting the Mac.
     private var armTask: Task<Void, Never>?
+    private let log = DiagnosticLog()
 
     init() {
         let config = URLSessionConfiguration.ephemeral
@@ -60,14 +61,22 @@ final class WatchLink {
     // MARK: pairing
 
     /// Pairing from the iPhone's scan of the Mac's QR code (D11): tries each address until one answers.
-    func accept(_ invite: PairingInvite) async {
+    /// Returns nil when paired, or the problem in words (shown here and sent back to the iPhone).
+    func accept(_ invite: PairingInvite) async -> String? {
         guard invite.expires > Date().timeIntervalSince1970 else {
             problem = "That code has expired. Show a new one on the Mac and scan again."
-            return
+            log.add("pair: invite expired")
+            return problem
         }
         for candidate in invite.hosts {
-            if await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) { return }
+            log.add("pair: trying \(candidate)")
+            if await pair(code: invite.secret, host: candidate, expectedFingerprint: invite.fingerprint) {
+                log.add("pair: paired with \(candidate)")
+                return nil
+            }
+            log.add("pair: \(candidate) failed: \(problem ?? "unknown")")
         }
+        return problem ?? "Couldn't reach the Mac."
     }
 
     /// Typed fallback: the Mac's address and the 6-digit code it shows.
