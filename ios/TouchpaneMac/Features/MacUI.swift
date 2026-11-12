@@ -225,3 +225,18 @@ extension View {
         if on { buttonStyle(.borderedProminent) } else { buttonStyle(.bordered) }
     }
 }
+
+/// Opens the recentre screen (D14): one centre target lines this Watch stream up with the calibration.
+struct RecentreButton: View {
+    @Environment(LinkModel.self) private var link
+    @Environment(ControlModel.self) private var control
+    @Environment(CalibrationWindow.self) private var stageWindow
+
+    var body: some View {
+        Button("Recentre…") {
+            guard let screen = Displays.builtIn, let profile = control.profile else { return }
+            stageWindow.openRecentre(link: link, screen: screen, profile: profile, control: control) {}
+        }
+        .disabled(!link.streaming || stageWindow.isOpen)
+    }
+}

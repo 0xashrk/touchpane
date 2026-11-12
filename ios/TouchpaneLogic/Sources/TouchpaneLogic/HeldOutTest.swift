@@ -75,8 +75,12 @@ public enum HeldOutTest {
         public let results: [Result]
         public let rejected: Int
         public let report: Report?
+        /// The Watch stream the touches came from, and the heading alignment used for it.
+        public var streamSession: String?
+        public var alignment: HeadingAlignment?
         public init(id: String, createdAt: Date, profileSession: String, display: DisplayInfo, notes: String,
-                    results: [Result], rejected: Int, report: Report?) {
+                    results: [Result], rejected: Int, report: Report?, streamSession: String? = nil,
+                    alignment: HeadingAlignment? = nil) {
             self.id = id
             self.createdAt = createdAt
             self.profileSession = profileSession
@@ -85,6 +89,8 @@ public enum HeldOutTest {
             self.results = results
             self.rejected = rejected
             self.report = report
+            self.streamSession = streamSession
+            self.alignment = alignment
         }
     }
 }

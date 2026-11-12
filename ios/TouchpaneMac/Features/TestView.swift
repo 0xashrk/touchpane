@@ -23,14 +23,21 @@ struct TestView: View {
                     LabeledContent(link.watchDisplayName) { StatusLabel(link.status, showDetail: false) }
                     HStack {
                         if control.profile == nil { Button("Calibrate first…") { nav.screen = .calibrate } }
+                        if control.profile != nil, control.needsRecentre {
+                            Text("New Watch stream: recentre first").font(.callout).foregroundStyle(.secondary)
+                            RecentreButton()
+                        }
                         Spacer()
                         Button("Start test") {
-                            guard let screen = Displays.builtIn, let profile = control.profile else { return }
+                            guard let screen = Displays.builtIn, let profile = control.profile, let session = link.session,
+                                  let alignment = control.alignment(for: session) else { return }
                             control.stop(.user)
-                            stageWindow.openTest(link: link, screen: screen, profile: profile, notes: notes) {}
+                            stageWindow.openTest(link: link, screen: screen, profile: profile, notes: notes,
+                                                 streamSession: session, alignment: alignment) {}
                         }
                         .buttonStyle(.borderedProminent).controlSize(.large)
-                        .disabled(!link.streaming || control.profile == nil || stageWindow.isOpen || Displays.builtIn == nil)
+                        .disabled(!link.streaming || control.profile == nil || control.needsRecentre || stageWindow.isOpen
+                                  || Displays.builtIn == nil)
                     }
                 } header: {
                     Text("Accuracy test")

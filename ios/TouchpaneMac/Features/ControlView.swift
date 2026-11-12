@@ -31,6 +31,10 @@ struct ControlView: View {
                     requirement(control.profile != nil, "Calibration profile", ok: "Ready", missing: "Calibrate first") {
                         Button("Calibrate…") { nav.screen = .calibrate }
                     }
+                    requirement(control.profile == nil || !control.needsRecentre, "Lined up with this Watch stream",
+                                ok: "Ready", missing: "The Watch started a new stream: point at the centre once") {
+                        RecentreButton()
+                    }
                     requirement(control.latestTest != nil, "Accuracy test", ok: control.mappingDescription ?? "",
                                 missing: "Not run on this calibration") {
                         Button("Test…") { nav.screen = .test }

@@ -27,17 +27,35 @@ final class TestModel {
     private var samples: [MotionSample] = []
     private var lastSeq: [String: Int] = [:]
 
-    init(link: LinkModel, profile: Profile, display: DisplayInfo, notes: String) {
+    /// The Watch stream this test runs in, and how its heading lines up with the calibration's (D14).
+    let streamSession: String
+    let alignment: HeadingAlignment
+    /// The stream changed mid-test: its heading no longer matches, so the test stops.
+    private(set) var streamChanged = false
+
+    init(link: LinkModel, profile: Profile, display: DisplayInfo, notes: String, streamSession: String,
+         alignment: HeadingAlignment) {
         self.link = link
         self.profile = profile
         self.display = display
         self.notes = notes
+        self.streamSession = streamSession
+        self.alignment = alignment
         let seed = UInt64.random(in: 1...UInt64.max)
         visits = HeldOutTest.visits(HeldOutTest.targets(seed: seed), seed: seed)
         subscription = link.subscribe { [weak self] batch in self?.receive(batch) }
     }
 
     private func receive(_ batch: MotionBatch) {
+        guard batch.session == streamSession else {
+            if !streamChanged, !done {
+                streamChanged = true
+                feedback = CalibrationModel.Feedback(
+                    text: "The Watch restarted its stream. Q quits; recentre and start the test again.", good: false)
+                paused = true
+            }
+            return
+        }
         let fresh = batch.samples.filter { $0.seq > (lastSeq[batch.session] ?? -1) }
         if let last = fresh.last { lastSeq[batch.session] = last.seq }
         samples.append(contentsOf: fresh)
@@ -56,6 +74,7 @@ final class TestModel {
     }
 
     func space() {
+        if streamChanged { return }
         if paused { paused = false; feedback = nil; return }
         if done { finish(); return }
         guard !judging else { return }
@@ -82,7 +101,7 @@ final class TestModel {
             return
         }
         // The prediction is recorded, never shown (spec: "with the predicted cursor hidden").
-        results.append(HeldOutTest.Result(target: visits[visit], predicted: profile.fit.predict(q)))
+        results.append(HeldOutTest.Result(target: visits[visit], predicted: profile.fit.predict(alignment.apply(q))))
         visit += 1
         if done { complete() }
     }
@@ -114,7 +133,8 @@ final class TestModel {
     private func complete() {
         report = HeldOutTest.report(results, width: display.width, height: display.height)
         let record = HeldOutTest.Record(id: id, createdAt: .now, profileSession: profile.sessionID, display: display,
-                                        notes: notes, results: results, rejected: rejected, report: report)
+                                        notes: notes, results: results, rejected: rejected, report: report,
+                                        streamSession: streamSession, alignment: alignment)
         do {
             try TestStore.save(record)
             savedAs = id

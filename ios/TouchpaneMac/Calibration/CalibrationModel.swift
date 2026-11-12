@@ -363,7 +363,8 @@ final class CalibrationModel {
                 // Keep a learned click gesture across recalibrations.
                 let thrust = Profile.load(from: Storage.profileURL)?.thrust
                 try Profile(fit: fit, display: display, sessionID: id, createdAt: .now, medianShare: report?.medianShare,
-                            thrust: thrust, traceAssisted: choice?.useTraces ?? false).save(to: Storage.profileURL)
+                            thrust: thrust, traceAssisted: choice?.useTraces ?? false,
+                            streamSession: streamSession).save(to: Storage.profileURL)
             }
         } catch {
             saveProblem = "Couldn't save: \(error.localizedDescription)"

@@ -38,10 +38,21 @@ final class CalibrationWindow {
     }
 
     /// Spec section 6: the predicted cursor is hidden during the test, and so is the system pointer.
-    func openTest(link: LinkModel, screen: NSScreen, profile: Profile, notes: String, onClose: @escaping () -> Void) {
-        let model = TestModel(link: link, profile: profile, display: Displays.info(screen), notes: notes)
+    func openTest(link: LinkModel, screen: NSScreen, profile: Profile, notes: String, streamSession: String,
+                  alignment: HeadingAlignment, onClose: @escaping () -> Void) {
+        let model = TestModel(link: link, profile: profile, display: Displays.info(screen), notes: notes,
+                              streamSession: streamSession, alignment: alignment)
         present(model, on: screen, hideCursor: true, onClose: onClose) {
             TestCanvas(model: model).environment(link)
+        }
+    }
+
+    /// One centre target: lines the current Watch stream's heading up with the profile (D14).
+    func openRecentre(link: LinkModel, screen: NSScreen, profile: Profile, control: ControlModel,
+                      onClose: @escaping () -> Void) {
+        let model = RecentreModel(link: link, profile: profile, control: control)
+        present(model, on: screen, hideCursor: false, onClose: onClose) {
+            RecentreCanvas(model: model).environment(link)
         }
     }
 

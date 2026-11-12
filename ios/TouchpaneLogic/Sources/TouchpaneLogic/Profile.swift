@@ -13,9 +13,12 @@ public struct Profile: Codable, Sendable, Equatable {
     public var thrust: ThrustProfile?
     /// The fit includes stage 2 traces at lower confidence because they improved the held-out touches.
     public var traceAssisted: Bool?
+    /// The Watch stream the calibration came from: the fit's heading belongs to it (D14). Any other stream needs a
+    /// `HeadingAlignment` first.
+    public var streamSession: String?
 
     public init(fit: OrientationFit, display: DisplayInfo, sessionID: String, createdAt: Date, medianShare: Double?,
-                thrust: ThrustProfile? = nil, traceAssisted: Bool = false) {
+                thrust: ThrustProfile? = nil, traceAssisted: Bool = false, streamSession: String? = nil) {
         self.fit = fit
         self.display = display
         self.sessionID = sessionID
@@ -23,6 +26,7 @@ public struct Profile: Codable, Sendable, Equatable {
         self.medianShare = medianShare
         self.thrust = thrust
         self.traceAssisted = traceAssisted
+        self.streamSession = streamSession
     }
 
     public static func load(from url: URL) -> Profile? {

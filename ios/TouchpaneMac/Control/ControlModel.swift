@@ -20,6 +20,25 @@ final class ControlModel {
     private(set) var lastClick = 0
     private(set) var clicks = 0
     private(set) var hasPermission = InputAdapter.hasPermission
+    /// Heading alignments for Watch streams other than the calibration's own, by stream session (D14).
+    private(set) var alignments: [String: HeadingAlignment] = [:]
+
+    /// How to read the given stream's orientations with the profile: identity for the calibration's own stream, the
+    /// recentred alignment for others, nil until Ash has recentred in that stream.
+    func alignment(for session: String?) -> HeadingAlignment? {
+        guard let profile, let session else { return nil }
+        if session == profile.streamSession { return .identity }
+        return alignments[session]
+    }
+
+    func setAlignment(_ a: HeadingAlignment, for session: String) {
+        alignments[session] = a
+        trace(String(format: "[control] recentred: heading turned %.1f°", a.radians * 180 / .pi))
+    }
+
+    /// The current stream needs a recentre before the profile can be used.
+    var needsRecentre: Bool { profile != nil && link.session != nil && alignment(for: link.session) == nil }
+
     /// Clicks only after the double thrust and ordinary movement were both taught (spec section 5).
     var clicksEnabled: Bool { profile?.thrust != nil }
     let teacher = ThrustTeacher()
@@ -90,6 +109,7 @@ final class ControlModel {
         if !allowed { return "Control isn't allowed on the Mac" }
         if !link.pairedByInvite { return "The Watch was paired with a typed code: pair by scanning the QR code to use control" }
         guard let profile else { return "No calibration profile yet" }
+        if needsRecentre { return "Recentre: point at the centre of the screen once for this Watch stream" }
         if latestTest == nil { return "Run the Test on this calibration first" }
         if !hasPermission { return "Touchpane needs the Accessibility permission to move the pointer" }
         if !Displays.isUnchanged(profile.display) { return "The calibrated display isn't connected as it was" }
@@ -152,9 +172,18 @@ final class ControlModel {
     private func receive(_ batch: MotionBatch) {
         teacher.receive(batch)
         guard armed, var engine, let profile, let offset = link.clock.offset else { return }
+        // A stream not lined up with the calibration's heading would put the pointer off to the side: stop.
+        guard let align = alignment(for: batch.session) else {
+            stop(.user)
+            reason = "The Watch stream changed: recentre to continue"
+            return
+        }
         let now = LinkModel.now
         for s in batch.samples {
-            for action in engine.ingest(s, offset: offset, now: now) { perform(action, on: profile.display) }
+            let q = align.apply(s.quaternion)
+            let aligned = MotionSample(seq: s.seq, watchUptime: s.watchUptime, q: [q.x, q.y, q.z, q.w], rot: s.rot, acc: s.acc,
+                                       grav: s.grav)
+            for action in engine.ingest(aligned, offset: offset, now: now) { perform(action, on: profile.display) }
         }
         self.engine = engine
     }
