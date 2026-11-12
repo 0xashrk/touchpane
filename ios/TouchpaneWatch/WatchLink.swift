@@ -172,11 +172,13 @@ final class WatchLink {
 
     /// Stops a pairing attempt at once and clears the screen (Cancel on the pairing card, and Reset).
     func cancelPairing() {
-        inFlight?.task.cancel()
+        if let inFlight {
+            inFlight.task.cancel()
+            log.add("pair: cancelled")
+        }
         inFlight = nil
         busy = false
         pairingState = .none
-        log.add("pair: cancelled")
     }
 
     /// One pairing attempt on its own connection and its own certificate check, so it never waits behind the stream

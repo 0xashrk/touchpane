@@ -26,7 +26,6 @@ struct PairView: View {
                 } else {
                     Button("Type it instead") { typing = true }.font(.footnote)
                 }
-                ResetButton()
             }
         }
         .navigationTitle("Pair")
@@ -141,8 +140,9 @@ struct RunView: View {
     }
 }
 
-/// The way out of any stuck state (watchOS can't force-quit apps): stops everything and forgets the Mac, after a
-/// confirmation.
+/// The way out of any stuck state while paired (watchOS can't force-quit apps): stops everything and forgets the Mac,
+/// after a confirmation, landing on the Pair screen. Not on the Pair screen itself: there it looked as if Reset had
+/// done nothing (12 Nov), and a stuck pairing has its own Cancel.
 struct ResetButton: View {
     @Environment(WatchLink.self) private var link
     @State private var confirming = false

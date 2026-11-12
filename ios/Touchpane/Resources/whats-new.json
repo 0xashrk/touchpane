@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.2.7",
+    "date": "2026-11-12",
+    "title": "Reset lands on Pair",
+    "summary": "After Reset Touchpane the Watch shows the Pair screen without a Reset button, so it's clear the reset worked.",
+    "visual": "fix",
+    "highlights": [
+      {
+        "symbol": "arrow.counterclockwise",
+        "text": "Reset clearly takes you to Pair"
+      },
+      {
+        "symbol": "xmark.circle",
+        "text": "Cancel stops a typed pairing too"
+      }
+    ],
+    "changes": [
+      "The Pair screen no longer shows Reset Touchpane, which made it look as if Reset had done nothing.",
+      "Cancel and Reset now also stop a pairing you started by typing the code on the Watch.",
+      "Raising your wrist while screen-off streaming is still starting no longer makes the Watch say it ended."
+    ]
+  },
+  {
     "version": "0.2.6",
     "date": "2026-11-12",
     "title": "Screen-off streaming holds steady",
